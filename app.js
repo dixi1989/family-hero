@@ -92,7 +92,7 @@ const AFTERS3=()=>{show3();const sc=$('#scene');let dr=null;
   sc.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY};sc.setPointerCapture(e.pointerId);sc.style.cursor='grabbing';v3.auto=false;const cb=document.querySelector('#view input[type=checkbox]');if(cb)cb.checked=false};
   sc.onpointermove=e=>{if(!dr)return;v3.ry+=(e.clientX-dr.x)*.6;v3.rx=Math.max(-70,Math.min(70,v3.rx-(e.clientY-dr.y)*.6));dr={x:e.clientX,y:e.clientY};app3()};
   sc.onpointerup=sc.onpointercancel=()=>{dr=null;sc.style.cursor='grab'};sc.ondblclick=flip3;spin3()};
-document.addEventListener('keydown',e=>{if(tab==='3d'&&e.key==='ArrowRight')go3(1);if(tab==='3d'&&e.key==='ArrowLeft')go3(-1)});
+document.addEventListener('keydown',e=>{if(e.key==='Backspace'){const t=e.target,ed=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);if(!ed)e.preventDefault()}if(tab==='3d'&&e.key==='ArrowRight')go3(1);if(tab==='3d'&&e.key==='ArrowLeft')go3(-1)});
 VIEWS.extras_old=VIEWS.extras;
 VIEWS.extras=()=>VIEWS.extras_old()+`<h2>Marke &amp; Downloads</h2><p>Logo und Icons zum Wiederverwenden (Karten, Anleitung, Druck, Webseite). Rechtsklick oder Tippen auf „Herunterladen“.</p><div class="grid">${[['logo.png','Logo mit Schriftzug, transparent'],['logo-wappen.png','Nur Wappen, transparent'],['apple-touch-icon.png','Handy-Icon 180 px'],['icon-192.png','Icon 192 px'],['favicon-32.png','Favicon 32 px']].map(([f,t])=>`<div class="tile" style="--c:#281909;background:#e8d3a4"><img src="${f}" style="object-fit:contain;background:repeating-conic-gradient(#fff 0 25%,#ddd 0 50%) 50%/16px 16px;aspect-ratio:1" alt=""><b>${f}</b><span>${t}</span><span><a href="${f}" download>Herunterladen</a></span></div>`).join('')}</div><p><a href="anleitung.html" target="_blank">📖 Spielanleitung öffnen</a> · Logo steckt auch in der Anleitung.</p>`;
 const AFTER={};AFTER['3d']=()=>AFTERS3();
@@ -226,7 +226,7 @@ function draw(c,img,sc=1){
   const W=822,H=1122,INK='#281909',col=c.color||COL[c.type]||'#444',gg=c.type==='gegner';
   const sm=document.createElement('canvas');const k0=200/img.width;sm.width=200;sm.height=Math.round(img.height*k0);const sx=sm.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0,sm.width,sm.height);
   const px=sx.getImageData(0,0,sm.width,sm.height).data;const at=(x,y)=>{const i=(y*sm.width+x)*4;return[px[i],px[i+1],px[i+2]]};
-  const bg=at(6,6);let x0=1e9,y0=1e9,x1=0,y1=0;
+  const bg=(()=>{const L=[];for(let i=0;i<sm.width;i++){L.push(at(i,0),at(i,sm.height-1))}for(let j=0;j<sm.height;j++){L.push(at(0,j),at(sm.width-1,j))}return[0,1,2].map(ch=>{const v=L.map(p=>p[ch]).sort((a,b)=>a-b);return v[v.length>>1]})})();let x0=1e9,y0=1e9,x1=0,y1=0;
   for(let y=0;y<sm.height;y++)for(let x=0;x<sm.width;x++){const p=at(x,y);if(Math.abs(p[0]-bg[0])+Math.abs(p[1]-bg[1])+Math.abs(p[2]-bg[2])>70&&x>4&&y>4&&x<sm.width-4&&y<sm.height-4){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}}
   const pad=10;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(sm.width,x1+pad);y1=Math.min(sm.height,y1+pad);
   const cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);const x=cv.getContext('2d');x.scale(sc,sc);
@@ -256,6 +256,7 @@ function draw(c,img,sc=1){
     x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.moveTo(120,975);x.lineTo(W-120,975);x.stroke();x.fillStyle=INK;x.font='32px Anton';x.fillText(`BEUTE: ${c.loot} KARTE${c.loot>1?'N':''}  •  ${c.levels||1} LEVEL`,W/2,1012)}
   else{const t=c.ability||(c.type==='waffe'?`${c.hands===2?'ZWEIHÄNDIG':c.hands===1?'EINHÄNDIG':'ZUBEHÖR'}: ${fmt(c.bonus||0)} im Kampf.`:c.type==='klamotte'?`RÜSTUNG: ${fmt(c.bonus||0)} im Kampf.`:'');const i=t.indexOf(':');const head=i>0&&i<28?t.slice(0,i).toUpperCase():'';const body=i>0&&i<28?t.slice(i+1).trim():t;
     let y=908;if(head){x.fillText(head,W/2,y);y=952}else y=930;x.fillStyle=INK;x.font='26px "Comic Relief"';wrap(x,body,620).slice(0,3).forEach((l,j)=>x.fillText(l,W/2,y+j*32))}
+  x.fillStyle='#000';x.textAlign='left';x.textBaseline='middle';x.font='17px Anton';x.fillText('FH1 ★',88,1061);
   return cv;
 }
 async function renderBlob(c,sc=1){await Promise.all(['64px Anton','28px "Comic Relief"'].map(f=>document.fonts.load(f)));const cv=draw(c,await artBmp(c),sc);return new Promise(r=>cv.toBlob(r,'image/png'))}
@@ -288,7 +289,7 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';if(!sna
   <div class="box" style="margin:.7rem 0"><b>🎨 Gemini-Prompt</b> <small id="pmode">${hasPerson(c)?'👤 mit Person':'📦 nur Objekt'}</small>
   <label>Bild-Motiv<textarea oninput="qe('${id}','motif',this.value);pUp('${id}')">${esc(c.motif||'')}</textarea></label>
   <label><input type="checkbox" style="width:auto" ${hasPerson(c)?'checked':''} onchange="qe('${id}','person',this.checked);edit('${id}')"> Bild mit Person (sonst nur das Objekt)</label>
-  <textarea id="pfull" readonly rows="6" style="font-size:.78rem">${esc(promptFor(c))}</textarea>
+  <textarea id="pfull" rows="6" style="font-size:.78rem">${esc(promptFor(c))}</textarea>
   <div class="row"><button onclick="cp($('#pfull').value)">Prompt kopieren</button><button class="pri" onclick="gem($('#pfull').value)">→ Gemini</button><button onclick="styleRef('${hasPerson(c)?'person':'objekt'}')">Vorlage laden</button></div>
   <small>Vorlagenbild in Gemini mit anhängen${c.type==='held'?', bei Helden zusätzlich das Foto':''}.</small></div>
   <details><summary>Mehr</summary><label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
