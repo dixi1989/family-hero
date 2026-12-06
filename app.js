@@ -180,11 +180,20 @@ window.saveConn=async()=>{const g=n=>$('#dlg [name='+n+']').value.trim();const c
 const hdr=c=>({Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'});
 const b64txt=s=>btoa(unescape(encodeURIComponent(s)));
 const b64blob=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+async function getSha(c,path){
+  const base=`https://api.github.com/repos/${c.owner}/${c.repo}/contents/`;const o={headers:hdr(c),cache:'no-store'};
+  let g=await fetch(base+path+'?ref='+c.branch+'&_='+Date.now(),o);if(g.ok){const j=await g.json();if(j.sha)return j.sha}
+  const dir=path.includes('/')?path.slice(0,path.lastIndexOf('/')):'';
+  g=await fetch(base+dir+'?ref='+c.branch+'&_='+Date.now(),o);if(g.ok){const l=await g.json();const f=Array.isArray(l)&&l.find(x=>x.path===path);if(f)return f.sha}
+  return undefined}
 async function put(c,path,content,msg){
-  const url=`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${path}`;let sha;
-  const g=await fetch(url+'?ref='+c.branch,{headers:hdr(c)});if(g.ok)sha=(await g.json()).sha;
-  const r=await fetch(url,{method:'PUT',headers:hdr(c),body:JSON.stringify({message:msg,content,branch:c.branch,sha})});
-  if(!r.ok)throw new Error(path+': '+r.status+' '+((await r.json().catch(()=>({}))).message||''));
+  const url=`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${path}`;let r,err;
+  for(let t=0;t<3;t++){
+    const sha=await getSha(c,path);
+    r=await fetch(url,{method:'PUT',headers:hdr(c),body:JSON.stringify({message:msg,content,branch:c.branch,sha})});
+    if(r.ok)return;err=await r.json().catch(()=>({}));if(r.status!==409&&r.status!==422)break;
+    await new Promise(z=>setTimeout(z,600*(t+1)))}
+  throw new Error(path+': '+r.status+' '+(err.message||''))
 }
 async function saveRepo(){
   const c=conn();if(!c.token){toast('Erst Verbindung einrichten');$('#dlg').open&&$('#dlg').close();$('#btnConn').click();return null}
