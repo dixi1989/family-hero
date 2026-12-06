@@ -235,7 +235,7 @@ function draw(c,img,sc=1){
   for(let y=0;y<sm.height;y++)for(let x=0;x<sm.width;x++){const p=at(x,y);if(Math.abs(p[0]-bg[0])+Math.abs(p[1]-bg[1])+Math.abs(p[2]-bg[2])>70&&x>4&&y>4&&x<sm.width-4&&y<sm.height-4){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}}
   const pad=10;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(sm.width,x1+pad);y1=Math.min(sm.height,y1+pad);
   const cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);const x=cv.getContext('2d');x.scale(sc,sc);
-  x.fillStyle=gg?'#2d1e23':col;x.fillRect(0,0,W,H);x.save();x.translate(W/2,H/2);x.scale(1.028,1.019);x.translate(-W/2,-H/2);rr(x,50,50,W-50,H-50,30,gg?'#d6b496':'#f4d6a0',INK,6);
+  x.fillStyle=gg?'#2d1e23':col;x.fillRect(0,0,W,H);rr(x,50,50,W-50,H-50,30,gg?'#d6b496':'#f4d6a0',INK,6);
   rr(x,78,74,W-78,196,20,col,INK,5);
   x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=3;x.lineJoin='round';
   const nm=(c.name||'').toUpperCase();let s=62;do{x.font=s+'px Anton';s-=2}while(x.measureText(nm).width>620&&s>20);
@@ -264,7 +264,6 @@ function draw(c,img,sc=1){
     let y=908;if(head){x.fillText(head,W/2,y);y=952}else y=930;x.fillStyle=INK;x.font='26px "Comic Relief"';wrap(x,body,620).slice(0,3).forEach((l,j)=>x.fillText(l,W/2,y+j*32))}
   x.fillStyle='#000';x.textAlign='left';x.textBaseline='middle';x.font='17px Anton';x.fillText('FH1 ★',88,1061);
   if(c.no){x.textAlign='right';x.fillText(c.no+'/'+cardTotal(),W-88,1061)}
-  x.restore();
   return cv;
 }
 async function renderBlob(c,sc=1){await iconLoad(c);await Promise.all(['64px Anton','28px "Comic Relief"'].map(f=>document.fonts.load(f)));const cv=draw(c,await artBmp(c),sc);return new Promise(r=>cv.toBlob(r,'image/png'))}
@@ -303,7 +302,7 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';if(!sna
   <textarea id="pfull" rows="6" style="font-size:.78rem">${esc(promptFor(c))}</textarea>
   <div class="row"><button onclick="cp($('#pfull').value)">Prompt kopieren</button><button class="pri" onclick="gem($('#pfull').value)">→ Gemini</button><button onclick="styleRef('${hasPerson(c)?'person':'objekt'}')">Vorlage laden</button></div>
   <small>Vorlagenbild in Gemini mit anhängen${c.type==='held'?', bei Helden zusätzlich das Foto':''}.</small></div>
-  <details><summary>Mehr</summary><label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
+  <details><summary>Mehr</summary>${c.type==='klamotte'?`<label>Ausrüstungsplatz<select onchange="qe('${id}','slot',this.value)">${[['kopf','Kopf'],['schuhe','Füße (Schuhwerk)'],['koerper','Körper (Pulli, Hose)']].map(([k,v])=>`<option value="${k}" ${(c.slot||'koerper')===k?'selected':''}>${v}</option>`).join('')}</select></label>`:''}<label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
   <label>Status<select onchange="qe('${id}','status',this.value)"><option ${c.status==='idee'?'selected':''}>idee</option><option ${c.status==='fertig'?'selected':''}>fertig</option></select></label>
   <button type="button" onclick="delCard('${id}')">Karte löschen</button></details>
   <div class="row"><button class="pri" onclick="finish('${id}')">Fertig</button></div></div></div>`;

@@ -7,16 +7,19 @@ function equip(p){
   const w=p.items.filter(i=>i.type==='waffe').sort((a,b)=>b.bonus-a.bonus);
   let hands=2,b=0;
   w.forEach(i=>{const h=i.hands||0;if(h===0)b+=i.bonus;else if(hands>=h){hands-=h;b+=i.bonus}});
-  b+=p.items.filter(i=>i.type==='klamotte').sort((a,c)=>c.bonus-a.bonus).slice(0,2).reduce((s,i)=>s+i.bonus,0);
+  const cap={kopf:1,schuhe:2,koerper:2},cnt={};let crun=0;
+  p.items.filter(i=>i.type==='klamotte').sort((a,c)=>c.bonus-a.bonus).forEach(i=>{const sl=i.slot||'koerper';if((cnt[sl]||0)<cap[sl]){cnt[sl]=(cnt[sl]||0)+1;b+=i.bonus;crun+=i.run||0}});
+  const shoes=p.items.some(i=>i.type==='klamotte'&&i.slot==='schuhe'&&!i.noGuard);
   const v=p.items.filter(i=>i.type==='fahrzeug').sort((a,c)=>c.bonus-a.bonus)[0];
-  let run=0;if(v){b+=v.bonus+(p.hero.sim==='vehicle2'?2:0);run=v.run||0}
-  return{fight:b,run,veh:v};
+  let run=crun;if(v){b+=v.bonus+(p.hero.sim==='vehicle2'?2:0);run+=v.run||0}
+  return{fight:b,run,veh:v,shoes};
 }
 function strength(p,m){
   let s=p.level+equip(p).fight+p.malus;
   const h=p.hero.sim;
   if(h==='hit3'&&Math.random()<(p.hero.simP||.5))s+=3;
   if(h==='fight1'||(h==='reroll'&&Math.random()<.5))s+=1;
+  if(m&&m.tag)p.items.forEach(i=>{if(i.type==='waffe'&&i.vsTag===m.tag)s+=i.vsBonus||0});
   if(p.skipWeapons)s-=Math.max(0,equip(p).fight-0);
   return s;
 }
@@ -24,6 +27,10 @@ function bad(p,m,deck){
   const e=m.sim;
   if(e==='skip')p.skip=1;
   else if(e==='malus3')p.malus=-3;
+  else if(e==='shoes5'){if(!equip(p).shoes)p.malus=-5}
+  else if(e==='skip2')p.skip=2;
+  else if(e==='skipitem'){p.skip=1;p.items.splice(Math.floor(Math.random()*p.items.length),1)}
+  else if(e==='norun')p.noRun=true;
   else if(e==='malus2n')p.malus=-2;
   else if(e==='level1')p.level=1;
   else if(e==='malus2')p.skipWeapons=true;
@@ -64,11 +71,11 @@ function run(cards,opts){
         const bonus=eq.run;
         if(eq.veh&&eq.veh.id==='quad'){}
         st.run++;
-        let r=d6()+bonus;
+        let r=p.noRun?-99:d6()+bonus;
         if(p.hero.sim==='reroll'&&r<need)r=d6()+bonus;
         if(r>=need){st.runok++;if(p.hero.sim==='run3'&&items.length)p.items.push(drawT())}else bad(p,m);
       }
-      if(m.type==='gegner'){p.malus=0;p.skipWeapons=false}
+      if(m.type==='gegner'){p.malus=0;p.skipWeapons=false;p.noRun=false}
       if(p.hero.sim==='keepitem'&&items.length&&Math.random()<.25)p.items.push(drawT());
       if(p.level>=10)return{winner:p,turns:Math.ceil(turn/n)};
     }

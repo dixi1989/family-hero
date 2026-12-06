@@ -5,13 +5,13 @@
   "heroPrompt": "Nutze das angehängte Foto für Gesicht und Frisur, freundlich und gut erkennbar.",
   "targets": {
    "held": 10,
-   "gegner": 15,
+   "gegner": 18,
    "waffe": 14,
-   "klamotte": 10,
+   "klamotte": 14,
    "fahrzeug": 6,
    "falle": 10,
    "klasse": 4,
-   "sonder": 6
+   "sonder": 10
   },
   "extras": [
    {
@@ -208,7 +208,7 @@
    "color": "#a57823",
    "icon": "",
    "art": "art/uromi.png",
-   "no": 48
+   "no": 74
   },
   {
    "id": "nachbar",
@@ -309,7 +309,7 @@
    "qty": 2,
    "motif": "Spielzeugpistole aus bunten Bausteinen",
    "art": "art/klotzpistole.jpg",
-   "no": 17,
+   "no": 28,
    "icon": "pistole"
   },
   {
@@ -325,7 +325,7 @@
    "qty": 1,
    "motif": "Schaumstoffpfeil-Blaster, knallbunt",
    "art": "art/nerf.jpg",
-   "no": 18,
+   "no": 29,
    "icon": "pistole"
   },
   {
@@ -341,7 +341,7 @@
    "qty": 1,
    "motif": "Gerolltes Sofakissen als Keule",
    "art": "art/kissen.jpg",
-   "no": 19
+   "no": 30
   },
   {
    "id": "schlappen",
@@ -356,7 +356,7 @@
    "qty": 1,
    "motif": "Abgewetzter karierter Hausschuh, bedrohlich gehalten",
    "art": "art/schlappen.jpg",
-   "no": 20,
+   "no": 31,
    "icon": "schuh"
   },
   {
@@ -372,7 +372,7 @@
    "qty": 1,
    "motif": "Kaputtes Ladekabel mit Klebeband, Funken sprühend",
    "art": "art/ladekabel.jpg",
-   "no": 21
+   "no": 32
   },
   {
    "id": "panzertape",
@@ -387,7 +387,7 @@
    "qty": 2,
    "motif": "Dicke Rolle silbernes Panzertape",
    "art": "art/panzertape.jpg",
-   "no": 22
+   "no": 33
   },
   {
    "id": "ersatzpfeile",
@@ -402,7 +402,7 @@
    "qty": 1,
    "motif": "Bündel bunter Schaumstoffpfeile im Köcher",
    "art": "art/ersatzpfeile.jpg",
-   "no": 23,
+   "no": 34,
    "icon": "bogen"
   },
   {
@@ -417,8 +417,9 @@
    "qty": 1,
    "motif": "Kapuzenpulli mit Klötzchen-Muster",
    "art": "art/pulli.jpg",
-   "no": 26,
-   "icon": "shirt"
+   "no": 42,
+   "icon": "shirt",
+   "slot": "koerper"
   },
   {
    "id": "jeans",
@@ -432,8 +433,9 @@
    "qty": 1,
    "motif": "Löchrige Jeans mit bunten Flicken",
    "art": "art/jeans.jpg",
-   "no": 27,
-   "icon": "hose"
+   "no": 43,
+   "icon": "hose",
+   "slot": "koerper"
   },
   {
    "id": "muetze",
@@ -448,8 +450,9 @@
    "qty": 1,
    "motif": "Einsame Wollmütze, traurig, im Rampenlicht",
    "art": "art/muetze.jpg",
-   "no": 28,
-   "icon": "muetze"
+   "no": 44,
+   "icon": "muetze",
+   "slot": "kopf"
   },
   {
    "id": "kleinwagen",
@@ -464,7 +467,7 @@
    "qty": 1,
    "motif": "Verbeulter, geflickter Kleinwagen mit mehrfarbigen Türen",
    "art": "art/kleinwagen.jpg",
-   "no": 30,
+   "no": 55,
    "icon": "auto"
   },
   {
@@ -480,7 +483,7 @@
    "qty": 1,
    "motif": "Grün-gelber kleiner Geländewagen mit Ladefläche",
    "art": "art/gator.jpg",
-   "no": 31,
+   "no": 56,
    "icon": "auto"
   },
   {
@@ -496,7 +499,7 @@
    "qty": 1,
    "motif": "Alter grüner Traktor",
    "art": "art/traktor.jpg",
-   "no": 32,
+   "no": 57,
    "icon": "traktor"
   },
   {
@@ -512,7 +515,7 @@
    "qty": 1,
    "motif": "Viel zu schnelles Elektro-Quad mit Rauchwolken",
    "art": "art/quad.jpg",
-   "no": 33,
+   "no": 58,
    "icon": "motorrad"
   },
   {
@@ -527,7 +530,7 @@
    "qty": 1,
    "motif": "Kind mit roten Punkten, Fieberthermometer, Taschentuchberg",
    "art": "art/f_hmf.jpg",
-   "no": 36
+   "no": 61
   },
   {
    "id": "f_hausaufgaben",
@@ -541,7 +544,7 @@
    "qty": 1,
    "motif": "Riesiger Berg Hausaufgabenhefte, schwankend",
    "art": "art/f_hausaufgaben.jpg",
-   "no": 37,
+   "no": 62,
    "icon": "warnung"
   },
   {
@@ -556,7 +559,7 @@
    "qty": 1,
    "motif": "Müder Bürostuhl um Mitternacht, Kaffeetassenberg",
    "art": "art/f_ueberstunden.jpg",
-   "no": 38
+   "no": 63
   },
   {
    "id": "f_paedtag",
@@ -570,7 +573,7 @@
    "qty": 1,
    "motif": "Verschlossene Kita-Tür mit Schild, Kinder fliegen heraus",
    "art": "art/f_paedtag.jpg",
-   "no": 39
+   "no": 64
   },
   {
    "id": "k_uebernaechtigt",
@@ -583,7 +586,7 @@
    "qty": 1,
    "motif": "Zombie-Held mit Kaffeetasse und Augenringen",
    "art": "art/k_uebernaechtigt.jpg",
-   "no": 45,
+   "no": 71,
    "icon": "schlaf"
   },
   {
@@ -597,7 +600,7 @@
    "qty": 1,
    "motif": "Held im Trainingsanzug mit Pokal, Stirnband",
    "art": "art/k_sportlich.jpg",
-   "no": 46
+   "no": 72
   },
   {
    "id": "k_vollgefressen",
@@ -611,7 +614,7 @@
    "motif": "Satter Held mit Kugelbauch und Tellerstapel",
    "person": true,
    "art": "art/k_vollgefressen.jpg",
-   "no": 47
+   "no": 73
   },
   {
    "id": "s_hoerbuch",
@@ -624,7 +627,7 @@
    "qty": 1,
    "motif": "Kopfhörer mit Musiknoten, Gegner schnarcht",
    "art": "art/s_hoerbuch.jpg",
-   "no": 49,
+   "no": 75,
    "icon": "kopfhoerer"
   },
   {
@@ -638,7 +641,7 @@
    "qty": 1,
    "motif": "Strandliege, Sonnenschirm, Koffer, Palmen",
    "art": "art/s_suedurlaub.jpg",
-   "no": 50
+   "no": 76
   },
   {
    "id": "s_pool",
@@ -651,7 +654,7 @@
    "qty": 1,
    "motif": "Aufblasbares Krokodil im Gartenpool, Wasserfontäne",
    "art": "art/s_pool.jpg",
-   "no": 51,
+   "no": 77,
    "icon": "welle"
   },
   {
@@ -668,7 +671,7 @@
    "idea": "i101",
    "person": false,
    "art": "art/f_laugenstange.jpg",
-   "no": 40,
+   "no": 65,
    "icon": "warnung"
   },
   {
@@ -684,7 +687,7 @@
    "motif": "Grüner, klebriger Popel am Pulloverärmel, der Fäden zieht, alle schauen angeekelt",
    "idea": "i102",
    "art": "art/f_popel.jpg",
-   "no": 41
+   "no": 66
   },
   {
    "id": "f_ball",
@@ -699,7 +702,7 @@
    "motif": "Fußball fliegt gegen einen Helden, der sich mit schmerzverzerrtem Gesicht und Sternchen um den Kopf zusammenkrümmt, lustiger Cartoon, harmlos",
    "idea": "i103",
    "art": "art/f_ball.jpg",
-   "no": 42,
+   "no": 67,
    "icon": "ball"
   },
   {
@@ -733,7 +736,7 @@
    "idea": "i105",
    "bonus": 2,
    "art": "art/s_kaubonbons.jpg",
-   "no": 52,
+   "no": 78,
    "icon": "bonbon"
   },
   {
@@ -749,7 +752,7 @@
    "motif": "Kalte Colaflasche ohne Markenzeichen, Kohlensäureblasen sprudeln, Held jubelt und hat Superkräfte-Funken, Eltern im Hintergrund nicken widerwillig",
    "idea": "i106",
    "art": "art/s_cola.jpg",
-   "no": 53,
+   "no": 79,
    "icon": "getraenk"
   },
   {
@@ -765,7 +768,7 @@
    "motif": "Kleine Kinderflasche mit braunem Saft ohne Markenzeichen, Strohhalm, Heiligenschein und ein 'zuckerfrei'-Herzchen, Held trinkt brav",
    "idea": "i107",
    "art": "art/s_kindercola.jpg",
-   "no": 54,
+   "no": 80,
    "icon": "getraenk"
   },
   {
@@ -780,7 +783,7 @@
    "motif": "Straße mit rot-weißer Absperrung, Umleitungsschild und Baustellenlicht, ein Fahrzeug mit Held steht ratlos davor",
    "idea": "i108",
    "art": "art/f_strasse.jpg",
-   "no": 43,
+   "no": 68,
    "icon": "warnung"
   },
   {
@@ -796,7 +799,7 @@
    "motif": "Blech mit dampfenden Pizzaschnecken, Käse zieht Fäden, ein Held strahlt und hat Superkraft-Funken um sich",
    "idea": "i109",
    "art": "art/s_pizzaschnecken.jpg",
-   "no": 55,
+   "no": 81,
    "icon": "pizza"
   },
   {
@@ -812,7 +815,7 @@
    "motif": "Riesiger Brokkoli mit grimmigem Gesicht auf einem Teller, ein Held schaut angewidert und hält sich die Nase zu",
    "idea": "i110",
    "art": "art/s_brokkoli.jpg",
-   "no": 56,
+   "no": 82,
    "icon": "brokkoli"
   },
   {
@@ -828,7 +831,7 @@
    "motif": "Riesige violette Aubergine mit fieser Grimasse auf einem Teller, ein Held schüttelt sich angewidert",
    "idea": "i111",
    "art": "art/s_aubergine.jpg",
-   "no": 57,
+   "no": 83,
    "icon": "aubergine"
   },
   {
@@ -844,7 +847,7 @@
    "motif": "Ganzer Fisch mit Glubschaugen auf einem Teller, riecht grün, ein Held hält sich die Nase zu",
    "idea": "i111",
    "art": "art/s_fisch.jpg",
-   "no": 58,
+   "no": 84,
    "icon": "fisch"
   },
   {
@@ -860,7 +863,7 @@
    "motif": "Riesiger Löffel mit giftgrüner, blubbernder Medizin, ein Held verzieht das ganze Gesicht",
    "idea": "i112",
    "art": "art/s_medikament.jpg",
-   "no": 59,
+   "no": 85,
    "icon": "pille"
   },
   {
@@ -877,7 +880,7 @@
    "idea": "i113",
    "person": false,
    "art": "art/f_waesche.jpg",
-   "no": 44,
+   "no": 69,
    "icon": "haufen"
   },
   {
@@ -893,8 +896,9 @@
    "motif": "Weiße Unterhose mit dicker brauner Bremsspur an einer Wäscheleine, Fliegen drumherum, Held hält sich die Nase zu",
    "idea": "i115",
    "art": "art/k_unterhose.jpg",
-   "no": 29,
-   "icon": "hose"
+   "no": 45,
+   "icon": "hose",
+   "slot": "koerper"
   },
   {
    "id": "v_skateboard",
@@ -910,7 +914,7 @@
    "motif": "Held cool auf einem Skateboard, Knie wackeln, Helm schief",
    "idea": "i117",
    "art": "art/v_skateboard.jpg",
-   "no": 34,
+   "no": 59,
    "icon": "skateboard"
   },
   {
@@ -927,7 +931,7 @@
    "motif": "Held springt mit einem BMX-Rad über eine Rampe, Staub und Grinsen",
    "idea": "i117",
    "art": "art/v_bmx.jpg",
-   "no": 35,
+   "no": 60,
    "icon": "fahrrad"
   },
   {
@@ -942,7 +946,7 @@
    "motif": "Held mit einem dritten Arm, der aus dem Rücken wächst und eine zusätzliche Waffe hält, Held guckt überrascht",
    "idea": "i120",
    "art": "art/s_dritte_hand.jpg",
-   "no": 60
+   "no": 86
   },
   {
    "id": "m_waffenmuetze",
@@ -958,7 +962,7 @@
    "motif": "Helm mit eingebautem Schaumstoff-Pfeilwerfer obendrauf, Held zielt mit dem Kopf und grinst",
    "idea": "i121",
    "art": "art/m_waffenmuetze.jpg",
-   "no": 24,
+   "no": 35,
    "icon": "helm"
   },
   {
@@ -975,7 +979,7 @@
    "motif": "Bunte Schaumstoff-Pfeilpistole, Pfeile fliegen quer durchs Wohnzimmer",
    "idea": "i122",
    "art": "art/nerf1.jpg",
-   "no": 25,
+   "no": 36,
    "icon": "pistole"
   },
   {
@@ -995,6 +999,485 @@
    "art": "art/g_megalodon.jpg",
    "image": "cards/g_megalodon.png",
    "no": 16
+  },
+  {
+   "id": "g_staubsauger",
+   "type": "gegner",
+   "name": "Der Lego-Fresser",
+   "subtitle": "Saugt alles, was klein und bunt ist",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Wütender Roboter-Staubsauger mit riesigem Maul, aus dem bunte Legosteine fliegen, Kabel als Schwanz",
+   "image": null,
+   "power": 7,
+   "bad": "Er saugt dir einen Gegenstand weg.",
+   "loot": 2,
+   "levels": 1,
+   "sim": "loseitem",
+   "idea": "i124",
+   "no": 17
+  },
+  {
+   "id": "g_wecker",
+   "type": "gegner",
+   "name": "Der Schlafhasser",
+   "subtitle": "Rrrrring! Aufstehen!",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Böser Wecker mit Armen und Beinen, Klingeln auf dem Kopf, zornige Augen, Schallwellen",
+   "image": null,
+   "power": 5,
+   "bad": "Er klingelt dich aus dem Konzept: Im nächsten Kampf -3.",
+   "loot": 1,
+   "levels": 1,
+   "sim": "malus3",
+   "idea": "i125",
+   "no": 18
+  },
+  {
+   "id": "g_legostein",
+   "type": "gegner",
+   "name": "Der Legostein",
+   "subtitle": "Er wartet auf deine Füße",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Riesiger fieser Legostein auf dem Boden, grinsendes Gesicht, versteckt im Teppich, nackter Fuß nähert sich",
+   "image": null,
+   "power": 3,
+   "bad": "Wer kein Schuhwerk trägt, hat im nächsten Kampf -5.",
+   "loot": 1,
+   "levels": 1,
+   "sim": "shoes5",
+   "tag": "lego",
+   "idea": "i126",
+   "no": 19
+  },
+  {
+   "id": "g_hund",
+   "type": "gegner",
+   "name": "Der kläffende Hund",
+   "subtitle": "Wuff! Wuff! Wuff!",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Kleiner nerviger Hund, der wild kläfft, spitze Zähne, Speichelfäden, Zaun im Hintergrund",
+   "image": null,
+   "power": 5,
+   "bad": "Du erschrickst: Im nächsten Kampf -2.",
+   "loot": 1,
+   "levels": 1,
+   "sim": "malus2n",
+   "idea": "i127",
+   "no": 20
+  },
+  {
+   "id": "g_schaum",
+   "type": "gegner",
+   "name": "Das Schaummonster",
+   "subtitle": "Aus der Badewanne!",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Großes Schaumbad-Monster aus Seifenschaum mit Augen und Gummi-Entchen im Mund, Badewanne",
+   "image": null,
+   "power": 7,
+   "bad": "Du bist eingeschäumt: Eine Runde aussetzen.",
+   "loot": 2,
+   "levels": 1,
+   "sim": "skip",
+   "idea": "i128",
+   "no": 21
+  },
+  {
+   "id": "g_konsole",
+   "type": "gegner",
+   "name": "Die Zeitfresser-Konsole",
+   "subtitle": "Nur noch ein Level!",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Spielkonsole mit Controller-Armen und hungrigem Maul, saugt Uhren und Zeiger ein, Bildschirm-Augen",
+   "image": null,
+   "power": 9,
+   "bad": "Du verzockst dich: Zwei Runden aussetzen.",
+   "loot": 2,
+   "levels": 1,
+   "sim": "skip2",
+   "idea": "i129",
+   "no": 22
+  },
+  {
+   "id": "g_wespen",
+   "type": "gegner",
+   "name": "Die Wurst-Wespen",
+   "subtitle": "Mein Würstchen!",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Schwarm dicker Wespen, die ein Grillwürstchen davontragen, Grillfest im Hintergrund",
+   "image": null,
+   "power": 6,
+   "bad": "Sie klauen dir einen Gegenstand.",
+   "loot": 2,
+   "levels": 1,
+   "sim": "loseitem",
+   "tag": "insekt",
+   "idea": "i130",
+   "no": 23
+  },
+  {
+   "id": "g_moskitos",
+   "type": "gegner",
+   "name": "Die Schlafräuber-Moskitos",
+   "subtitle": "Bssssss im Ohr",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Riesige Moskitos mit Mini-Sirenen um ein Bett herum, müder Schläfer mit Kissen über dem Kopf",
+   "image": null,
+   "power": 4,
+   "bad": "Du hast kaum geschlafen: Eine Runde aussetzen.",
+   "loot": 1,
+   "levels": 1,
+   "sim": "skip",
+   "tag": "insekt",
+   "idea": "i131",
+   "no": 24
+  },
+  {
+   "id": "g_schulklo",
+   "type": "gegner",
+   "name": "Das miefende Schulklo",
+   "subtitle": "Bitte nicht atmen",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Grünes stinkendes Schulklo-Monster mit Klobürste als Zepter, Stinkwolken, Kacheln",
+   "image": null,
+   "power": 10,
+   "bad": "Du stinkst so, dass niemand dir hilft: Eine Runde aussetzen.",
+   "loot": 3,
+   "levels": 1,
+   "sim": "skip",
+   "idea": "i132",
+   "no": 25
+  },
+  {
+   "id": "g_brueder",
+   "type": "gegner",
+   "name": "Die streitenden Brüder",
+   "subtitle": "Er hat angefangen!",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Zwei Brüder, die sich gegenseitig an den Haaren ziehen und streiten, Chaos, Spielsachen fliegen",
+   "image": null,
+   "power": 8,
+   "vsKids": 2,
+   "bad": "Du musst schlichten: Im nächsten Kampf -3.",
+   "loot": 2,
+   "levels": 1,
+   "sim": "malus3",
+   "idea": "i133",
+   "no": 26
+  },
+  {
+   "id": "g_bus",
+   "type": "gegner",
+   "name": "Der wütende Schulbus",
+   "subtitle": "Er hupt dich platt",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Wütender gelber Schulbus mit Gesicht, Scheinwerfer-Augen, qualmender Auspuff, rauschende Räder",
+   "image": null,
+   "power": 13,
+   "bad": "Er hupt dich platt: Eine Runde aussetzen und ein Gegenstand weg.",
+   "loot": 4,
+   "levels": 2,
+   "sim": "skipitem",
+   "idea": "i134",
+   "no": 27
+  },
+  {
+   "id": "f_pups",
+   "type": "falle",
+   "name": "Pups im Auto",
+   "subtitle": "Es gibt kein Entrinnen",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Familienauto von innen, grüne Stinkwolke, alle halten sich die Nase zu, Fenster klemmen",
+   "image": null,
+   "ability": "Fenster klemmt: Im nächsten Kampf kannst du nicht weglaufen.",
+   "sim": "norun",
+   "icon": "wolke",
+   "idea": "i135",
+   "no": 70
+  },
+  {
+   "id": "s_tcg",
+   "type": "sonder",
+   "name": "TCG-Spielkarten",
+   "subtitle": "Auch Monster wollen traden",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Stapel bunter Sammelkarten, ein Monster hält eine glänzende Karte hoch und will tauschen",
+   "image": null,
+   "ability": "Einmalig: Wirf im Kampf eine Münze. Kopf: Das Monster tradet mit dir, der Kampf ist vorbei und du ziehst eine Schatzkarte. Zahl: Du tradest schlecht, lege eine Karte ab.",
+   "icon": "muenze",
+   "idea": "i136",
+   "no": 87
+  },
+  {
+   "id": "s_obstsalat",
+   "type": "sonder",
+   "name": "Obstsalat",
+   "subtitle": "Sooo gesund",
+   "status": "idee",
+   "qty": 2,
+   "motif": "Große Schüssel Obstsalat mit bunten Fruchtstücken, ein Löffel steckt drin",
+   "image": null,
+   "ability": "Einmalig: Spiele ihn im Kampf auf dich oder einen Mitstreiter. Der bekommt +2.",
+   "bonus": 2,
+   "icon": "apfel",
+   "idea": "i137",
+   "no": 88
+  },
+  {
+   "id": "s_impfung",
+   "type": "sonder",
+   "name": "Impfung",
+   "subtitle": "Jetzt auch mit Mikrochips",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Große Spritze mit blinkendem Mikrochip, Pflaster mit Smiley",
+   "image": null,
+   "ability": "Einmalig: Du bist gegen die nächste Falle immun. Würfle: Bei einer 1 hat der Chip dich verraten, zeige allen deine Handkarten.",
+   "icon": "wuerfel",
+   "idea": "i138",
+   "no": 89
+  },
+  {
+   "id": "w_pew",
+   "type": "waffe",
+   "name": "Handpistole",
+   "subtitle": "Pew, pew!",
+   "status": "idee",
+   "qty": 2,
+   "motif": "Kleine Spielzeug-Pistole mit Soundeffekt-Wellen, bunte Lichtblitze",
+   "image": null,
+   "bonus": 2,
+   "hands": 1,
+   "ability": "Pew-Pew: Beim Ausspielen laut „Pew pew“ rufen!",
+   "icon": "pistole",
+   "idea": "i139",
+   "no": 37
+  },
+  {
+   "id": "w_banane",
+   "type": "waffe",
+   "name": "Bananen-Laser-Gewehr",
+   "subtitle": "Pew, pew, Schalenglitsch",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Futuristisches Laser-Gewehr in Bananenform mit gelben Laserstrahlen, Bananenschalen",
+   "image": null,
+   "bonus": 3,
+   "hands": 2,
+   "ability": "Bananenglitsch: Würfle. Bei einer 6 rutscht der Gegner aus und du gewinnst sofort.",
+   "icon": "wuerfel",
+   "idea": "i140",
+   "no": 38
+  },
+  {
+   "id": "w_epic",
+   "type": "waffe",
+   "name": "Episches Schwert des ewigen Helden",
+   "subtitle": "Sieht mega aus",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Riesiges verziertes legendäres Schwert mit Edelsteinen und leuchtender Klinge, schwebt im Licht",
+   "image": null,
+   "bonus": 1,
+   "hands": 1,
+   "ability": "Heldenpose: Sieht mega aus, kann aber leider nicht viel.",
+   "icon": "schwert",
+   "idea": "i141",
+   "no": 39
+  },
+  {
+   "id": "w_haemmerchen",
+   "type": "waffe",
+   "name": "Hämmerchen der Kleinen",
+   "subtitle": "Klein, aber oho",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Kleiner bunter Spielzeughammer mit überraschend glühendem Kopf und Funken",
+   "image": null,
+   "bonus": 4,
+   "hands": 1,
+   "ability": "",
+   "icon": "werkzeug",
+   "idea": "i142",
+   "no": 40
+  },
+  {
+   "id": "w_klatsche",
+   "type": "waffe",
+   "name": "Fliegenklatsche",
+   "subtitle": "Platsch!",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Rote Fliegenklatsche mit dicken Löchern, ein Insekt flüchtet",
+   "image": null,
+   "bonus": 1,
+   "hands": 1,
+   "ability": "Gegen Wespen und Moskitos: +3 extra.",
+   "vsTag": "insekt",
+   "vsBonus": 3,
+   "icon": "werkzeug",
+   "idea": "i143",
+   "no": 41
+  },
+  {
+   "id": "kl_fussnaegel",
+   "type": "klamotte",
+   "name": "Bunt lackierte Fußnägel",
+   "subtitle": "Zehen-Glitzer",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Nackter Fuß mit bunt lackierten glitzernden Zehennägeln in allen Regenbogenfarben",
+   "image": null,
+   "bonus": 1,
+   "slot": "schuhe",
+   "ability": "Zählt als Schuhwerk. Gegen den Legostein hilft es trotzdem nicht.",
+   "noGuard": true,
+   "icon": "schuh",
+   "idea": "i144",
+   "no": 46
+  },
+  {
+   "id": "kl_winterstiefel",
+   "type": "klamotte",
+   "name": "Zu große Winterstiefel",
+   "subtitle": "Papas Größe",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Riesige gefütterte Winterstiefel mit Schneematsch, viel zu groß",
+   "image": null,
+   "bonus": 3,
+   "slot": "schuhe",
+   "run": -2,
+   "ability": "+3 im Kampf, aber -2 beim Weglaufen.",
+   "icon": "schuh",
+   "idea": "i145",
+   "no": 47
+  },
+  {
+   "id": "kl_sandalen",
+   "type": "klamotte",
+   "name": "Sandalen mit weißen Socken",
+   "subtitle": "Mode-Verbrechen",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Braune Sandalen mit weißen Tennissocken, stolz präsentiert",
+   "image": null,
+   "bonus": 1,
+   "slot": "schuhe",
+   "ability": "Mode-Verbrechen: Wirf vor dem Kampf eine Münze. Kopf: +2 extra. Zahl: -1.",
+   "icon": "muenze",
+   "idea": "i146",
+   "no": 48
+  },
+  {
+   "id": "kl_sneaker",
+   "type": "klamotte",
+   "name": "Coole Sneaker",
+   "subtitle": "Mit Blinklicht",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Bunte moderne Sneaker mit blinkender Sohle, Leuchteffekte",
+   "image": null,
+   "bonus": 2,
+   "slot": "schuhe",
+   "run": 1,
+   "ability": "+2 im Kampf, +1 beim Weglaufen.",
+   "icon": "schuh",
+   "idea": "i147",
+   "no": 49
+  },
+  {
+   "id": "kl_speedo",
+   "type": "klamotte",
+   "name": "Speedo-Badehose",
+   "subtitle": "Superschnell",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Knallenge Badehose mit Wellenmuster auf einer Leine, Wassertropfen",
+   "image": null,
+   "bonus": 0,
+   "slot": "koerper",
+   "run": 2,
+   "ability": "Superschnell, aber superpeinlich: +2 beim Weglaufen.",
+   "icon": "hose",
+   "idea": "i148",
+   "no": 50
+  },
+  {
+   "id": "kl_enge_jeans",
+   "type": "klamotte",
+   "name": "Zu enge Jeans",
+   "subtitle": "Atmen wird überbewertet",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Extrem enge Jeans, die kurz vor dem Platzen sind, Naht ächzt, Knopf springt ab",
+   "image": null,
+   "bonus": 2,
+   "slot": "koerper",
+   "run": -1,
+   "ability": "+2 im Kampf, -1 beim Weglaufen.",
+   "icon": "hose",
+   "idea": "i149",
+   "no": 51
+  },
+  {
+   "id": "kl_halloween",
+   "type": "klamotte",
+   "name": "Halloween-Maske",
+   "subtitle": "Buh!",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Gruselige Halloween-Maske mit Fangzähnen und Spinnweben",
+   "image": null,
+   "bonus": 1,
+   "slot": "kopf",
+   "ability": "Schreckgesicht: Würfle vor dem Kampf. Bei einer 6 flieht der Gegner, keine Beute.",
+   "icon": "wuerfel",
+   "idea": "i150",
+   "no": 52
+  },
+  {
+   "id": "kl_cap",
+   "type": "klamotte",
+   "name": "Coole Cap",
+   "subtitle": "Schild nach hinten",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Coole Baseball-Cap mit gebogenem Schirm und Sticker",
+   "image": null,
+   "bonus": 2,
+   "slot": "kopf",
+   "icon": "muetze",
+   "idea": "i151",
+   "no": 53
+  },
+  {
+   "id": "kl_fahrradhelm",
+   "type": "klamotte",
+   "name": "Pinker Fahrradhelm",
+   "subtitle": "Sicher ist sicher",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Knallpinker Fahrradhelm mit Glitzerstickern und Blümchen",
+   "image": null,
+   "bonus": 1,
+   "slot": "kopf",
+   "ability": "Einmal pro Spiel: Ignoriere eine Falle.",
+   "icon": "helm",
+   "idea": "i152",
+   "no": 54
   }
  ],
  "ideas": [
@@ -1287,6 +1770,267 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "g_megalodon",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i124",
+   "text": "Der Lego-Fresser: Saugt alles, was klein und bunt ist",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_staubsauger",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i125",
+   "text": "Der Schlafhasser: Rrrrring! Aufstehen!",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_wecker",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i126",
+   "text": "Der Legostein: Er wartet auf deine Füße",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_legostein",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i127",
+   "text": "Der kläffende Hund: Wuff! Wuff! Wuff!",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_hund",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i128",
+   "text": "Das Schaummonster: Aus der Badewanne!",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_schaum",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i129",
+   "text": "Die Zeitfresser-Konsole: Nur noch ein Level!",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_konsole",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i130",
+   "text": "Die Wurst-Wespen: Mein Würstchen!",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_wespen",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i131",
+   "text": "Die Schlafräuber-Moskitos: Bssssss im Ohr",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_moskitos",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i132",
+   "text": "Das miefende Schulklo: Bitte nicht atmen",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_schulklo",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i133",
+   "text": "Die streitenden Brüder: Er hat angefangen!",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_brueder",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i134",
+   "text": "Der wütende Schulbus: Er hupt dich platt",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_bus",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i135",
+   "text": "Pups im Auto: Es gibt kein Entrinnen",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "f_pups",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i136",
+   "text": "TCG-Spielkarten: Auch Monster wollen traden",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "s_tcg",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i137",
+   "text": "Obstsalat: Sooo gesund",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "s_obstsalat",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i138",
+   "text": "Impfung: Jetzt auch mit Mikrochips",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "s_impfung",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i139",
+   "text": "Handpistole: Pew, pew!",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "w_pew",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i140",
+   "text": "Bananen-Laser-Gewehr: Pew, pew, Schalenglitsch",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "w_banane",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i141",
+   "text": "Episches Schwert des ewigen Helden: Sieht mega aus",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "w_epic",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i142",
+   "text": "Hämmerchen der Kleinen: Klein, aber oho",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "w_haemmerchen",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i143",
+   "text": "Fliegenklatsche: Platsch!",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "w_klatsche",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i144",
+   "text": "Bunt lackierte Fußnägel: Zehen-Glitzer",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "kl_fussnaegel",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i145",
+   "text": "Zu große Winterstiefel: Papas Größe",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "kl_winterstiefel",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i146",
+   "text": "Sandalen mit weißen Socken: Mode-Verbrechen",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "kl_sandalen",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i147",
+   "text": "Coole Sneaker: Mit Blinklicht",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "kl_sneaker",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i148",
+   "text": "Speedo-Badehose: Superschnell",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "kl_speedo",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i149",
+   "text": "Zu enge Jeans: Atmen wird überbewertet",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "kl_enge_jeans",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i150",
+   "text": "Halloween-Maske: Buh!",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "kl_halloween",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i151",
+   "text": "Coole Cap: Schild nach hinten",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "kl_cap",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i152",
+   "text": "Pinker Fahrradhelm: Sicher ist sicher",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "kl_fahrradhelm",
    "date": "2026-12-06"
   }
  ]
