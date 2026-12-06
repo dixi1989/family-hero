@@ -52,7 +52,8 @@
   ],
   "objectPrompt": "WICHTIG: Das angehängte Bild ist nur eine Stilvorlage mit mehreren Beispiel-Objekten. Übernimm daraus ausschließlich den Zeichenstil (dicke schwarze Konturen, flache Farben, Pergament-Hintergrund). Zeichne NUR das unten beschriebene Objekt, ein einziges Mal. KEINEN Helden, keine Person, keine Figur, keine Hände und keine Gegenstände aus der Vorlage. Kein Text.",
   "personPrompt": "WICHTIG: Das angehängte Bild ist nur eine Stilvorlage. Übernimm daraus ausschließlich den Zeichenstil. Zeichne genau EINE Figur passend zum unten beschriebenen Motiv als Ganzkörper-Karikatur. Nicht die Person aus der Vorlage und keine Gegenstände aus der Vorlage.",
-  "promptVersion": 2
+  "promptVersion": 2,
+  "defaultSet": "FH1"
  },
  "cards": [
   {
@@ -68,7 +69,8 @@
    "sim": "talk8",
    "color": "#6a3c6e",
    "art": "art/mama.png",
-   "no": 1
+   "no": 1,
+   "set": "FH1"
   },
   {
    "id": "papa",
@@ -83,7 +85,8 @@
    "sim": "reroll",
    "color": "#26568c",
    "art": "art/papa.png",
-   "no": 2
+   "no": 2,
+   "set": "FH1"
   },
   {
    "id": "grosser",
@@ -100,7 +103,8 @@
    "simP": 0.33,
    "color": "#a82d28",
    "art": "art/grosser.png",
-   "no": 3
+   "no": 3,
+   "set": "FH1"
   },
   {
    "id": "kleiner",
@@ -116,7 +120,8 @@
    "kid": true,
    "color": "#237346",
    "art": "art/kleiner.png",
-   "no": 4
+   "no": 4,
+   "set": "FH1"
   },
   {
    "id": "cousine",
@@ -132,7 +137,8 @@
    "kid": true,
    "color": "#b03c78",
    "art": "art/cousine.png",
-   "no": 5
+   "no": 5,
+   "set": "FH1"
   },
   {
    "id": "tante",
@@ -147,7 +153,8 @@
    "sim": "fight1",
    "color": "#147d7d",
    "art": "art/tante.png",
-   "no": 6
+   "no": 6,
+   "set": "FH1"
   },
   {
    "id": "onkel",
@@ -162,7 +169,8 @@
    "sim": "keepitem",
    "color": "#50555f",
    "art": "art/onkel.png",
-   "no": 7
+   "no": 7,
+   "set": "FH1"
   },
   {
    "id": "opa",
@@ -177,7 +185,8 @@
    "sim": "vehicle2",
    "color": "#3c6928",
    "art": "art/opa.png",
-   "no": 8
+   "no": 8,
+   "set": "FH1"
   },
   {
    "id": "omi",
@@ -192,7 +201,8 @@
    "sim": "fight1",
    "color": "#be5a1e",
    "art": "art/omi.png",
-   "no": 9
+   "no": 9,
+   "set": "FH1"
   },
   {
    "id": "uromi",
@@ -208,7 +218,8 @@
    "color": "#a57823",
    "icon": "",
    "art": "art/uromi.png",
-   "no": 76
+   "no": 76,
+   "set": "FH1"
   },
   {
    "id": "nachbar",
@@ -225,7 +236,8 @@
    "motif": "Grimmiger Nachbar im Bademantel mit Besen",
    "sim": "malus2",
    "art": "art/nachbar.png",
-   "no": 11
+   "no": 11,
+   "set": "FH1"
   },
   {
    "id": "erzieherin",
@@ -242,7 +254,8 @@
    "motif": "Strenge Erzieherin mit riesiger Aufräumkiste",
    "sim": "skip",
    "art": "art/erzieherin.png",
-   "no": 12
+   "no": 12,
+   "set": "FH1"
   },
   {
    "id": "verkaeufer",
@@ -259,7 +272,8 @@
    "motif": "Zwielichtiger Online-Verkäufer mit wackeligem Paketstapel",
    "sim": "loseitem",
    "art": "art/verkaeufer.png",
-   "no": 13
+   "no": 13,
+   "set": "FH1"
   },
   {
    "id": "lehrer",
@@ -277,7 +291,8 @@
    "motif": "Lehrer mit gigantischem Rotstift",
    "sim": "malus3",
    "art": "art/lehrer.png",
-   "no": 14
+   "no": 14,
+   "set": "FH1"
   },
   {
    "id": "finanzamt",
@@ -294,7 +309,8 @@
    "motif": "Finanzamt-Monster aus Aktenordnern mit Stempelfäusten",
    "sim": "loseall",
    "art": "art/finanzamt.png",
-   "no": 15
+   "no": 15,
+   "set": "FH1"
   },
   {
    "id": "klotzpistole",
@@ -310,7 +326,8 @@
    "motif": "Spielzeugpistole aus bunten Bausteinen",
    "art": "art/klotzpistole.jpg",
    "no": 29,
-   "icon": "pistole"
+   "icon": "pistole",
+   "set": "FH1"
   },
   {
    "id": "nerf",
@@ -326,7 +343,8 @@
    "motif": "Schaumstoffpfeil-Blaster, knallbunt",
    "art": "art/nerf.jpg",
    "no": 30,
-   "icon": "pistole"
+   "icon": "pistole",
+   "set": "FH1"
   },
   {
    "id": "kissen",
@@ -341,7 +359,8 @@
    "qty": 1,
    "motif": "Gerolltes Sofakissen als Keule",
    "art": "art/kissen.jpg",
-   "no": 31
+   "no": 31,
+   "set": "FH1"
   },
   {
    "id": "schlappen",
@@ -357,7 +376,8 @@
    "motif": "Abgewetzter karierter Hausschuh, bedrohlich gehalten",
    "art": "art/schlappen.jpg",
    "no": 32,
-   "icon": "schuh"
+   "icon": "schuh",
+   "set": "FH1"
   },
   {
    "id": "ladekabel",
@@ -372,7 +392,8 @@
    "qty": 1,
    "motif": "Kaputtes Ladekabel mit Klebeband, Funken sprühend",
    "art": "art/ladekabel.jpg",
-   "no": 33
+   "no": 33,
+   "set": "FH1"
   },
   {
    "id": "panzertape",
@@ -387,7 +408,8 @@
    "qty": 2,
    "motif": "Dicke Rolle silbernes Panzertape",
    "art": "art/panzertape.jpg",
-   "no": 34
+   "no": 34,
+   "set": "FH1"
   },
   {
    "id": "ersatzpfeile",
@@ -403,7 +425,8 @@
    "motif": "Bündel bunter Schaumstoffpfeile im Köcher",
    "art": "art/ersatzpfeile.jpg",
    "no": 35,
-   "icon": "bogen"
+   "icon": "bogen",
+   "set": "FH1"
   },
   {
    "id": "pulli",
@@ -419,7 +442,8 @@
    "art": "art/pulli.jpg",
    "no": 43,
    "icon": "shirt",
-   "slot": "koerper"
+   "slot": "koerper",
+   "set": "FH1"
   },
   {
    "id": "jeans",
@@ -435,7 +459,8 @@
    "art": "art/jeans.jpg",
    "no": 44,
    "icon": "hose",
-   "slot": "koerper"
+   "slot": "koerper",
+   "set": "FH1"
   },
   {
    "id": "muetze",
@@ -452,7 +477,8 @@
    "art": "art/muetze.jpg",
    "no": 45,
    "icon": "muetze",
-   "slot": "kopf"
+   "slot": "kopf",
+   "set": "FH1"
   },
   {
    "id": "kleinwagen",
@@ -468,7 +494,8 @@
    "motif": "Verbeulter, geflickter Kleinwagen mit mehrfarbigen Türen",
    "art": "art/kleinwagen.jpg",
    "no": 56,
-   "icon": "auto"
+   "icon": "auto",
+   "set": "FH1"
   },
   {
    "id": "gator",
@@ -484,7 +511,8 @@
    "motif": "Grün-gelber kleiner Geländewagen mit Ladefläche",
    "art": "art/gator.jpg",
    "no": 57,
-   "icon": "auto"
+   "icon": "auto",
+   "set": "FH1"
   },
   {
    "id": "traktor",
@@ -500,7 +528,8 @@
    "motif": "Alter grüner Traktor",
    "art": "art/traktor.jpg",
    "no": 58,
-   "icon": "traktor"
+   "icon": "traktor",
+   "set": "FH1"
   },
   {
    "id": "quad",
@@ -516,7 +545,8 @@
    "motif": "Viel zu schnelles Elektro-Quad mit Rauchwolken",
    "art": "art/quad.jpg",
    "no": 59,
-   "icon": "motorrad"
+   "icon": "motorrad",
+   "set": "FH1"
   },
   {
    "id": "f_hmf",
@@ -530,7 +560,8 @@
    "qty": 1,
    "motif": "Kind mit roten Punkten, Fieberthermometer, Taschentuchberg",
    "art": "art/f_hmf.jpg",
-   "no": 62
+   "no": 62,
+   "set": "FH1"
   },
   {
    "id": "f_hausaufgaben",
@@ -545,7 +576,8 @@
    "motif": "Riesiger Berg Hausaufgabenhefte, schwankend",
    "art": "art/f_hausaufgaben.jpg",
    "no": 63,
-   "icon": "warnung"
+   "icon": "warnung",
+   "set": "FH1"
   },
   {
    "id": "f_ueberstunden",
@@ -559,7 +591,8 @@
    "qty": 1,
    "motif": "Müder Bürostuhl um Mitternacht, Kaffeetassenberg",
    "art": "art/f_ueberstunden.jpg",
-   "no": 64
+   "no": 64,
+   "set": "FH1"
   },
   {
    "id": "f_paedtag",
@@ -573,7 +606,8 @@
    "qty": 1,
    "motif": "Verschlossene Kita-Tür mit Schild, Kinder fliegen heraus",
    "art": "art/f_paedtag.jpg",
-   "no": 65
+   "no": 65,
+   "set": "FH1"
   },
   {
    "id": "k_uebernaechtigt",
@@ -587,7 +621,8 @@
    "motif": "Zombie-Held mit Kaffeetasse und Augenringen",
    "art": "art/k_uebernaechtigt.jpg",
    "no": 73,
-   "icon": "schlaf"
+   "icon": "schlaf",
+   "set": "FH1"
   },
   {
    "id": "k_sportlich",
@@ -600,7 +635,8 @@
    "qty": 1,
    "motif": "Held im Trainingsanzug mit Pokal, Stirnband",
    "art": "art/k_sportlich.jpg",
-   "no": 74
+   "no": 74,
+   "set": "FH1"
   },
   {
    "id": "k_vollgefressen",
@@ -614,7 +650,8 @@
    "motif": "Satter Held mit Kugelbauch und Tellerstapel",
    "person": true,
    "art": "art/k_vollgefressen.jpg",
-   "no": 75
+   "no": 75,
+   "set": "FH1"
   },
   {
    "id": "s_hoerbuch",
@@ -628,7 +665,8 @@
    "motif": "Kopfhörer mit Musiknoten, Gegner schnarcht",
    "art": "art/s_hoerbuch.jpg",
    "no": 77,
-   "icon": "kopfhoerer"
+   "icon": "kopfhoerer",
+   "set": "FH1"
   },
   {
    "id": "s_suedurlaub",
@@ -641,7 +679,8 @@
    "qty": 1,
    "motif": "Strandliege, Sonnenschirm, Koffer, Palmen",
    "art": "art/s_suedurlaub.jpg",
-   "no": 78
+   "no": 78,
+   "set": "FH1"
   },
   {
    "id": "s_pool",
@@ -655,7 +694,8 @@
    "motif": "Aufblasbares Krokodil im Gartenpool, Wasserfontäne",
    "art": "art/s_pool.jpg",
    "no": 79,
-   "icon": "welle"
+   "icon": "welle",
+   "set": "FH1"
   },
   {
    "id": "f_laugenstange",
@@ -672,7 +712,8 @@
    "person": false,
    "art": "art/f_laugenstange.jpg",
    "no": 66,
-   "icon": "warnung"
+   "icon": "warnung",
+   "set": "FH1"
   },
   {
    "id": "f_popel",
@@ -687,7 +728,8 @@
    "motif": "Grüner, klebriger Popel am Pulloverärmel, der Fäden zieht, alle schauen angeekelt",
    "idea": "i102",
    "art": "art/f_popel.jpg",
-   "no": 67
+   "no": 67,
+   "set": "FH1"
   },
   {
    "id": "f_ball",
@@ -703,7 +745,8 @@
    "idea": "i103",
    "art": "art/f_ball.jpg",
    "no": 68,
-   "icon": "ball"
+   "icon": "ball",
+   "set": "FH1"
   },
   {
    "id": "g_baum",
@@ -721,7 +764,8 @@
    "motif": "Großer lustiger Baum mit Beinen, Armen aus Ästen, Händen und grimmigem Gesicht, Blätter fliegen, Vögel im Geäst",
    "idea": "i104",
    "art": "art/g_baum.jpg",
-   "no": 16
+   "no": 16,
+   "set": "FH1"
   },
   {
    "id": "s_kaubonbons",
@@ -737,7 +781,8 @@
    "bonus": 2,
    "art": "art/s_kaubonbons.jpg",
    "no": 80,
-   "icon": "bonbon"
+   "icon": "bonbon",
+   "set": "FH1"
   },
   {
    "id": "s_cola",
@@ -753,7 +798,8 @@
    "idea": "i106",
    "art": "art/s_cola.jpg",
    "no": 81,
-   "icon": "getraenk"
+   "icon": "getraenk",
+   "set": "FH1"
   },
   {
    "id": "s_kindercola",
@@ -769,7 +815,8 @@
    "idea": "i107",
    "art": "art/s_kindercola.jpg",
    "no": 82,
-   "icon": "getraenk"
+   "icon": "getraenk",
+   "set": "FH1"
   },
   {
    "id": "f_strasse",
@@ -784,7 +831,8 @@
    "idea": "i108",
    "art": "art/f_strasse.jpg",
    "no": 69,
-   "icon": "warnung"
+   "icon": "warnung",
+   "set": "FH1"
   },
   {
    "id": "s_pizzaschnecken",
@@ -800,7 +848,8 @@
    "idea": "i109",
    "art": "art/s_pizzaschnecken.jpg",
    "no": 83,
-   "icon": "pizza"
+   "icon": "pizza",
+   "set": "FH1"
   },
   {
    "id": "s_brokkoli",
@@ -816,7 +865,8 @@
    "idea": "i110",
    "art": "art/s_brokkoli.jpg",
    "no": 84,
-   "icon": "brokkoli"
+   "icon": "brokkoli",
+   "set": "FH1"
   },
   {
    "id": "s_aubergine",
@@ -832,7 +882,8 @@
    "idea": "i111",
    "art": "art/s_aubergine.jpg",
    "no": 85,
-   "icon": "aubergine"
+   "icon": "aubergine",
+   "set": "FH1"
   },
   {
    "id": "s_fisch",
@@ -848,7 +899,8 @@
    "idea": "i111",
    "art": "art/s_fisch.jpg",
    "no": 86,
-   "icon": "fisch"
+   "icon": "fisch",
+   "set": "FH1"
   },
   {
    "id": "s_medikament",
@@ -864,7 +916,8 @@
    "idea": "i112",
    "art": "art/s_medikament.jpg",
    "no": 87,
-   "icon": "pille"
+   "icon": "pille",
+   "set": "FH1"
   },
   {
    "id": "f_waesche",
@@ -881,7 +934,8 @@
    "person": false,
    "art": "art/f_waesche.jpg",
    "no": 70,
-   "icon": "haufen"
+   "icon": "haufen",
+   "set": "FH1"
   },
   {
    "id": "k_unterhose",
@@ -898,7 +952,8 @@
    "art": "art/k_unterhose.jpg",
    "no": 46,
    "icon": "hose",
-   "slot": "koerper"
+   "slot": "koerper",
+   "set": "FH1"
   },
   {
    "id": "v_skateboard",
@@ -915,7 +970,8 @@
    "idea": "i117",
    "art": "art/v_skateboard.jpg",
    "no": 60,
-   "icon": "skateboard"
+   "icon": "skateboard",
+   "set": "FH1"
   },
   {
    "id": "v_bmx",
@@ -932,7 +988,8 @@
    "idea": "i117",
    "art": "art/v_bmx.jpg",
    "no": 61,
-   "icon": "fahrrad"
+   "icon": "fahrrad",
+   "set": "FH1"
   },
   {
    "id": "s_dritte_hand",
@@ -946,7 +1003,8 @@
    "motif": "Held mit einem dritten Arm, der aus dem Rücken wächst und eine zusätzliche Waffe hält, Held guckt überrascht",
    "idea": "i120",
    "art": "art/s_dritte_hand.jpg",
-   "no": 88
+   "no": 88,
+   "set": "FH1"
   },
   {
    "id": "m_waffenmuetze",
@@ -963,7 +1021,8 @@
    "idea": "i121",
    "art": "art/m_waffenmuetze.jpg",
    "no": 36,
-   "icon": "helm"
+   "icon": "helm",
+   "set": "FH1"
   },
   {
    "id": "nerf1",
@@ -980,7 +1039,8 @@
    "idea": "i122",
    "art": "art/nerf1.jpg",
    "no": 37,
-   "icon": "pistole"
+   "icon": "pistole",
+   "set": "FH1"
   },
   {
    "id": "g_megalodon",
@@ -998,7 +1058,8 @@
    "idea": "i123",
    "art": "art/g_megalodon.jpg",
    "image": "cards/g_megalodon.png",
-   "no": 17
+   "no": 17,
+   "set": "FH1"
   },
   {
    "id": "g_staubsauger",
@@ -1015,7 +1076,8 @@
    "levels": 1,
    "sim": "loseitem",
    "idea": "i124",
-   "no": 18
+   "no": 18,
+   "set": "FH1"
   },
   {
    "id": "g_wecker",
@@ -1032,7 +1094,8 @@
    "levels": 1,
    "sim": "malus3",
    "idea": "i125",
-   "no": 19
+   "no": 19,
+   "set": "FH1"
   },
   {
    "id": "g_legostein",
@@ -1050,7 +1113,8 @@
    "sim": "shoes5",
    "tag": "lego",
    "idea": "i126",
-   "no": 20
+   "no": 20,
+   "set": "FH1"
   },
   {
    "id": "g_hund",
@@ -1067,7 +1131,8 @@
    "levels": 1,
    "sim": "malus2n",
    "idea": "i127",
-   "no": 21
+   "no": 21,
+   "set": "FH1"
   },
   {
    "id": "g_schaum",
@@ -1084,7 +1149,8 @@
    "levels": 1,
    "sim": "skip",
    "idea": "i128",
-   "no": 22
+   "no": 22,
+   "set": "FH1"
   },
   {
    "id": "g_konsole",
@@ -1101,7 +1167,8 @@
    "levels": 1,
    "sim": "skip2",
    "idea": "i129",
-   "no": 23
+   "no": 23,
+   "set": "FH1"
   },
   {
    "id": "g_wespen",
@@ -1119,7 +1186,8 @@
    "sim": "loseitem",
    "tag": "insekt",
    "idea": "i130",
-   "no": 24
+   "no": 24,
+   "set": "FH1"
   },
   {
    "id": "g_moskitos",
@@ -1137,7 +1205,8 @@
    "sim": "skip",
    "tag": "insekt",
    "idea": "i131",
-   "no": 25
+   "no": 25,
+   "set": "FH1"
   },
   {
    "id": "g_schulklo",
@@ -1154,7 +1223,8 @@
    "levels": 1,
    "sim": "skip",
    "idea": "i132",
-   "no": 26
+   "no": 26,
+   "set": "FH1"
   },
   {
    "id": "g_brueder",
@@ -1172,7 +1242,8 @@
    "levels": 1,
    "sim": "malus3",
    "idea": "i133",
-   "no": 27
+   "no": 27,
+   "set": "FH1"
   },
   {
    "id": "g_bus",
@@ -1189,7 +1260,8 @@
    "levels": 2,
    "sim": "skipitem",
    "idea": "i134",
-   "no": 28
+   "no": 28,
+   "set": "FH1"
   },
   {
    "id": "f_pups",
@@ -1204,7 +1276,8 @@
    "sim": "norun",
    "icon": "wolke",
    "idea": "i135",
-   "no": 71
+   "no": 71,
+   "set": "FH1"
   },
   {
    "id": "s_tcg",
@@ -1218,7 +1291,8 @@
    "ability": "Einmalig: Wirf im Kampf eine Münze. Kopf: Das Monster tradet mit dir, der Kampf ist vorbei und du ziehst eine Schatzkarte. Zahl: Du tradest schlecht, lege eine Karte ab.",
    "icon": "muenze",
    "idea": "i136",
-   "no": 89
+   "no": 89,
+   "set": "FH1"
   },
   {
    "id": "s_obstsalat",
@@ -1233,7 +1307,8 @@
    "bonus": 2,
    "icon": "apfel",
    "idea": "i137",
-   "no": 90
+   "no": 90,
+   "set": "FH1"
   },
   {
    "id": "s_impfung",
@@ -1247,7 +1322,8 @@
    "ability": "Einmalig: Du bist gegen die nächste Falle immun. Würfle: Bei einer 1 hat der Chip dich verraten, zeige allen deine Handkarten.",
    "icon": "wuerfel",
    "idea": "i138",
-   "no": 91
+   "no": 91,
+   "set": "FH1"
   },
   {
    "id": "w_pew",
@@ -1263,7 +1339,8 @@
    "ability": "Pew-Pew: Beim Ausspielen laut „Pew pew“ rufen!",
    "icon": "pistole",
    "idea": "i139",
-   "no": 38
+   "no": 38,
+   "set": "FH1"
   },
   {
    "id": "w_banane",
@@ -1279,7 +1356,8 @@
    "ability": "Bananenglitsch: Würfle. Bei einer 6 rutscht der Gegner aus und du gewinnst sofort.",
    "icon": "wuerfel",
    "idea": "i140",
-   "no": 39
+   "no": 39,
+   "set": "FH1"
   },
   {
    "id": "w_epic",
@@ -1295,7 +1373,8 @@
    "ability": "Heldenpose: Sieht mega aus, kann aber leider nicht viel.",
    "icon": "schwert",
    "idea": "i141",
-   "no": 40
+   "no": 40,
+   "set": "FH1"
   },
   {
    "id": "w_haemmerchen",
@@ -1311,7 +1390,8 @@
    "ability": "",
    "icon": "werkzeug",
    "idea": "i142",
-   "no": 41
+   "no": 41,
+   "set": "FH1"
   },
   {
    "id": "w_klatsche",
@@ -1329,7 +1409,8 @@
    "vsBonus": 3,
    "icon": "werkzeug",
    "idea": "i143",
-   "no": 42
+   "no": 42,
+   "set": "FH1"
   },
   {
    "id": "kl_fussnaegel",
@@ -1346,7 +1427,8 @@
    "noGuard": true,
    "icon": "schuh",
    "idea": "i144",
-   "no": 47
+   "no": 47,
+   "set": "FH1"
   },
   {
    "id": "kl_winterstiefel",
@@ -1363,7 +1445,8 @@
    "ability": "+3 im Kampf, aber -2 beim Weglaufen.",
    "icon": "schuh",
    "idea": "i145",
-   "no": 48
+   "no": 48,
+   "set": "FH1"
   },
   {
    "id": "kl_sandalen",
@@ -1379,7 +1462,8 @@
    "ability": "Mode-Verbrechen: Wirf vor dem Kampf eine Münze. Kopf: +2 extra. Zahl: -1.",
    "icon": "muenze",
    "idea": "i146",
-   "no": 49
+   "no": 49,
+   "set": "FH1"
   },
   {
    "id": "kl_sneaker",
@@ -1396,7 +1480,8 @@
    "ability": "+2 im Kampf, +1 beim Weglaufen.",
    "icon": "schuh",
    "idea": "i147",
-   "no": 50
+   "no": 50,
+   "set": "FH1"
   },
   {
    "id": "kl_speedo",
@@ -1413,7 +1498,8 @@
    "ability": "Superschnell, aber superpeinlich: +2 beim Weglaufen.",
    "icon": "hose",
    "idea": "i148",
-   "no": 51
+   "no": 51,
+   "set": "FH1"
   },
   {
    "id": "kl_enge_jeans",
@@ -1430,7 +1516,8 @@
    "ability": "+2 im Kampf, -1 beim Weglaufen.",
    "icon": "hose",
    "idea": "i149",
-   "no": 52
+   "no": 52,
+   "set": "FH1"
   },
   {
    "id": "kl_halloween",
@@ -1446,7 +1533,8 @@
    "ability": "Schreckgesicht: Würfle vor dem Kampf. Bei einer 6 flieht der Gegner, keine Beute.",
    "icon": "wuerfel",
    "idea": "i150",
-   "no": 53
+   "no": 53,
+   "set": "FH1"
   },
   {
    "id": "kl_cap",
@@ -1461,7 +1549,8 @@
    "slot": "kopf",
    "icon": "muetze",
    "idea": "i151",
-   "no": 54
+   "no": 54,
+   "set": "FH1"
   },
   {
    "id": "kl_fahrradhelm",
@@ -1477,7 +1566,8 @@
    "ability": "Einmal pro Spiel: Ignoriere eine Falle.",
    "icon": "helm",
    "idea": "i152",
-   "no": 55
+   "no": 55,
+   "set": "FH1"
   },
   {
    "id": "bestie",
@@ -1492,7 +1582,8 @@
    "sim": "fight1",
    "color": "#3d3d8f",
    "idea": "i153",
-   "no": 10
+   "no": 10,
+   "set": "FH1"
   },
   {
    "id": "f_nurlevel",
@@ -1507,7 +1598,8 @@
    "icon": "controller",
    "motif": "Held auf dem Sofa mit Controller in der Hand, müde Augen, Bildschirm leuchtet, Uhr zeigt tief in der Nacht, Snacks und Getränke um ihn herum",
    "idea": "i8",
-   "no": 72
+   "no": 72,
+   "set": "FH1"
   }
  ],
  "ideas": [

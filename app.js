@@ -1,5 +1,5 @@
 const TYPES={held:'Helden',gegner:'Gegner',waffe:'Waffen',klamotte:'Klamotten',fahrzeug:'Fahrzeuge',falle:'Fallen',klasse:'Klassen',sonder:'Sonderkarten'};
-const KEY='familyHeroesData';let D,saved,tab='uebersicht',filt={type:'',status:''};
+const KEY='familyHeroesData';let D,saved,tab='uebersicht',filt={type:'',status:'',set:''};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function load(){
   saved=await (await fetch('cards.json?'+Date.now())).json();saved.ideas=saved.ideas||[];
@@ -19,7 +19,7 @@ function download(name,text,type='application/json'){const a=document.createElem
 $('#btnExport').onclick=()=>download('cards.json',JSON.stringify(D,null,1));
 $('#btnReset').onclick=()=>{if(confirm('Lokale Änderungen verwerfen?')){localStorage.removeItem(KEY);D=JSON.parse(JSON.stringify(saved));render()}};
 const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',balance:'Balance-Test',extras:'Logo & Rückseiten','3d':'🧊 3D-Ansicht',druck:'Druck & Export'};
-function norm(){let mx=Math.max(0,...(D.cards||[]).map(c=>c.no||0));(D.cards||[]).forEach(c=>{if(c.icon&&window.ICONS&&!ICONS[c.icon]&&EMOJI2ICON[c.icon])c.icon=EMOJI2ICON[c.icon];if(!c.no)c.no=++mx});const m={};(D.cards||[]).forEach(c=>{m[c.id]=c;if((c.art||c.image)&&c.status!=='fertig')c.status='fertig'});(D.ideas||[]).forEach(i=>{if(i.cardId&&m[i.cardId]&&m[i.cardId].status==='fertig'&&i.status!=='karte')i.status='karte'})}
+function norm(){let mx=Math.max(0,...(D.cards||[]).map(c=>c.no||0));(D.cards||[]).forEach(c=>{if(c.icon&&window.ICONS&&!ICONS[c.icon]&&EMOJI2ICON[c.icon])c.icon=EMOJI2ICON[c.icon];if(!c.no)c.no=++mx;if(!c.set)c.set='FH1'});const m={};(D.cards||[]).forEach(c=>{m[c.id]=c;if((c.art||c.image)&&c.status!=='fertig')c.status='fertig'});(D.ideas||[]).forEach(i=>{if(i.cardId&&m[i.cardId]&&m[i.cardId].status==='fertig'&&i.status!=='karte')i.status='karte'})}
 function render(){norm();
   $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
   $('#view').innerHTML=VIEWS[tab]();updDirty();(AFTER[tab]||(()=>{}))();hydrate();
@@ -45,9 +45,10 @@ uebersicht(){
   return `<h2>Stand</h2><p>${D.cards.reduce((n,c)=>n+(c.qty||1),0)} Karten angelegt, davon ${D.cards.filter(c=>c.status!=='idee').length} Motive mit Bild fertig, <b>${todo} warten auf ein Bild</b>. Noch zu füllende Lücken (Ziel minus angelegt): <b>${gaps}</b>.</p><div class="stat">${t}</div>${cmp}
   <p>💡 <b>${(D.ideas||[]).filter(i=>i.status==='neu').length} offene Ideen</b> warten in der Ideenwerkstatt.</p><h2>So geht's</h2><ol><li><b>Ideenwerkstatt</b>: alles sammeln, auch Quatsch. Gute Ideen werden Karten.</li><li><b>+ Neue Idee</b>: Karte direkt anlegen, Werte eintragen.</li><li><b>Karte öffnen</b>: Der Gemini-Prompt steht direkt in der Karte. Kopieren, Bild erzeugen.</li><li>Bild bei Claude hochladen, ich setze die Karte und lege sie im Repo ab.</li><li><b>Balance-Test</b> prüft Werte, <b>Druck &amp; Export</b> liefert die Dateien für den Druckdienst.</li></ol><p><small>Änderungen hier liegen nur in deinem Browser. Mit „cards.json herunterladen“ sicherst du sie. Gib mir die Datei, dann übernehme ich sie ins Repo.</small></p>`},
 karten(){
-  const list=D.cards.filter(c=>(!filt.type||c.type===filt.type)&&(!filt.status||c.status===filt.status));
+  const list=D.cards.filter(c=>(!filt.type||c.type===filt.type)&&(!filt.status||c.status===filt.status)&&(!filt.set||(c.set||'FH1')===filt.set));
+  const sets=[...new Set(D.cards.map(c=>c.set||'FH1'))];
   return `<div class="row"><select style="width:auto" onchange="filt.type=this.value;render()"><option value="">Alle Typen</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${filt.type===k?'selected':''}>${v}</option>`).join('')}</select>
-  <select style="width:auto" onchange="filt.status=this.value;render()"><option value="">Alle</option><option ${filt.status==='fertig'?'selected':''}>fertig</option><option ${filt.status==='idee'?'selected':''}>idee</option></select><span>${list.length} Karten</span></div>
+  <select style="width:auto" onchange="filt.status=this.value;render()"><option value="">Alle</option><option ${filt.status==='fertig'?'selected':''}>fertig</option><option ${filt.status==='idee'?'selected':''}>idee</option></select>${sets.length>1?`<select style="width:auto" onchange="filt.set=this.value;render()"><option value="">Alle Sets</option>${sets.map(k=>`<option ${filt.set===k?'selected':''}>${k}</option>`).join('')}</select>`:''}<span>${list.length} Karten</span></div>
   <div class="row"><b>Kartennummer</b> <label style="margin:0">Gesamtzahl <input type="number" style="width:5rem" placeholder="${D.cards.length}" value="${D.meta.total||''}" onchange="D.meta.total=this.value?+this.value:undefined;if(!this.value)delete D.meta.total;dirty();render()"></label> <button onclick="renum()">Neu durchnummerieren</button> <small>(leer = Anzahl aller Karten)</small></div>
   <h3>Logo &amp; Rückseiten</h3><div class="grid">${(D.meta.extras||[]).map(e=>`<div class="tile" style="--c:#281909" onclick="tab='extras';render()">${e.image?`<img src="${esc(pending[e.image]||e.image)}" alt="">`:`<div class="ph">noch kein Bild</div>`}<span class="badge ${e.image?'fertig':'idee'}">${e.image?'fertig':'idee'}</span><b>${esc(e.name)}</b><span>${esc(e.hint||'')}</span></div>`).join('')}</div>
   <h3>Karten</h3><div class="grid">${list.map(tile).join('')}</div>
@@ -149,7 +150,7 @@ window.saveCard=(e,isNew,id)=>{
   e.preventDefault();const o=Object.fromEntries(new FormData(e.target));
   const num=k=>o[k]===''||o[k]==null?undefined:+o[k];
   const c=isNew?{id:(o.type[0]+'_'+o.name.toLowerCase().replace(/[^a-z0-9]+/g,'')+Date.now()%1000)}:D.cards.find(x=>x.id===id);
-  Object.assign(c,{type:o.type,name:o.name,subtitle:o.subtitle,motif:o.motif,status:o.status,image:o.image||null,qty:num('qty')??1});
+  if(isNew)c.set=D.meta.defaultSet||'FH1';Object.assign(c,{type:o.type,name:o.name,subtitle:o.subtitle,motif:o.motif,status:o.status,image:o.image||null,qty:num('qty')??1});
   ['power','bonus','run'].forEach(k=>{const v=num(k);if(v===undefined)delete c[k];else c[k]=v});
   if(c.type==='gegner'){c.bad=o.ability;delete c.ability}else c.ability=o.ability;
   if(isNew)D.cards.push(c);dirty();if($('#dlg').open)$('#dlg').close();if(isNew){filt.type=c.type;tab='karten'}render();return false};
@@ -265,7 +266,7 @@ function draw(c,img,sc=1){
     x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.moveTo(120,975);x.lineTo(W-120,975);x.stroke();x.fillStyle=INK;x.font='32px Anton';x.fillText(`BEUTE: ${c.loot} KARTE${c.loot>1?'N':''}  •  ${c.levels||1} LEVEL`,W/2,1012)}
   else{const t=c.ability||(c.type==='waffe'?`${c.hands===2?'ZWEIHÄNDIG':c.hands===1?'EINHÄNDIG':'ZUBEHÖR'}: ${fmt(c.bonus||0)} im Kampf.`:c.type==='klamotte'?`RÜSTUNG: ${fmt(c.bonus||0)} im Kampf.`:'');const i=t.indexOf(':');const head=i>0&&i<28?t.slice(0,i).toUpperCase():'';const body=i>0&&i<28?t.slice(i+1).trim():t;
     let y=908;if(head){x.fillText(head,W/2,y);y=952}else y=930;x.fillStyle=INK;x.font='26px "Comic Relief"';wrap(x,body,620).slice(0,3).forEach((l,j)=>x.fillText(l,W/2,y+j*32))}
-  x.fillStyle='#000';x.textAlign='left';x.textBaseline='middle';x.font='17px Anton';x.fillText('FH1 ★',88,1061);
+  x.fillStyle='#000';x.textAlign='left';x.textBaseline='middle';x.font='17px Anton';x.fillText((c.set||'FH1')+' ★',88,1061);
   if(c.no){x.textAlign='right';x.fillText(c.no+'/'+cardTotal(),W-88,1061)}
   return cv;
 }
@@ -305,7 +306,7 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';if(!sna
   <textarea id="pfull" rows="6" style="font-size:.78rem">${esc(promptFor(c))}</textarea>
   <div class="row"><button onclick="cp($('#pfull').value)">Prompt kopieren</button><button class="pri" onclick="gem($('#pfull').value)">→ Gemini</button><button onclick="styleRef('${hasPerson(c)?'person':'objekt'}')">Vorlage laden</button></div>
   <small>Vorlagenbild in Gemini mit anhängen${c.type==='held'?', bei Helden zusätzlich das Foto':''}.</small></div>
-  <details><summary>Mehr</summary>${c.type==='klamotte'?`<label>Ausrüstungsplatz<select onchange="qe('${id}','slot',this.value)">${[['kopf','Kopf'],['schuhe','Füße (Schuhwerk)'],['koerper','Körper (Pulli, Hose)']].map(([k,v])=>`<option value="${k}" ${(c.slot||'koerper')===k?'selected':''}>${v}</option>`).join('')}</select></label>`:''}<label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
+  <details><summary>Mehr</summary><label>Set (Edition, steht unten links auf der Karte)<input value="${esc(c.set||'FH1')}" maxlength="8" onchange="qe('${id}','set',this.value.trim()||'FH1')"></label>${c.type==='klamotte'?`<label>Ausrüstungsplatz<select onchange="qe('${id}','slot',this.value)">${[['kopf','Kopf'],['schuhe','Füße (Schuhwerk)'],['koerper','Körper (Pulli, Hose)']].map(([k,v])=>`<option value="${k}" ${(c.slot||'koerper')===k?'selected':''}>${v}</option>`).join('')}</select></label>`:''}<label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
   <label>Status<select onchange="qe('${id}','status',this.value)"><option ${c.status==='idee'?'selected':''}>idee</option><option ${c.status==='fertig'?'selected':''}>fertig</option></select></label>
   <button type="button" onclick="delCard('${id}')">Karte löschen</button></details>
   <div class="row"><button class="pri" onclick="finish('${id}')">Fertig</button></div></div></div>`;
