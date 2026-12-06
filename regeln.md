@@ -14,5 +14,5 @@ Mama: Lass uns reden (Gegner bis 8 geht einfach) | Papa: Neustart (1x neu würfe
 Nachbar 4 | Erzieherin 6 | Online-Verkäufer 8 | Lehrer 12 (gegen Kinder +3) | Finanzamt 18
 
 ## Ausrüstungs-Plätze
-- 2 Hände (Waffen), 2 Füße (Schuhe), 1 Kopf, maximal 1 Fahrzeug pro Held.
+- 2 Hände (Waffen), 1 Schuhkarte (Füße), 1 Kopf, maximal 1 Fahrzeug pro Held.
 - Slot-Erweiterer ("dritte Hand") erlaubt einen Platz doppelt zu belegen (Idee, noch offen).

@@ -1761,7 +1761,7 @@
   },
   {
    "id": "i119",
-   "text": "Ausrüstungs-Plätze: 2 Hände (Waffen), 2 Füße (Schuhe), 1 Kopf (Kopfsachen), maximal 1 Fahrzeug pro Held.",
+   "text": "Ausrüstungs-Plätze: 2 Hände (Waffen), 1 Schuhkarte (Füße), 1 Kopf (Kopfsachen), maximal 1 Fahrzeug pro Held.",
    "from": "Markus",
    "kind": "regel",
    "status": "entschieden",

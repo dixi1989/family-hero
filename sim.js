@@ -7,7 +7,7 @@ function equip(p){
   const w=p.items.filter(i=>i.type==='waffe').sort((a,b)=>b.bonus-a.bonus);
   let hands=2,b=0;
   w.forEach(i=>{const h=i.hands||0;if(h===0)b+=i.bonus;else if(hands>=h){hands-=h;b+=i.bonus}});
-  const cap={kopf:1,schuhe:2,koerper:2},cnt={};let crun=0;
+  const cap={kopf:1,schuhe:1,koerper:2},cnt={};let crun=0;
   p.items.filter(i=>i.type==='klamotte').sort((a,c)=>c.bonus-a.bonus).forEach(i=>{const sl=i.slot||'koerper';if((cnt[sl]||0)<cap[sl]){cnt[sl]=(cnt[sl]||0)+1;b+=i.bonus;crun+=i.run||0}});
   const shoes=p.items.some(i=>i.type==='klamotte'&&i.slot==='schuhe'&&!i.noGuard);
   const v=p.items.filter(i=>i.type==='fahrzeug').sort((a,c)=>c.bonus-a.bonus)[0];
