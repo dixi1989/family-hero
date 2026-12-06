@@ -19,7 +19,7 @@ function download(name,text,type='application/json'){const a=document.createElem
 $('#btnExport').onclick=()=>download('cards.json',JSON.stringify(D,null,1));
 $('#btnReset').onclick=()=>{if(confirm('Lokale Änderungen verwerfen?')){localStorage.removeItem(KEY);D=JSON.parse(JSON.stringify(saved));render()}};
 const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',balance:'Balance-Test',extras:'Logo & Rückseiten','3d':'🧊 3D-Ansicht',druck:'Druck & Export'};
-function norm(){const m={};(D.cards||[]).forEach(c=>{m[c.id]=c;if((c.art||c.image)&&c.status!=='fertig')c.status='fertig'});(D.ideas||[]).forEach(i=>{if(i.cardId&&m[i.cardId]&&m[i.cardId].status==='fertig'&&i.status!=='karte')i.status='karte'})}
+function norm(){let mx=Math.max(0,...(D.cards||[]).map(c=>c.no||0));(D.cards||[]).forEach(c=>{if(c.icon&&window.ICONS&&!ICONS[c.icon]&&EMOJI2ICON[c.icon])c.icon=EMOJI2ICON[c.icon];if(!c.no)c.no=++mx});const m={};(D.cards||[]).forEach(c=>{m[c.id]=c;if((c.art||c.image)&&c.status!=='fertig')c.status='fertig'});(D.ideas||[]).forEach(i=>{if(i.cardId&&m[i.cardId]&&m[i.cardId].status==='fertig'&&i.status!=='karte')i.status='karte'})}
 function render(){norm();
   $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
   $('#view').innerHTML=VIEWS[tab]();updDirty();(AFTER[tab]||(()=>{}))();hydrate();
@@ -45,6 +45,7 @@ karten(){
   const list=D.cards.filter(c=>(!filt.type||c.type===filt.type)&&(!filt.status||c.status===filt.status));
   return `<div class="row"><select style="width:auto" onchange="filt.type=this.value;render()"><option value="">Alle Typen</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${filt.type===k?'selected':''}>${v}</option>`).join('')}</select>
   <select style="width:auto" onchange="filt.status=this.value;render()"><option value="">Alle</option><option ${filt.status==='fertig'?'selected':''}>fertig</option><option ${filt.status==='idee'?'selected':''}>idee</option></select><span>${list.length} Karten</span></div>
+  <div class="row"><b>Kartennummer</b> <label style="margin:0">Gesamtzahl <input type="number" style="width:5rem" placeholder="${D.cards.length}" value="${D.meta.total||''}" onchange="D.meta.total=this.value?+this.value:undefined;if(!this.value)delete D.meta.total;dirty();render()"></label> <button onclick="renum()">Neu durchnummerieren</button> <small>(leer = Anzahl aller Karten)</small></div>
   <h3>Logo &amp; Rückseiten</h3><div class="grid">${(D.meta.extras||[]).map(e=>`<div class="tile" style="--c:#281909" onclick="tab='extras';render()">${e.image?`<img src="${esc(pending[e.image]||e.image)}" alt="">`:`<div class="ph">noch kein Bild</div>`}<span class="badge ${e.image?'fertig':'idee'}">${e.image?'fertig':'idee'}</span><b>${esc(e.name)}</b><span>${esc(e.hint||'')}</span></div>`).join('')}</div>
   <h3>Karten</h3><div class="grid">${list.map(tile).join('')}</div>
   <details style="margin-top:1rem"><summary><b>Sammel-Prompts &amp; Stil-Prompts</b></summary>${VIEWS.prompts()}</details>`},
@@ -117,6 +118,7 @@ window.ideaToCard=id=>{const i=D.ideas.find(x=>x.id===id);
 window.mkCard=id=>{const i=D.ideas.find(x=>x.id===id);const t=$('#itype').value,n=$('#iname').value.trim()||'Neue Karte';
   const c={id:t[0]+'_'+Date.now()%100000,type:t,name:n,subtitle:'',ability:'',motif:i.text,status:'idee',image:null,qty:1,idea:id};D.cards.push(c);i.status='karte';i.cardId=c.id;dirty();$('#dlg').close();render();edit(c.id)};
 
+window.renum=()=>{if(!confirm('Alle Karten neu durchnummerieren (Reihenfolge: Typ, dann Liste)? Die Nummern auf den Karten ändern sich dabei.'))return;const o=Object.keys(TYPES);[...D.cards].sort((a,b)=>o.indexOf(a.type)-o.indexOf(b.type)).forEach((c,i)=>c.no=i+1);dirty();render()};
 window.cp=t=>{navigator.clipboard.writeText(t).then(()=>toast('Kopiert'))};
 function toast(m){const d=document.createElement('div');d.textContent=m;d.style='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:.5rem 1rem;border-radius:8px;z-index:99';document.body.append(d);setTimeout(()=>d.remove(),1200)}
 function csv(){return 'Name;Typ;Anzahl;Datei\n'+D.cards.filter(c=>c.image).map(c=>[c.name,TYPES[c.type],c.qty||1,c.image.split('/').pop()].join(';')).join('\n')}
@@ -200,7 +202,7 @@ async function saveRepo(){
   let ok=false;const b=$('#btnRepo');b.disabled=true;b.textContent='Speichere…';
   try{
     const sg=Object.fromEntries(saved.cards.map(x=>[x.id,JSON.stringify(x)]));
-    for(const x of D.cards.filter(x=>x.art)){const path='cards/'+x.id+'.png';if(sg[x.id]!==JSON.stringify(x)||pending[x.art]){x.image=path;pending[path]=URL.createObjectURL(await renderBlob(x,1))}}
+    for(const x of D.cards.filter(x=>x.art)){const path='cards/'+x.id+'.png';if(sg[x.id]!==JSON.stringify(x)||pending[x.art]||cardTotal()!==(saved.meta.total||saved.cards.length)){x.image=path;pending[path]=URL.createObjectURL(await renderBlob(x,1))}}
     for(const [path,url] of Object.entries(pending)){
       const blob=await (await fetch(url)).blob();await put(c,path,await b64blob(blob),'Karte '+path.split('/').pop());delete pending[path]}
     await put(c,'cards.json',b64txt(JSON.stringify(D,null,1)+'\n'),'Kartendaten aktualisiert');
@@ -214,7 +216,10 @@ $('#btnRepo').onclick=saveRepo;
 const COL={held:'#26568c',gegner:'#8c1e1e',waffe:'#7a4a1f',klamotte:'#6a3c6e',fahrzeug:'#2f7a45',falle:'#a85d00',klasse:'#1f7d7d',sonder:'#a57823'};
 function wrap(x,text,w){const out=[];let l='';for(const wd of text.split(' ')){const t=l?l+' '+wd:wd;if(x.measureText(t).width>w&&l){out.push(l);l=wd}else l=t}if(l)out.push(l);return out}
 function rr(x,a,b,c,d,r,fill,stroke,lw){x.beginPath();x.roundRect(a,b,c-a,d-b,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}}
-const DEFI={waffe:'⚔️',klamotte:'👕',fahrzeug:'🚗',falle:'⚠️',klasse:'⭐',sonder:'✨'};
+const DEFI={waffe:'schwert',klamotte:'shirt',fahrzeug:'auto',falle:'warnung',klasse:'stern',sonder:'funke'};
+const ICOIMG={};
+const iconLoad=async c=>{const n=c.icon===undefined?DEFI[c.type]:c.icon;if(!n||!window.ICONS||!ICONS[n]||ICOIMG[n])return;await new Promise(r=>{const im=new Image();im.onload=()=>{ICOIMG[n]=im;r()};im.onerror=r;im.src=iconUrl(n)})};
+const cardTotal=()=>(D.meta&&D.meta.total)||D.cards.length;
 const EMO=['⚔️','🗡️','🛡️','🔫','🏹','👕','👖','🧢','👟','🧦','🚗','🚜','🏍️','🚲','🛹','🍕','🥦','🍆','🐟','💊','🥤','🍬','🧺','⚠️','💥','💤','⭐','✨','🔥','⚽','🎮','🔧','🧱','💩','🏊','🎧'];
 const fmt=n=>(n>0?'+':'')+n;
 const decodeImg=async b=>{try{return await createImageBitmap(b)}catch(e1){
@@ -230,7 +235,7 @@ function draw(c,img,sc=1){
   for(let y=0;y<sm.height;y++)for(let x=0;x<sm.width;x++){const p=at(x,y);if(Math.abs(p[0]-bg[0])+Math.abs(p[1]-bg[1])+Math.abs(p[2]-bg[2])>70&&x>4&&y>4&&x<sm.width-4&&y<sm.height-4){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}}
   const pad=10;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(sm.width,x1+pad);y1=Math.min(sm.height,y1+pad);
   const cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);const x=cv.getContext('2d');x.scale(sc,sc);
-  x.fillStyle=gg?'#2d1e23':col;x.fillRect(0,0,W,H);rr(x,50,50,W-50,H-50,30,gg?'#d6b496':'#f4d6a0',INK,6);
+  x.fillStyle=gg?'#2d1e23':col;x.fillRect(0,0,W,H);x.save();x.translate(W/2,H/2);x.scale(1.028,1.019);x.translate(-W/2,-H/2);rr(x,50,50,W-50,H-50,30,gg?'#d6b496':'#f4d6a0',INK,6);
   rr(x,78,74,W-78,196,20,col,INK,5);
   x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=3;x.lineJoin='round';
   const nm=(c.name||'').toUpperCase();let s=62;do{x.font=s+'px Anton';s-=2}while(x.measureText(nm).width>620&&s>20);
@@ -249,7 +254,8 @@ function draw(c,img,sc=1){
   else if(c.bonus)badge(fmt(c.bonus),'BONUS',149);
   else if(c.run>0&&c.run<50)badge(fmt(c.run),'FLUCHT',149);
   const ic=c.icon===undefined?(DEFI[c.type]||''):c.icon;
-  if(ic){x.beginPath();x.arc(W-149,279,65,0,7);x.fillStyle='#fff4dc';x.fill();x.strokeStyle=INK;x.lineWidth=6;x.stroke();x.fillStyle=INK;x.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillText(ic,W-149,282)}
+  if(ic){x.beginPath();x.arc(W-149,279,65,0,7);x.fillStyle='#fff4dc';x.fill();x.strokeStyle=INK;x.lineWidth=6;x.stroke();
+    if(ICOIMG[ic])x.drawImage(ICOIMG[ic],W-149-40,279-40,80,80);else{x.fillStyle=INK;x.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillText(ic,W-149,282)}}
   const by=gg?822:872;rr(x,78,by,W-78,1048,20,'#fff4dc',INK,4);
   x.fillStyle=col;x.font='34px Anton';
   if(gg){x.fillText('SCHLIMME SACHE',W/2,853);x.fillStyle=INK;x.font='28px "Comic Relief"';wrap(x,c.bad||'',620).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,901+i*36));
@@ -257,11 +263,13 @@ function draw(c,img,sc=1){
   else{const t=c.ability||(c.type==='waffe'?`${c.hands===2?'ZWEIHÄNDIG':c.hands===1?'EINHÄNDIG':'ZUBEHÖR'}: ${fmt(c.bonus||0)} im Kampf.`:c.type==='klamotte'?`RÜSTUNG: ${fmt(c.bonus||0)} im Kampf.`:'');const i=t.indexOf(':');const head=i>0&&i<28?t.slice(0,i).toUpperCase():'';const body=i>0&&i<28?t.slice(i+1).trim():t;
     let y=908;if(head){x.fillText(head,W/2,y);y=952}else y=930;x.fillStyle=INK;x.font='26px "Comic Relief"';wrap(x,body,620).slice(0,3).forEach((l,j)=>x.fillText(l,W/2,y+j*32))}
   x.fillStyle='#000';x.textAlign='left';x.textBaseline='middle';x.font='17px Anton';x.fillText('FH1 ★',88,1061);
+  if(c.no){x.textAlign='right';x.fillText(c.no+'/'+cardTotal(),W-88,1061)}
+  x.restore();
   return cv;
 }
-async function renderBlob(c,sc=1){await Promise.all(['64px Anton','28px "Comic Relief"'].map(f=>document.fonts.load(f)));const cv=draw(c,await artBmp(c),sc);return new Promise(r=>cv.toBlob(r,'image/png'))}
+async function renderBlob(c,sc=1){await iconLoad(c);await Promise.all(['64px Anton','28px "Comic Relief"'].map(f=>document.fonts.load(f)));const cv=draw(c,await artBmp(c),sc);return new Promise(r=>cv.toBlob(r,'image/png'))}
 const ucache={};
-async function renderUrl(c,sc){const key=JSON.stringify([c,sc,pending[c.art]]);if(!ucache[key])ucache[key]=URL.createObjectURL(await renderBlob(c,sc));return ucache[key]}
+async function renderUrl(c,sc){const key=JSON.stringify([c,sc,pending[c.art],cardTotal()]);if(!ucache[key])ucache[key]=URL.createObjectURL(await renderBlob(c,sc));return ucache[key]}
 function hydrate(){document.querySelectorAll('img[data-card]').forEach(async im=>{const c=D.cards.find(x=>x.id===im.dataset.card);if(!c||!c.art)return;try{im.src=await renderUrl(c,+im.dataset.sc||.5)}catch(e){console.error(e)}})}
 window.upImg=async(id,file)=>{
   if(!file)return;const c=D.cards.find(x=>x.id===id);
@@ -271,6 +279,9 @@ window.upImg=async(id,file)=>{
 };
 let qt;
 window.qe=(id,k,v,num)=>{const c=D.cards.find(x=>x.id===id);if(num){if(v==='')delete c[k];else c[k]=+v}else if(v==null)delete c[k];else c[k]=v;dirty();clearTimeout(qt);qt=setTimeout(async()=>{const p=$('#prev');if(p&&c.art)p.src=await renderUrl(c,.6)},150)};
+const icoName=c=>c.icon===undefined?DEFI[c.type]:c.icon;
+const icoSum=c=>{const n=icoName(c);return n&&ICONS[n]?`<img src="${iconUrl(n)}" width="34" height="34"> ${ICONS[n][0]}${c.icon===undefined?' (Standard)':''}`:(n?esc(n):'kein Icon')};
+window.setIcon=(id,v)=>{qe(id,'icon',v);const c=D.cards.find(x=>x.id===id);$('#icosum').innerHTML=icoSum(c);$('#icodd').open=false};
 window.pUp=id=>{const c=D.cards.find(x=>x.id===id),t=$('#pfull');if(t)t.value=promptFor(c)};
 let snap=null;
 const cardChanged=()=>{if(!snap)return false;const c=D.cards.find(x=>x.id===snap.id);return !c||JSON.stringify(c)!==snap.card||(c.art&&pending[c.art])!==snap.pend};
@@ -282,9 +293,9 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';if(!sna
   const inp=(k,l,t='number')=>`<label>${l}<input type="${t}" value="${esc(c[k]??'')}" oninput="qe('${id}','${k}',this.value,${t==='number'})"></label>`;
   $('#dlg').innerHTML=`<div class="qedit"><div class="qprev"><img id="prev" ${c.art?`data-card="${id}" data-sc=".6"`:`src="${esc(imgSrc(c))}"`} alt=""><small>${c.art?'Vorschau aktualisiert sich beim Tippen':'Fertiges Bild, Text nicht änderbar. Neues Bild hochladen, dann geht es live.'}</small></div>
   <div class="qform"><h3>${esc(c.name)}</h3>${inp('name','Name','text')}${inp('subtitle','Untertitel','text')}
-  <div class="two">${gg?inp('power','Stärke')+inp('loot','Beute-Karten')+inp('levels','Level'):inp('bonus','Bonus')+inp('run','Flucht')}${inp('qty','Anzahl im Deck')}</div>
+  <div class="two">${gg?inp('power','Stärke')+inp('loot','Beute-Karten')+inp('levels','Level'):inp('bonus','Bonus')+inp('run','Flucht')}${inp('qty','Anzahl im Deck')}${inp('no','Kartennr. (x/'+cardTotal()+')')}</div>
   <label>${gg?'Schlimme Sache':'Effekt (Titel vor dem Doppelpunkt wird fett)'}<textarea oninput="qe('${id}','${gg?'bad':'ability'}',this.value)">${esc((gg?c.bad:c.ability)||'')}</textarea></label>
-  ${gg?'':`<label>Icon (rechts oben)</label><div>${EMO.map(e=>`<span class="chip" onclick="qe('${id}','icon','${e}');document.getElementById('icoin').value='${e}'">${e}</span>`).join('')}<span class="chip" onclick="qe('${id}','icon','');document.getElementById('icoin').value=''">kein Icon</span><span class="chip" onclick="qe('${id}','icon',null);document.getElementById('icoin').value=''">Standard</span></div><input id="icoin" placeholder="oder eigenes Emoji einfügen" value="${esc(c.icon??'')}" oninput="qe('${id}','icon',this.value)">`}
+  ${gg?'':`<label>Icon (rechts oben)</label><details class="icodd" id="icodd"><summary id="icosum">${icoSum(c)}</summary><div class="icogrid">${Object.entries(ICONS).map(([k,v])=>`<button type="button" title="${v[0]}" onclick="setIcon('${id}','${k}')"><img src="${iconUrl(k)}" alt="${v[0]}"></button>`).join('')}<button type="button" onclick="setIcon('${id}','')">kein Icon</button><button type="button" onclick="setIcon('${id}',null)">Standard</button></div></details>`}
   <label>Neues Bild (Gemini) hochladen</label><input type="file" accept="image/*" onchange="upImg('${id}',this.files[0])">
   <div class="box" style="margin:.7rem 0"><b>🎨 Gemini-Prompt</b> <small id="pmode">${hasPerson(c)?'👤 mit Person':'📦 nur Objekt'}</small>
   <label>Bild-Motiv<textarea oninput="qe('${id}','motif',this.value);pUp('${id}')">${esc(c.motif||'')}</textarea></label>

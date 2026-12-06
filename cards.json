@@ -67,7 +67,8 @@
    "motif": "Weise Heldin auf Sessel-Thron, Notizblock als Zauberbuch, ruhiges Leuchten",
    "sim": "talk8",
    "color": "#6a3c6e",
-   "art": "art/mama.png"
+   "art": "art/mama.png",
+   "no": 1
   },
   {
    "id": "papa",
@@ -81,7 +82,8 @@
    "motif": "Sportlicher Held, Laptop als Schild, USB-Kabel als Lasso, kleine grüne Pupswolke",
    "sim": "reroll",
    "color": "#26568c",
-   "art": "art/papa.png"
+   "art": "art/papa.png",
+   "no": 2
   },
   {
    "id": "grosser",
@@ -97,7 +99,8 @@
    "kid": true,
    "simP": 0.33,
    "color": "#a82d28",
-   "art": "art/grosser.png"
+   "art": "art/grosser.png",
+   "no": 3
   },
   {
    "id": "kleiner",
@@ -112,7 +115,8 @@
    "sim": "run3",
    "kid": true,
    "color": "#237346",
-   "art": "art/kleiner.png"
+   "art": "art/kleiner.png",
+   "no": 4
   },
   {
    "id": "cousine",
@@ -127,7 +131,8 @@
    "sim": "fight1",
    "kid": true,
    "color": "#b03c78",
-   "art": "art/cousine.png"
+   "art": "art/cousine.png",
+   "no": 5
   },
   {
    "id": "tante",
@@ -141,7 +146,8 @@
    "motif": "Bastelfee mit Flügeln, Heißklebepistole als Zauberstab, Münzen und Glitzer",
    "sim": "fight1",
    "color": "#147d7d",
-   "art": "art/tante.png"
+   "art": "art/tante.png",
+   "no": 6
   },
   {
    "id": "onkel",
@@ -155,7 +161,8 @@
    "motif": "Mechaniker-Held mit riesigem Schraubenschlüssel neben verdächtig zusammengeflicktem Kleinwagen",
    "sim": "keepitem",
    "color": "#50555f",
-   "art": "art/onkel.png"
+   "art": "art/onkel.png",
+   "no": 7
   },
   {
    "id": "opa",
@@ -169,7 +176,8 @@
    "motif": "Jubelnder Held auf grünem Traktor mit rot-weißem Fanschal",
    "sim": "vehicle2",
    "color": "#3c6928",
-   "art": "art/opa.png"
+   "art": "art/opa.png",
+   "no": 8
   },
   {
    "id": "omi",
@@ -183,7 +191,8 @@
    "motif": "Küchen-Heldin mit Kochlöffel und dampfendem Topf, Peace-Zeichen mit zwei Fingern vor dem Mund",
    "sim": "fight1",
    "color": "#be5a1e",
-   "art": "art/omi.png"
+   "art": "art/omi.png",
+   "no": 9
   },
   {
    "id": "uromi",
@@ -198,7 +207,8 @@
    "sim": "none",
    "color": "#a57823",
    "icon": "",
-   "art": "art/uromi.png"
+   "art": "art/uromi.png",
+   "no": 48
   },
   {
    "id": "nachbar",
@@ -214,7 +224,8 @@
    "qty": 3,
    "motif": "Grimmiger Nachbar im Bademantel mit Besen",
    "sim": "malus2",
-   "art": "art/nachbar.png"
+   "art": "art/nachbar.png",
+   "no": 10
   },
   {
    "id": "erzieherin",
@@ -230,7 +241,8 @@
    "qty": 3,
    "motif": "Strenge Erzieherin mit riesiger Aufräumkiste",
    "sim": "skip",
-   "art": "art/erzieherin.png"
+   "art": "art/erzieherin.png",
+   "no": 11
   },
   {
    "id": "verkaeufer",
@@ -246,7 +258,8 @@
    "qty": 2,
    "motif": "Zwielichtiger Online-Verkäufer mit wackeligem Paketstapel",
    "sim": "loseitem",
-   "art": "art/verkaeufer.png"
+   "art": "art/verkaeufer.png",
+   "no": 12
   },
   {
    "id": "lehrer",
@@ -263,7 +276,8 @@
    "qty": 2,
    "motif": "Lehrer mit gigantischem Rotstift",
    "sim": "malus3",
-   "art": "art/lehrer.png"
+   "art": "art/lehrer.png",
+   "no": 13
   },
   {
    "id": "finanzamt",
@@ -279,7 +293,8 @@
    "qty": 1,
    "motif": "Finanzamt-Monster aus Aktenordnern mit Stempelfäusten",
    "sim": "loseall",
-   "art": "art/finanzamt.png"
+   "art": "art/finanzamt.png",
+   "no": 14
   },
   {
    "id": "klotzpistole",
@@ -293,7 +308,9 @@
    "image": "cards/klotzpistole.png",
    "qty": 2,
    "motif": "Spielzeugpistole aus bunten Bausteinen",
-   "art": "art/klotzpistole.jpg"
+   "art": "art/klotzpistole.jpg",
+   "no": 17,
+   "icon": "pistole"
   },
   {
    "id": "nerf",
@@ -307,7 +324,9 @@
    "image": "cards/nerf.png",
    "qty": 1,
    "motif": "Schaumstoffpfeil-Blaster, knallbunt",
-   "art": "art/nerf.jpg"
+   "art": "art/nerf.jpg",
+   "no": 18,
+   "icon": "pistole"
   },
   {
    "id": "kissen",
@@ -321,7 +340,8 @@
    "image": "cards/kissen.png",
    "qty": 1,
    "motif": "Gerolltes Sofakissen als Keule",
-   "art": "art/kissen.jpg"
+   "art": "art/kissen.jpg",
+   "no": 19
   },
   {
    "id": "schlappen",
@@ -335,7 +355,9 @@
    "image": "cards/schlappen.png",
    "qty": 1,
    "motif": "Abgewetzter karierter Hausschuh, bedrohlich gehalten",
-   "art": "art/schlappen.jpg"
+   "art": "art/schlappen.jpg",
+   "no": 20,
+   "icon": "schuh"
   },
   {
    "id": "ladekabel",
@@ -349,7 +371,8 @@
    "image": "cards/ladekabel.png",
    "qty": 1,
    "motif": "Kaputtes Ladekabel mit Klebeband, Funken sprühend",
-   "art": "art/ladekabel.jpg"
+   "art": "art/ladekabel.jpg",
+   "no": 21
   },
   {
    "id": "panzertape",
@@ -363,7 +386,8 @@
    "image": "cards/panzertape.png",
    "qty": 2,
    "motif": "Dicke Rolle silbernes Panzertape",
-   "art": "art/panzertape.jpg"
+   "art": "art/panzertape.jpg",
+   "no": 22
   },
   {
    "id": "ersatzpfeile",
@@ -377,7 +401,9 @@
    "image": "cards/ersatzpfeile.png",
    "qty": 1,
    "motif": "Bündel bunter Schaumstoffpfeile im Köcher",
-   "art": "art/ersatzpfeile.jpg"
+   "art": "art/ersatzpfeile.jpg",
+   "no": 23,
+   "icon": "bogen"
   },
   {
    "id": "pulli",
@@ -390,7 +416,9 @@
    "image": "cards/pulli.png",
    "qty": 1,
    "motif": "Kapuzenpulli mit Klötzchen-Muster",
-   "art": "art/pulli.jpg"
+   "art": "art/pulli.jpg",
+   "no": 26,
+   "icon": "shirt"
   },
   {
    "id": "jeans",
@@ -403,7 +431,9 @@
    "image": "cards/jeans.png",
    "qty": 1,
    "motif": "Löchrige Jeans mit bunten Flicken",
-   "art": "art/jeans.jpg"
+   "art": "art/jeans.jpg",
+   "no": 27,
+   "icon": "hose"
   },
   {
    "id": "muetze",
@@ -417,7 +447,9 @@
    "image": "cards/muetze.png",
    "qty": 1,
    "motif": "Einsame Wollmütze, traurig, im Rampenlicht",
-   "art": "art/muetze.jpg"
+   "art": "art/muetze.jpg",
+   "no": 28,
+   "icon": "muetze"
   },
   {
    "id": "kleinwagen",
@@ -431,7 +463,9 @@
    "image": "cards/kleinwagen.png",
    "qty": 1,
    "motif": "Verbeulter, geflickter Kleinwagen mit mehrfarbigen Türen",
-   "art": "art/kleinwagen.jpg"
+   "art": "art/kleinwagen.jpg",
+   "no": 30,
+   "icon": "auto"
   },
   {
    "id": "gator",
@@ -445,7 +479,9 @@
    "image": "cards/gator.png",
    "qty": 1,
    "motif": "Grün-gelber kleiner Geländewagen mit Ladefläche",
-   "art": "art/gator.jpg"
+   "art": "art/gator.jpg",
+   "no": 31,
+   "icon": "auto"
   },
   {
    "id": "traktor",
@@ -459,7 +495,9 @@
    "image": "cards/traktor.png",
    "qty": 1,
    "motif": "Alter grüner Traktor",
-   "art": "art/traktor.jpg"
+   "art": "art/traktor.jpg",
+   "no": 32,
+   "icon": "traktor"
   },
   {
    "id": "quad",
@@ -473,7 +511,9 @@
    "image": "cards/quad.png",
    "qty": 1,
    "motif": "Viel zu schnelles Elektro-Quad mit Rauchwolken",
-   "art": "art/quad.jpg"
+   "art": "art/quad.jpg",
+   "no": 33,
+   "icon": "motorrad"
   },
   {
    "id": "f_hmf",
@@ -486,7 +526,8 @@
    "image": "cards/f_hmf.png",
    "qty": 1,
    "motif": "Kind mit roten Punkten, Fieberthermometer, Taschentuchberg",
-   "art": "art/f_hmf.jpg"
+   "art": "art/f_hmf.jpg",
+   "no": 36
   },
   {
    "id": "f_hausaufgaben",
@@ -499,7 +540,9 @@
    "image": "cards/f_hausaufgaben.png",
    "qty": 1,
    "motif": "Riesiger Berg Hausaufgabenhefte, schwankend",
-   "art": "art/f_hausaufgaben.jpg"
+   "art": "art/f_hausaufgaben.jpg",
+   "no": 37,
+   "icon": "warnung"
   },
   {
    "id": "f_ueberstunden",
@@ -512,7 +555,8 @@
    "image": "cards/f_ueberstunden.png",
    "qty": 1,
    "motif": "Müder Bürostuhl um Mitternacht, Kaffeetassenberg",
-   "art": "art/f_ueberstunden.jpg"
+   "art": "art/f_ueberstunden.jpg",
+   "no": 38
   },
   {
    "id": "f_paedtag",
@@ -525,7 +569,8 @@
    "image": "cards/f_paedtag.png",
    "qty": 1,
    "motif": "Verschlossene Kita-Tür mit Schild, Kinder fliegen heraus",
-   "art": "art/f_paedtag.jpg"
+   "art": "art/f_paedtag.jpg",
+   "no": 39
   },
   {
    "id": "k_uebernaechtigt",
@@ -537,7 +582,9 @@
    "image": "cards/k_uebernaechtigt.png",
    "qty": 1,
    "motif": "Zombie-Held mit Kaffeetasse und Augenringen",
-   "art": "art/k_uebernaechtigt.jpg"
+   "art": "art/k_uebernaechtigt.jpg",
+   "no": 45,
+   "icon": "schlaf"
   },
   {
    "id": "k_sportlich",
@@ -549,7 +596,8 @@
    "image": "cards/k_sportlich.png",
    "qty": 1,
    "motif": "Held im Trainingsanzug mit Pokal, Stirnband",
-   "art": "art/k_sportlich.jpg"
+   "art": "art/k_sportlich.jpg",
+   "no": 46
   },
   {
    "id": "k_vollgefressen",
@@ -562,7 +610,8 @@
    "qty": 1,
    "motif": "Satter Held mit Kugelbauch und Tellerstapel",
    "person": true,
-   "art": "art/k_vollgefressen.jpg"
+   "art": "art/k_vollgefressen.jpg",
+   "no": 47
   },
   {
    "id": "s_hoerbuch",
@@ -574,7 +623,9 @@
    "image": "cards/s_hoerbuch.png",
    "qty": 1,
    "motif": "Kopfhörer mit Musiknoten, Gegner schnarcht",
-   "art": "art/s_hoerbuch.jpg"
+   "art": "art/s_hoerbuch.jpg",
+   "no": 49,
+   "icon": "kopfhoerer"
   },
   {
    "id": "s_suedurlaub",
@@ -586,7 +637,8 @@
    "image": "cards/s_suedurlaub.png",
    "qty": 1,
    "motif": "Strandliege, Sonnenschirm, Koffer, Palmen",
-   "art": "art/s_suedurlaub.jpg"
+   "art": "art/s_suedurlaub.jpg",
+   "no": 50
   },
   {
    "id": "s_pool",
@@ -598,7 +650,9 @@
    "image": "cards/s_pool.png",
    "qty": 1,
    "motif": "Aufblasbares Krokodil im Gartenpool, Wasserfontäne",
-   "art": "art/s_pool.jpg"
+   "art": "art/s_pool.jpg",
+   "no": 51,
+   "icon": "welle"
   },
   {
    "id": "f_laugenstange",
@@ -613,7 +667,9 @@
    "motif": "Riesige Laugenstange mit Klebefäden an einer Kinderhand, Waffe klebt daran fest",
    "idea": "i101",
    "person": false,
-   "art": "art/f_laugenstange.jpg"
+   "art": "art/f_laugenstange.jpg",
+   "no": 40,
+   "icon": "warnung"
   },
   {
    "id": "f_popel",
@@ -627,7 +683,8 @@
    "qty": 1,
    "motif": "Grüner, klebriger Popel am Pulloverärmel, der Fäden zieht, alle schauen angeekelt",
    "idea": "i102",
-   "art": "art/f_popel.jpg"
+   "art": "art/f_popel.jpg",
+   "no": 41
   },
   {
    "id": "f_ball",
@@ -641,7 +698,9 @@
    "qty": 1,
    "motif": "Fußball fliegt gegen einen Helden, der sich mit schmerzverzerrtem Gesicht und Sternchen um den Kopf zusammenkrümmt, lustiger Cartoon, harmlos",
    "idea": "i103",
-   "art": "art/f_ball.jpg"
+   "art": "art/f_ball.jpg",
+   "no": 42,
+   "icon": "ball"
   },
   {
    "id": "g_baum",
@@ -658,7 +717,8 @@
    "qty": 1,
    "motif": "Großer lustiger Baum mit Beinen, Armen aus Ästen, Händen und grimmigem Gesicht, Blätter fliegen, Vögel im Geäst",
    "idea": "i104",
-   "art": "art/g_baum.jpg"
+   "art": "art/g_baum.jpg",
+   "no": 15
   },
   {
    "id": "s_kaubonbons",
@@ -672,7 +732,9 @@
    "motif": "Bunte Tüte voller klebriger Kaubonbons, ein Bonbon hängt als Kaugummifaden zwischen den Zähnen eines Helden, der stark aufgepumpt aussieht",
    "idea": "i105",
    "bonus": 2,
-   "art": "art/s_kaubonbons.jpg"
+   "art": "art/s_kaubonbons.jpg",
+   "no": 52,
+   "icon": "bonbon"
   },
   {
    "id": "s_cola",
@@ -686,7 +748,9 @@
    "qty": 1,
    "motif": "Kalte Colaflasche ohne Markenzeichen, Kohlensäureblasen sprudeln, Held jubelt und hat Superkräfte-Funken, Eltern im Hintergrund nicken widerwillig",
    "idea": "i106",
-   "art": "art/s_cola.jpg"
+   "art": "art/s_cola.jpg",
+   "no": 53,
+   "icon": "getraenk"
   },
   {
    "id": "s_kindercola",
@@ -700,7 +764,9 @@
    "qty": 2,
    "motif": "Kleine Kinderflasche mit braunem Saft ohne Markenzeichen, Strohhalm, Heiligenschein und ein 'zuckerfrei'-Herzchen, Held trinkt brav",
    "idea": "i107",
-   "art": "art/s_kindercola.jpg"
+   "art": "art/s_kindercola.jpg",
+   "no": 54,
+   "icon": "getraenk"
   },
   {
    "id": "f_strasse",
@@ -713,7 +779,9 @@
    "qty": 1,
    "motif": "Straße mit rot-weißer Absperrung, Umleitungsschild und Baustellenlicht, ein Fahrzeug mit Held steht ratlos davor",
    "idea": "i108",
-   "art": "art/f_strasse.jpg"
+   "art": "art/f_strasse.jpg",
+   "no": 43,
+   "icon": "warnung"
   },
   {
    "id": "s_pizzaschnecken",
@@ -727,7 +795,9 @@
    "qty": 2,
    "motif": "Blech mit dampfenden Pizzaschnecken, Käse zieht Fäden, ein Held strahlt und hat Superkraft-Funken um sich",
    "idea": "i109",
-   "art": "art/s_pizzaschnecken.jpg"
+   "art": "art/s_pizzaschnecken.jpg",
+   "no": 55,
+   "icon": "pizza"
   },
   {
    "id": "s_brokkoli",
@@ -741,7 +811,9 @@
    "qty": 2,
    "motif": "Riesiger Brokkoli mit grimmigem Gesicht auf einem Teller, ein Held schaut angewidert und hält sich die Nase zu",
    "idea": "i110",
-   "art": "art/s_brokkoli.jpg"
+   "art": "art/s_brokkoli.jpg",
+   "no": 56,
+   "icon": "brokkoli"
   },
   {
    "id": "s_aubergine",
@@ -755,7 +827,9 @@
    "qty": 2,
    "motif": "Riesige violette Aubergine mit fieser Grimasse auf einem Teller, ein Held schüttelt sich angewidert",
    "idea": "i111",
-   "art": "art/s_aubergine.jpg"
+   "art": "art/s_aubergine.jpg",
+   "no": 57,
+   "icon": "aubergine"
   },
   {
    "id": "s_fisch",
@@ -769,7 +843,9 @@
    "qty": 1,
    "motif": "Ganzer Fisch mit Glubschaugen auf einem Teller, riecht grün, ein Held hält sich die Nase zu",
    "idea": "i111",
-   "art": "art/s_fisch.jpg"
+   "art": "art/s_fisch.jpg",
+   "no": 58,
+   "icon": "fisch"
   },
   {
    "id": "s_medikament",
@@ -783,7 +859,9 @@
    "qty": 1,
    "motif": "Riesiger Löffel mit giftgrüner, blubbernder Medizin, ein Held verzieht das ganze Gesicht",
    "idea": "i112",
-   "art": "art/s_medikament.jpg"
+   "art": "art/s_medikament.jpg",
+   "no": 59,
+   "icon": "pille"
   },
   {
    "id": "f_waesche",
@@ -798,7 +876,9 @@
    "motif": "Held schleppt einen riesigen Wäscheberg, Socken fliegen durch die Luft",
    "idea": "i113",
    "person": false,
-   "art": "art/f_waesche.jpg"
+   "art": "art/f_waesche.jpg",
+   "no": 44,
+   "icon": "haufen"
   },
   {
    "id": "k_unterhose",
@@ -812,7 +892,9 @@
    "qty": 1,
    "motif": "Weiße Unterhose mit dicker brauner Bremsspur an einer Wäscheleine, Fliegen drumherum, Held hält sich die Nase zu",
    "idea": "i115",
-   "art": "art/k_unterhose.jpg"
+   "art": "art/k_unterhose.jpg",
+   "no": 29,
+   "icon": "hose"
   },
   {
    "id": "v_skateboard",
@@ -827,7 +909,9 @@
    "qty": 1,
    "motif": "Held cool auf einem Skateboard, Knie wackeln, Helm schief",
    "idea": "i117",
-   "art": "art/v_skateboard.jpg"
+   "art": "art/v_skateboard.jpg",
+   "no": 34,
+   "icon": "skateboard"
   },
   {
    "id": "v_bmx",
@@ -842,7 +926,9 @@
    "qty": 1,
    "motif": "Held springt mit einem BMX-Rad über eine Rampe, Staub und Grinsen",
    "idea": "i117",
-   "art": "art/v_bmx.jpg"
+   "art": "art/v_bmx.jpg",
+   "no": 35,
+   "icon": "fahrrad"
   },
   {
    "id": "s_dritte_hand",
@@ -855,7 +941,8 @@
    "qty": 2,
    "motif": "Held mit einem dritten Arm, der aus dem Rücken wächst und eine zusätzliche Waffe hält, Held guckt überrascht",
    "idea": "i120",
-   "art": "art/s_dritte_hand.jpg"
+   "art": "art/s_dritte_hand.jpg",
+   "no": 60
   },
   {
    "id": "m_waffenmuetze",
@@ -870,7 +957,9 @@
    "qty": 1,
    "motif": "Helm mit eingebautem Schaumstoff-Pfeilwerfer obendrauf, Held zielt mit dem Kopf und grinst",
    "idea": "i121",
-   "art": "art/m_waffenmuetze.jpg"
+   "art": "art/m_waffenmuetze.jpg",
+   "no": 24,
+   "icon": "helm"
   },
   {
    "id": "nerf1",
@@ -885,7 +974,9 @@
    "qty": 2,
    "motif": "Bunte Schaumstoff-Pfeilpistole, Pfeile fliegen quer durchs Wohnzimmer",
    "idea": "i122",
-   "art": "art/nerf1.jpg"
+   "art": "art/nerf1.jpg",
+   "no": 25,
+   "icon": "pistole"
   },
   {
    "id": "g_megalodon",
@@ -902,7 +993,8 @@
    "motif": "Riesiger lustiger Urzeit-Hai Megalodon mit großem Maul und vielen Zähnen, auf dem Rücken eine große Wasserkanone, die einen kräftigen Wasserstrahl spritzt, Wasserspritzer überall",
    "idea": "i123",
    "art": "art/g_megalodon.jpg",
-   "image": "cards/g_megalodon.png"
+   "image": "cards/g_megalodon.png",
+   "no": 16
   }
  ],
  "ideas": [
