@@ -19,7 +19,8 @@ function download(name,text,type='application/json'){const a=document.createElem
 $('#btnExport').onclick=()=>download('cards.json',JSON.stringify(D,null,1));
 $('#btnReset').onclick=()=>{if(confirm('Lokale Änderungen verwerfen?')){localStorage.removeItem(KEY);D=JSON.parse(JSON.stringify(saved));render()}};
 const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',balance:'Balance-Test',extras:'Logo & Rückseiten','3d':'🧊 3D-Ansicht',druck:'Druck & Export'};
-function render(){
+function norm(){const m={};(D.cards||[]).forEach(c=>{m[c.id]=c;if((c.art||c.image)&&c.status!=='fertig')c.status='fertig'});(D.ideas||[]).forEach(i=>{if(i.cardId&&m[i.cardId]&&m[i.cardId].status==='fertig'&&i.status!=='karte')i.status='karte'})}
+function render(){norm();
   $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
   $('#view').innerHTML=VIEWS[tab]();updDirty();(AFTER[tab]||(()=>{}))();hydrate();
 }
