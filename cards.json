@@ -982,6 +982,22 @@
    "kind": "aufgabe",
    "status": "offen",
    "date": "2026-12-06"
+  },
+  {
+   "id": "i119",
+   "text": "Ausrüstungs-Plätze: 2 Hände (Waffen), 2 Füße (Schuhe), 1 Kopf (Kopfsachen), maximal 1 Fahrzeug pro Held.",
+   "from": "Markus",
+   "kind": "regel",
+   "status": "entschieden",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i120",
+   "text": "Slot-Erweiterer ('dritte Hand'): Held-Modifikation, mit der man einen Platz doppelt belegen darf (3. Waffe, zwei Mützen, zwei Unterhosen). Offen: was ist die dritte Hand? Vorschläge: Rucksack, Gürtel mit Haken, Gürteltasche, Jonglier-Talent, Kleiner Bruder trägt mit, Hilfs-Roboterarm aus dem Bastelkeller, Klebeband-Hand. Wirkung als Beikarte (Klasse/Sonder), eine pro Held.",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "offen",
+   "date": "2026-12-06"
   }
  ]
 }
