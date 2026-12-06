@@ -602,6 +602,18 @@
    "qty": 2,
    "motif": "Kleine Kinderflasche mit braunem Saft ohne Markenzeichen, Strohhalm, Heiligenschein und ein 'zuckerfrei'-Herzchen, Held trinkt brav",
    "idea": "i107"
+  },
+  {
+   "id": "f_strasse",
+   "type": "falle",
+   "name": "Gesperrte Straße",
+   "subtitle": "Idee der Kinder",
+   "ability": "Dein Fahrzeug steckt fest: Es zählt eine Runde nicht. (Vorschlag)",
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Straße mit rot-weißer Absperrung, Umleitungsschild und Baustellenlicht, ein Fahrzeug mit Held steht ratlos davor",
+   "idea": "i108"
   }
  ],
  "ideas": [
@@ -754,6 +766,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "s_kindercola",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i108",
+   "text": "Falle: Gesperrte Straße",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "f_strasse",
    "date": "2026-12-06"
   }
  ]
