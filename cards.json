@@ -707,11 +707,12 @@
    "name": "Gesperrte Straße",
    "subtitle": "Idee der Kinder",
    "ability": "Dein Fahrzeug steckt fest: Es zählt eine Runde nicht. (Vorschlag)",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_strasse.png",
    "qty": 1,
    "motif": "Straße mit rot-weißer Absperrung, Umleitungsschild und Baustellenlicht, ein Fahrzeug mit Held steht ratlos davor",
-   "idea": "i108"
+   "idea": "i108",
+   "art": "art/f_strasse.jpg"
   },
   {
    "id": "s_pizzaschnecken",
