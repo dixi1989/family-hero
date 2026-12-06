@@ -255,6 +255,7 @@ window.upImg=async(id,file)=>{
 };
 let qt;
 window.qe=(id,k,v,num)=>{const c=D.cards.find(x=>x.id===id);if(num){if(v==='')delete c[k];else c[k]=+v}else if(v==null)delete c[k];else c[k]=v;dirty();clearTimeout(qt);qt=setTimeout(async()=>{const p=$('#prev');if(p&&c.art)p.src=await renderUrl(c,.6)},150)};
+window.pUp=id=>{const c=D.cards.find(x=>x.id===id),t=$('#pfull');if(t)t.value=promptFor(c)};
 window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';
   const inp=(k,l,t='number')=>`<label>${l}<input type="${t}" value="${esc(c[k]??'')}" oninput="qe('${id}','${k}',this.value,${t==='number'})"></label>`;
   $('#dlg').innerHTML=`<div class="qedit"><div class="qprev"><img id="prev" ${c.art?`data-card="${id}" data-sc=".6"`:`src="${esc(imgSrc(c))}"`} alt=""><small>${c.art?'Vorschau aktualisiert sich beim Tippen':'Fertiges Bild, Text nicht änderbar. Neues Bild hochladen, dann geht es live.'}</small></div>
@@ -263,9 +264,13 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';
   <label>${gg?'Schlimme Sache':'Effekt (Titel vor dem Doppelpunkt wird fett)'}<textarea oninput="qe('${id}','${gg?'bad':'ability'}',this.value)">${esc((gg?c.bad:c.ability)||'')}</textarea></label>
   ${gg?'':`<label>Icon (rechts oben)</label><div>${EMO.map(e=>`<span class="chip" onclick="qe('${id}','icon','${e}');document.getElementById('icoin').value='${e}'">${e}</span>`).join('')}<span class="chip" onclick="qe('${id}','icon','');document.getElementById('icoin').value=''">kein Icon</span><span class="chip" onclick="qe('${id}','icon',null);document.getElementById('icoin').value=''">Standard</span></div><input id="icoin" placeholder="oder eigenes Emoji einfügen" value="${esc(c.icon??'')}" oninput="qe('${id}','icon',this.value)">`}
   <label>Neues Bild (Gemini) hochladen</label><input type="file" accept="image/*" onchange="upImg('${id}',this.files[0])">
+  <div class="box" style="margin:.7rem 0"><b>🎨 Gemini-Prompt</b> <small id="pmode">${hasPerson(c)?'👤 mit Person':'📦 nur Objekt'}</small>
+  <label>Bild-Motiv<textarea oninput="qe('${id}','motif',this.value);pUp('${id}')">${esc(c.motif||'')}</textarea></label>
+  <label><input type="checkbox" style="width:auto" ${hasPerson(c)?'checked':''} onchange="qe('${id}','person',this.checked);edit('${id}')"> Bild mit Person (sonst nur das Objekt)</label>
+  <textarea id="pfull" readonly rows="6" style="font-size:.78rem">${esc(promptFor(c))}</textarea>
+  <div class="row"><button onclick="cp($('#pfull').value)">Prompt kopieren</button><button class="pri" onclick="gem($('#pfull').value)">→ Gemini</button><button onclick="styleRef('${hasPerson(c)?'person':'objekt'}')">Vorlage laden</button></div>
+  <small>Vorlagenbild in Gemini mit anhängen${c.type==='held'?', bei Helden zusätzlich das Foto':''}.</small></div>
   <details><summary>Mehr</summary><label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
-  <label>Bild-Motiv (für Gemini)<textarea oninput="qe('${id}','motif',this.value)">${esc(c.motif||'')}</textarea></label>
-  <label><input type="checkbox" style="width:auto" ${hasPerson(c)?'checked':''} onchange="qe('${id}','person',this.checked)"> Gemini-Bild mit Person (sonst nur das Objekt)</label>
   <label>Status<select onchange="qe('${id}','status',this.value)"><option ${c.status==='idee'?'selected':''}>idee</option><option ${c.status==='fertig'?'selected':''}>fertig</option></select></label>
   <button type="button" onclick="delCard('${id}')">Karte löschen</button></details>
   <div class="row"><button class="pri" onclick="$('#dlg').close()">Fertig</button></div></div></div>`;
