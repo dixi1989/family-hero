@@ -705,6 +705,34 @@
    "qty": 1,
    "motif": "Weiße Unterhose mit dicker brauner Bremsspur an einer Wäscheleine, Fliegen drumherum, Held hält sich die Nase zu",
    "idea": "i115"
+  },
+  {
+   "id": "v_skateboard",
+   "type": "fahrzeug",
+   "name": "Skateboard",
+   "subtitle": "Idee von Papa",
+   "ability": "Flink: +1 beim Weglaufen (Vorschlag, später verfeinern).",
+   "run": 1,
+   "bonus": 0,
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Held cool auf einem Skateboard, Knie wackeln, Helm schief",
+   "idea": "i117"
+  },
+  {
+   "id": "v_bmx",
+   "type": "fahrzeug",
+   "name": "BMX-Rad",
+   "subtitle": "Idee von Papa",
+   "ability": "Sprung über den Gegner: +2 beim Weglaufen, +1 im Kampf (Vorschlag, später verfeinern).",
+   "run": 2,
+   "bonus": 1,
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Held springt mit einem BMX-Rad über eine Rampe, Staub und Grinsen",
+   "idea": "i117"
   }
  ],
  "ideas": [
@@ -936,6 +964,23 @@
    "from": "Markus",
    "kind": "regel",
    "status": "entschieden",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i117",
+   "text": "Skateboard und BMX als Fahrzeug/Ausrüstung",
+   "from": "Markus",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "v_skateboard",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i118",
+   "text": "Bilder-Prompts erst ganz am Ende, wenn das Brainstorming abgeschlossen ist",
+   "from": "Markus",
+   "kind": "aufgabe",
+   "status": "offen",
    "date": "2026-12-06"
   }
  ]
