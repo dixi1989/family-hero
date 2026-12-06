@@ -10,7 +10,7 @@ function updDirty(){const n=Object.keys(pending).length;$('#dirty').hidden=JSON.
 function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 $('#btnExport').onclick=()=>download('cards.json',JSON.stringify(D,null,1));
 $('#btnReset').onclick=()=>{if(confirm('Lokale Änderungen verwerfen?')){localStorage.removeItem(KEY);D=JSON.parse(JSON.stringify(saved));render()}};
-const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',prompts:'Gemini-Prompts',balance:'Balance-Test',druck:'Druck & Export'};
+const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',prompts:'Gemini-Prompts',balance:'Balance-Test',extras:'Logo & Rückseiten',druck:'Druck & Export'};
 function render(){
   $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
   $('#view').innerHTML=VIEWS[tab]();updDirty();(AFTER[tab]||(()=>{}))();hydrate();
@@ -57,6 +57,12 @@ druck(){
   <table><tr><th>Karte</th><th>Typ</th><th>Anzahl</th></tr>${done.map(c=>`<tr><td>${esc(c.name)}</td><td>${TYPES[c.type]}</td><td>${c.qty||1}</td></tr>`).join('')}</table>
   <div class="print">${done.flatMap(c=>Array(c.qty||1).fill(c.art?`<img data-card="${c.id}" data-sc=".8">`:`<img src="${esc(imgSrc(c))}">`)).join('')}</div>`}
 };
+VIEWS.extras=()=>`<h2>Logo &amp; Kartenrückseiten</h2><p>Prompt kopieren oder direkt zu Gemini springen, Bild erzeugen, hier hochladen. Prompts lassen sich ändern. Die Rückseiten kommen in die ZIP unter „rueckseiten“.</p>`+(D.meta.extras||[]).map((e,i)=>`<div class="box" style="margin:.7rem 0"><div class="row"><div style="flex:0 0 150px">${e.image?`<img src="${esc(pending[e.image]||e.image)}" style="width:150px;border:3px solid var(--ink);border-radius:8px">`:`<div class="ph" style="width:150px;display:flex;align-items:center;justify-content:center;text-align:center">noch kein Bild</div>`}</div>
+ <div style="flex:1;min-width:240px"><b>${esc(e.name)}</b><br><small>${esc(e.hint||'')}</small><textarea style="min-height:150px" onchange="D.meta.extras[${i}].prompt=this.value;dirty()">${esc(e.prompt)}</textarea>
+ <div class="row"><button onclick="cp(D.meta.extras[${i}].prompt)">Prompt kopieren</button><button class="pri" onclick="gem(D.meta.extras[${i}].prompt)">→ Gemini</button></div>
+ <label>Bild hochladen</label><input type="file" accept="image/*" onchange="upExtra(${i},this.files[0])"></div></div></div>`).join('');
+window.upExtra=async(i,file)=>{if(!file)return;const e=D.meta.extras[i];const bmp=await createImageBitmap(file);const k=Math.min(1,1400/bmp.width);const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const path='extras/'+e.id+'.jpg';pending[path]=URL.createObjectURL(blob);e.image=path;dirty();render();toast('Bild gesetzt, noch ins Repo speichern')};
 const AFTER={};
 let ideaFilter='offen',who=localStorage.getItem('fhWho')||'Papa',kidsMode=false;
 const WHO=['Papa','Mama','Josha','Marlon','Leonie','Omi','Opa','Tante','Onkel'];
@@ -86,6 +92,10 @@ async function zip(){
   if(!window.JSZip)return alert('ZIP-Bibliothek konnte nicht geladen werden.');
   const z=new JSZip();z.file('kartenliste.csv',csv());
   for(const c of D.cards.filter(c=>c.image)){const b=c.art?await renderBlob(c,1):await (await fetch(imgSrc(c))).blob();z.file(c.type+'/'+c.id+'.png',b)}
+  for(const e of (D.meta.extras||[]).filter(e=>e.image)){const src=pending[e.image]||e.image;const bm=await createImageBitmap(await (await fetch(src)).blob());
+    if(e.id==='logo'){z.file('rueckseiten/logo.png',await (await fetch(src)).blob());continue}
+    const cv=document.createElement('canvas');cv.width=822;cv.height=1122;const k=Math.max(822/bm.width,1122/bm.height);cv.getContext('2d').drawImage(bm,(822-bm.width*k)/2,(1122-bm.height*k)/2,bm.width*k,bm.height*k);
+    z.file('rueckseiten/'+e.id+'.png',await new Promise(r=>cv.toBlob(r,'image/png')))}
   const b=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='family_heroes_druck.zip';a.click()}
 function f(label,name,v,type='text'){return `<label>${label}</label><input name="${name}" type="${type}" value="${esc(v??'')}">`}
 function form(c,isNew){
