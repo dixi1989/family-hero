@@ -860,6 +860,21 @@
    "motif": "Bunte Schaumstoff-Pfeilpistole, Pfeile fliegen quer durchs Wohnzimmer",
    "idea": "i122",
    "art": "art/nerf1.jpg"
+  },
+  {
+   "id": "g_megalodon",
+   "type": "gegner",
+   "name": "Der Megalodon",
+   "subtitle": "„Jetzt wird's nass!“",
+   "power": 8,
+   "bad": "Der Wasserstrahl spült dir einen Gegenstand weg.",
+   "loot": 2,
+   "levels": 1,
+   "sim": "loseitem",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Riesiger lustiger Urzeit-Hai Megalodon mit großem Maul und vielen Zähnen, auf dem Rücken eine große Wasserkanone, die einen kräftigen Wasserstrahl spritzt, Wasserspritzer überall",
+   "idea": "i123"
   }
  ],
  "ideas": [
@@ -1143,6 +1158,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "nerf1",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i123",
+   "text": "Gegner: Megalodon mit Wasserkanone auf dem Rücken.",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_megalodon",
    "date": "2026-12-06"
   }
  ]
