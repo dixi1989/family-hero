@@ -563,6 +563,18 @@
    "qty": 1,
    "motif": "Großer lustiger Baum mit Beinen, Armen aus Ästen, Händen und grimmigem Gesicht, Blätter fliegen, Vögel im Geäst",
    "idea": "i104"
+  },
+  {
+   "id": "s_kaubonbons",
+   "type": "sonder",
+   "name": "Kaubonbons",
+   "subtitle": "Idee der Kinder",
+   "ability": "Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +2. (Wert ist ein Vorschlag)",
+   "status": "idee",
+   "image": null,
+   "qty": 2,
+   "motif": "Bunte Tüte voller klebriger Kaubonbons, ein Bonbon hängt als Kaugummifaden zwischen den Zähnen eines Helden, der stark aufgepumpt aussieht",
+   "idea": "i105"
   }
  ],
  "ideas": [
@@ -688,6 +700,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "g_baum",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i105",
+   "text": "Unterstützung im Kampf: Kaubonbons. Spielt man sie auf sich selbst oder einen Mitstreiter, wird man stärker",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "s_kaubonbons",
    "date": "2026-12-06"
   }
  ]
