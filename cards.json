@@ -208,7 +208,7 @@
    "color": "#a57823",
    "icon": "",
    "art": "art/uromi.png",
-   "no": 75
+   "no": 76
   },
   {
    "id": "nachbar",
@@ -586,7 +586,7 @@
    "qty": 1,
    "motif": "Zombie-Held mit Kaffeetasse und Augenringen",
    "art": "art/k_uebernaechtigt.jpg",
-   "no": 72,
+   "no": 73,
    "icon": "schlaf"
   },
   {
@@ -600,7 +600,7 @@
    "qty": 1,
    "motif": "Held im Trainingsanzug mit Pokal, Stirnband",
    "art": "art/k_sportlich.jpg",
-   "no": 73
+   "no": 74
   },
   {
    "id": "k_vollgefressen",
@@ -614,7 +614,7 @@
    "motif": "Satter Held mit Kugelbauch und Tellerstapel",
    "person": true,
    "art": "art/k_vollgefressen.jpg",
-   "no": 74
+   "no": 75
   },
   {
    "id": "s_hoerbuch",
@@ -627,7 +627,7 @@
    "qty": 1,
    "motif": "Kopfhörer mit Musiknoten, Gegner schnarcht",
    "art": "art/s_hoerbuch.jpg",
-   "no": 76,
+   "no": 77,
    "icon": "kopfhoerer"
   },
   {
@@ -641,7 +641,7 @@
    "qty": 1,
    "motif": "Strandliege, Sonnenschirm, Koffer, Palmen",
    "art": "art/s_suedurlaub.jpg",
-   "no": 77
+   "no": 78
   },
   {
    "id": "s_pool",
@@ -654,7 +654,7 @@
    "qty": 1,
    "motif": "Aufblasbares Krokodil im Gartenpool, Wasserfontäne",
    "art": "art/s_pool.jpg",
-   "no": 78,
+   "no": 79,
    "icon": "welle"
   },
   {
@@ -736,7 +736,7 @@
    "idea": "i105",
    "bonus": 2,
    "art": "art/s_kaubonbons.jpg",
-   "no": 79,
+   "no": 80,
    "icon": "bonbon"
   },
   {
@@ -752,7 +752,7 @@
    "motif": "Kalte Colaflasche ohne Markenzeichen, Kohlensäureblasen sprudeln, Held jubelt und hat Superkräfte-Funken, Eltern im Hintergrund nicken widerwillig",
    "idea": "i106",
    "art": "art/s_cola.jpg",
-   "no": 80,
+   "no": 81,
    "icon": "getraenk"
   },
   {
@@ -768,7 +768,7 @@
    "motif": "Kleine Kinderflasche mit braunem Saft ohne Markenzeichen, Strohhalm, Heiligenschein und ein 'zuckerfrei'-Herzchen, Held trinkt brav",
    "idea": "i107",
    "art": "art/s_kindercola.jpg",
-   "no": 81,
+   "no": 82,
    "icon": "getraenk"
   },
   {
@@ -799,7 +799,7 @@
    "motif": "Blech mit dampfenden Pizzaschnecken, Käse zieht Fäden, ein Held strahlt und hat Superkraft-Funken um sich",
    "idea": "i109",
    "art": "art/s_pizzaschnecken.jpg",
-   "no": 82,
+   "no": 83,
    "icon": "pizza"
   },
   {
@@ -815,7 +815,7 @@
    "motif": "Riesiger Brokkoli mit grimmigem Gesicht auf einem Teller, ein Held schaut angewidert und hält sich die Nase zu",
    "idea": "i110",
    "art": "art/s_brokkoli.jpg",
-   "no": 83,
+   "no": 84,
    "icon": "brokkoli"
   },
   {
@@ -831,7 +831,7 @@
    "motif": "Riesige violette Aubergine mit fieser Grimasse auf einem Teller, ein Held schüttelt sich angewidert",
    "idea": "i111",
    "art": "art/s_aubergine.jpg",
-   "no": 84,
+   "no": 85,
    "icon": "aubergine"
   },
   {
@@ -847,7 +847,7 @@
    "motif": "Ganzer Fisch mit Glubschaugen auf einem Teller, riecht grün, ein Held hält sich die Nase zu",
    "idea": "i111",
    "art": "art/s_fisch.jpg",
-   "no": 85,
+   "no": 86,
    "icon": "fisch"
   },
   {
@@ -863,7 +863,7 @@
    "motif": "Riesiger Löffel mit giftgrüner, blubbernder Medizin, ein Held verzieht das ganze Gesicht",
    "idea": "i112",
    "art": "art/s_medikament.jpg",
-   "no": 86,
+   "no": 87,
    "icon": "pille"
   },
   {
@@ -946,7 +946,7 @@
    "motif": "Held mit einem dritten Arm, der aus dem Rücken wächst und eine zusätzliche Waffe hält, Held guckt überrascht",
    "idea": "i120",
    "art": "art/s_dritte_hand.jpg",
-   "no": 87
+   "no": 88
   },
   {
    "id": "m_waffenmuetze",
@@ -1090,7 +1090,7 @@
    "id": "g_konsole",
    "type": "gegner",
    "name": "Die Zeitfresser-Konsole",
-   "subtitle": "Nur noch ein Level!",
+   "subtitle": "Gleich bin ich fertig!",
    "status": "idee",
    "qty": 1,
    "motif": "Spielkonsole mit Controller-Armen und hungrigem Maul, saugt Uhren und Zeiger ein, Bildschirm-Augen",
@@ -1218,7 +1218,7 @@
    "ability": "Einmalig: Wirf im Kampf eine Münze. Kopf: Das Monster tradet mit dir, der Kampf ist vorbei und du ziehst eine Schatzkarte. Zahl: Du tradest schlecht, lege eine Karte ab.",
    "icon": "muenze",
    "idea": "i136",
-   "no": 88
+   "no": 89
   },
   {
    "id": "s_obstsalat",
@@ -1233,7 +1233,7 @@
    "bonus": 2,
    "icon": "apfel",
    "idea": "i137",
-   "no": 89
+   "no": 90
   },
   {
    "id": "s_impfung",
@@ -1247,7 +1247,7 @@
    "ability": "Einmalig: Du bist gegen die nächste Falle immun. Würfle: Bei einer 1 hat der Chip dich verraten, zeige allen deine Handkarten.",
    "icon": "wuerfel",
    "idea": "i138",
-   "no": 90
+   "no": 91
   },
   {
    "id": "w_pew",
@@ -1493,6 +1493,21 @@
    "color": "#3d3d8f",
    "idea": "i153",
    "no": 10
+  },
+  {
+   "id": "f_nurlevel",
+   "type": "falle",
+   "name": "Nur noch ein Level!",
+   "subtitle": "Das sagst du jedes Mal",
+   "ability": "Du zockst weiter: Eine Runde aussetzen.",
+   "sim": "skip",
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "icon": "controller",
+   "motif": "Held auf dem Sofa mit Controller in der Hand, müde Augen, Bildschirm leuchtet, Uhr zeigt tief in der Nacht, Snacks und Getränke um ihn herum",
+   "idea": "i8",
+   "no": 72
   }
  ],
  "ideas": [
@@ -1557,8 +1572,9 @@
    "text": "Josha zockt gern: Karte 'Nur noch ein Level!' (Zug aussetzen, dafür +2 im nächsten Kampf)",
    "from": "Papa",
    "kind": "karte",
-   "status": "neu",
-   "date": "2026-12-06"
+   "status": "karte",
+   "date": "2026-12-06",
+   "cardId": "f_nurlevel"
   },
   {
    "id": "i9",
