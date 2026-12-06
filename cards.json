@@ -46,7 +46,7 @@
     "id": "rueck_ereignis",
     "name": "Rückseite Ereigniskarten",
     "hint": "Für die geplante Ereigniskarte pro Runde. Logo anhängen. Violett, damit sie sich von den anderen abhebt.",
-    "prompt": "Zeichne die Rückseite einer Spielkarte. Hochformat 3:4, Motiv füllt die ganze Fläche bis zum Rand. Cartoon-Stil mit dicken schwarzen Konturen, kräftige flache Farben. Tiefviolette Hintergrundfläche mit einem feinen Muster aus kleinen Blitzen, Wolken und Sternen. In der Mitte ein großes Fragezeichen in einer leuchtenden Kugel, umgeben von kleinen Wetterzeichen (Regen, Sonne, Gewitter) und Konfetti. Wenn ein Logo angehängt ist, setze es oben in einer Banderole ein, sonst kein Text. Symmetrisch, mit einem schmalen hellen Zierrahmen rundum. Keine Personen, keine Marken.",
+    "prompt": "Zeichne die Rückseite einer Spielkarte. Hochformat 3:4, Motiv füllt die ganze Fläche bis zum Rand. Cartoon-Stil mit dicken schwarzen Konturen, kräftige flache Farben. Tiefviolette Hintergrundfläche mit einem feinen Muster aus kleinen Fragezeichen und Ausrufezeichen. In der Mitte ein großer, bunter Würfel mit einem leuchtenden Fragezeichen auf der Oberseite, drumherum Funken, Konfetti und kleine Sterne. Geheimnisvoll und überraschend, aber lustig. Wenn ein Logo angehängt ist, setze es oben in einer Banderole ein, sonst kein Text. Symmetrisch, mit einem schmalen hellen Zierrahmen rundum. Keine Personen, keine Marken.",
     "image": null
    }
   ]
