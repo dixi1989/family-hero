@@ -666,6 +666,19 @@
    "qty": 1,
    "motif": "Ganzer Fisch mit Glubschaugen auf einem Teller, riecht grün, ein Held hält sich die Nase zu",
    "idea": "i111"
+  },
+  {
+   "id": "s_medikament",
+   "type": "sonder",
+   "name": "Bitteres Medikament",
+   "subtitle": "Idee der Kinder",
+   "ability": "Einmalig: Spiele es einem Spieler im Kampf auf den Löffel. Der hat -3.",
+   "bonus": -3,
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Riesiger Löffel mit giftgrüner, blubbernder Medizin, ein Held verzieht das ganze Gesicht",
+   "idea": "i112"
   }
  ],
  "ideas": [
@@ -854,6 +867,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "s_aubergine",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i112",
+   "text": "Bitteres Medikament: -3 im Kampf",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "s_medikament",
    "date": "2026-12-06"
   }
  ]
