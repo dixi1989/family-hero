@@ -534,6 +534,19 @@
    "qty": 1,
    "motif": "Grüner, klebriger Popel am Pulloverärmel, der Fäden zieht, alle schauen angeekelt",
    "idea": "i102"
+  },
+  {
+   "id": "f_ball",
+   "type": "falle",
+   "name": "Autsch, der Ball!",
+   "subtitle": "Idee von Josha und Marlon",
+   "ability": "Du krümmst dich vor Schmerz: Im nächsten Kampf -2. (Effekt noch offen)",
+   "sim": "malus3",
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Fußball fliegt gegen einen Helden, der sich mit schmerzverzerrtem Gesicht und Sternchen um den Kopf zusammenkrümmt, lustiger Cartoon, harmlos",
+   "idea": "i103"
   }
  ],
  "ideas": [
@@ -641,6 +654,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "f_popel",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i103",
+   "text": "Falle: Ein Ball trifft dich in den Schritt (Autsch!)",
+   "from": "Josha",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "f_ball",
    "date": "2026-12-06"
   }
  ]
