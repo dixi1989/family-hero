@@ -915,10 +915,10 @@
   },
   {
    "id": "i114",
-   "text": "Neuer Modus/Mechanik gesucht: aktuell zu viele Aussetzen-Fallen. Möglichkeiten: Aufgaben-Karten (Quatsch machen: Tier nachmachen, 10 Sek. Plank), Karte tauschen/klauen, Würfel-Duell zwischen Spielern, Familien-Quiz, Ereignis-Karte pro Runde. Fallen künftig lieber mit Minus, Abgeben oder Tauschen statt Aussetzen.",
+   "text": "Neuer Modus: Ereigniskarten (pro Runde eine, gilt für alle) statt viel Aussetzen. Entschieden: KEIN Familienquiz oder zu persönliche Aufgaben, damit das Spiel auch mit Leuten funktioniert, die die Familie nicht kennen. Fallen künftig eher Minus, Abgeben oder Tauschen.",
    "from": "Markus",
    "kind": "aufgabe",
-   "status": "offen",
+   "status": "entschieden",
    "date": "2026-12-06"
   },
   {
@@ -928,6 +928,14 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "k_unterhose",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i116",
+   "text": "Spielregel-Prinzip: Das Spiel muss auch für Fremde funktionieren. Insider bleiben als Humor auf den Karten, aber keine Aufgaben oder Fragen, die Familienwissen brauchen.",
+   "from": "Markus",
+   "kind": "regel",
+   "status": "entschieden",
    "date": "2026-12-06"
   }
  ]
