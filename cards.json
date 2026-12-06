@@ -765,11 +765,12 @@
    "subtitle": "Idee der Kinder",
    "ability": "Einmalig: Spiele es einem Spieler im Kampf auf den Löffel. Der hat -3.",
    "bonus": -3,
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_medikament.png",
    "qty": 1,
    "motif": "Riesiger Löffel mit giftgrüner, blubbernder Medizin, ein Held verzieht das ganze Gesicht",
-   "idea": "i112"
+   "idea": "i112",
+   "art": "art/s_medikament.jpg"
   },
   {
    "id": "f_waesche",
