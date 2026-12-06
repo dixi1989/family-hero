@@ -745,6 +745,20 @@
    "qty": 2,
    "motif": "Held mit einem dritten Arm, der aus dem Rücken wächst und eine zusätzliche Waffe hält, Held guckt überrascht",
    "idea": "i120"
+  },
+  {
+   "id": "m_waffenmuetze",
+   "type": "waffe",
+   "name": "Waffenmütze",
+   "subtitle": "Idee der Kinder",
+   "ability": "Zählt als Kopfsache UND Waffe: +2 und belegt keine Hand. Welche Waffe drin steckt, ist offen (Vorschlag: Propeller zum Wegpusten).",
+   "bonus": 2,
+   "hands": 0,
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Mütze mit Propeller, Bommel-Schleuder oder Wasserpistole obendrauf, Held grinst stolz",
+   "idea": "i121"
   }
  ],
  "ideas": [
@@ -1011,6 +1025,15 @@
    "status": "karte",
    "date": "2026-12-06",
    "cardId": "s_dritte_hand"
+  },
+  {
+   "id": "i121",
+   "text": "Waffenmütze: Mütze und Waffe in einem. Offen: welche Waffe? Vorschläge: Propeller, Bommel-Schleuder, Wasserpistole, Pfeil-Helm, Katapult-Mütze.",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "offen",
+   "cardId": "m_waffenmuetze",
+   "date": "2026-12-06"
   }
  ]
 }
