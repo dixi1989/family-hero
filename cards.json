@@ -576,6 +576,19 @@
    "motif": "Bunte Tüte voller klebriger Kaubonbons, ein Bonbon hängt als Kaugummifaden zwischen den Zähnen eines Helden, der stark aufgepumpt aussieht",
    "idea": "i105",
    "bonus": 2
+  },
+  {
+   "id": "s_cola",
+   "type": "sonder",
+   "name": "Cola trinken dürfen",
+   "subtitle": "Idee der Kinder",
+   "ability": "Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +3.",
+   "bonus": 3,
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Kalte Colaflasche ohne Markenzeichen, Kohlensäureblasen sprudeln, Held jubelt und hat Superkräfte-Funken, Eltern im Hintergrund nicken widerwillig",
+   "idea": "i106"
   }
  ],
  "ideas": [
@@ -710,6 +723,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "s_kaubonbons",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i106",
+   "text": "Cola trinken dürfen: Unterstützungskarte mit +3, eine richtig heftige Nummer",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "s_cola",
    "date": "2026-12-06"
   }
  ]
