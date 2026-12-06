@@ -3,7 +3,13 @@ const KEY='familyHeroesData';let D,saved,tab='uebersicht',filt={type:'',status:'
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function load(){
   saved=await (await fetch('cards.json?'+Date.now())).json();saved.ideas=saved.ideas||[];
-  const l=localStorage.getItem(KEY);D=l?JSON.parse(l):JSON.parse(JSON.stringify(saved));D.ideas=D.ideas||JSON.parse(JSON.stringify(saved.ideas));render();
+  const l=localStorage.getItem(KEY);D=l?JSON.parse(l):JSON.parse(JSON.stringify(saved));D.ideas=D.ideas||JSON.parse(JSON.stringify(saved.ideas));
+  // Alte lokale Stände mit neuen Repo-Daten auffüllen (neue Felder, neue Karten/Ideen, Meta)
+  const cl=o=>JSON.parse(JSON.stringify(o));
+  for(const k in saved.meta)if(D.meta[k]===undefined)D.meta[k]=cl(saved.meta[k]);
+  for(const sc of saved.cards){const lc=D.cards.find(x=>x.id===sc.id);if(!lc)D.cards.push(cl(sc));else for(const k in sc)if(lc[k]===undefined&&!(k==='image'&&lc.image===null))lc[k]=cl(sc[k])}
+  for(const si of saved.ideas)if(!D.ideas.find(x=>x.id===si.id))D.ideas.push(cl(si));
+  render();
 }
 function dirty(){localStorage.setItem(KEY,JSON.stringify(D));updDirty()}
 function updDirty(){const n=Object.keys(pending).length;$('#dirty').hidden=JSON.stringify(D)===JSON.stringify(saved)&&!n;$('#pend').textContent=n?` · ${n} neue(s) Bild(er)`:''}
