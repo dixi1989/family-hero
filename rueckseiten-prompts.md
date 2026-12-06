@@ -15,3 +15,9 @@ Zeichne die Rückseite einer Spielkarte. Hochformat 3:4, Motiv füllt die ganze 
 ## Hinweise
 - Druckdienst: Rückseiten brauchen etwas Rand, wichtige Teile nicht an den Kanten platzieren.
 - Beide Rückseiten sollen sich in Farbe klar unterscheiden (rot = Tür, blau = Schatz).
+
+## 4. Rückseite Heldenkarten
+Zeichne die Rückseite einer Spielkarte. Hochformat 3:4, Motiv füllt die ganze Fläche bis zum Rand. Cartoon-Stil mit dicken schwarzen Konturen, kräftige flache Farben. Tiefgrüne Hintergrundfläche mit einem feinen Muster aus kleinen Kronen und Schilden. In der Mitte ein großes goldenes Wappen mit einer Krone, darunter gekreuzt ein Schaumstoffschwert und ein Kochlöffel, ringsum goldene Strahlen. Wenn ein Logo angehängt ist, setze es oben in einer Banderole ein, sonst kein Text. Symmetrisch, mit einem schmalen hellen Zierrahmen rundum. Keine Personen, keine Marken.
+
+## 5. Rückseite Ereigniskarten (geplant)
+Zeichne die Rückseite einer Spielkarte. Hochformat 3:4, Motiv füllt die ganze Fläche bis zum Rand. Cartoon-Stil mit dicken schwarzen Konturen, kräftige flache Farben. Tiefviolette Hintergrundfläche mit einem feinen Muster aus kleinen Blitzen, Wolken und Sternen. In der Mitte ein großes Fragezeichen in einer leuchtenden Kugel, umgeben von kleinen Wetterzeichen (Regen, Sonne, Gewitter) und Konfetti. Wenn ein Logo angehängt ist, setze es oben in einer Banderole ein, sonst kein Text. Symmetrisch, mit einem schmalen hellen Zierrahmen rundum. Keine Personen, keine Marken.
