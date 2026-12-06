@@ -110,3 +110,4 @@ img{max-width:100%}
 .icodd summary::-webkit-details-marker{display:none}.icodd summary::after{content:'▾';margin-left:auto}
 .icogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:.3rem;padding:.4rem;border-top:2px solid var(--ink);max-height:240px;overflow-y:auto;background:#fff4dc}
 .icogrid button{padding:.15rem;min-height:0;font-size:.7rem}.icogrid button img{width:100%;display:block}
+.cmp{border-collapse:collapse;width:100%;max-width:640px}.cmp th,.cmp td{border:2px solid #281909;padding:.3rem .5rem;text-align:left;background:#fff4dc}.cmp th{background:#e8d3a0}
