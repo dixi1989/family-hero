@@ -1,9 +1,14 @@
 # Family Heroes
 
-Lustiges Familien-Kartenspiel im Munchkin-Stil. Ab 8-10 Jahren.
+Lustiges Familien-Kartenspiel im Munchkin-Stil, ab 8-10 Jahren.
 
-- `helden/`: 10 Heldenkarten (822 x 1122 px, Druckformat Poker 63 x 88 mm)
-- `gegner/`: 5 Gegnerkarten
-- `regeln.md`: Grundregeln
+## Verwaltungsoberfläche (GitHub Pages)
+`docs/` enthält die Oberfläche: Übersicht, Karten, Ideen, Gemini-Prompts, Balance-Test, Druck-Export.
+Die Kartendaten stehen in `docs/cards.json`, die Bilder in `docs/cards/` (822 x 1122 px, Poker 63 x 88 mm).
 
-Druck: makeplayingcards.com, 300 dpi, Beschnitt und Sicherheitsrand beachten.
+## Ablauf
+1. Idee in der Oberfläche anlegen, Prompt für Gemini kopieren, Bild erzeugen.
+2. Bild bei Claude hochladen, Claude setzt die Karte und legt sie hier ab.
+3. Balance-Test und Druck-Export in der Oberfläche.
+
+Regeln: `regeln.md`

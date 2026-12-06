@@ -1,0 +1,92 @@
+// Grobe Monte-Carlo-Simulation. Vereinfachte Regeln, nur zum Aufspüren grober Schieflagen.
+const Sim=(()=>{
+const d6=()=>1+Math.floor(Math.random()*6);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function expand(list){const r=[];list.forEach(c=>{for(let i=0;i<(c.qty||1);i++)r.push(c)});return r}
+function equip(p){
+  const w=p.items.filter(i=>i.type==='waffe').sort((a,b)=>b.bonus-a.bonus);
+  let hands=2,b=0;
+  w.forEach(i=>{const h=i.hands||0;if(h===0)b+=i.bonus;else if(hands>=h){hands-=h;b+=i.bonus}});
+  b+=p.items.filter(i=>i.type==='klamotte').sort((a,c)=>c.bonus-a.bonus).slice(0,2).reduce((s,i)=>s+i.bonus,0);
+  const v=p.items.filter(i=>i.type==='fahrzeug').sort((a,c)=>c.bonus-a.bonus)[0];
+  let run=0;if(v){b+=v.bonus+(p.hero.sim==='vehicle2'?2:0);run=v.run||0}
+  return{fight:b,run,veh:v};
+}
+function strength(p,m){
+  let s=p.level+equip(p).fight+p.malus;
+  const h=p.hero.sim;
+  if(h==='hit3'&&Math.random()<.5)s+=3;
+  if(h==='fight1'||h==='reroll')s+=1;
+  if(p.skipWeapons)s-=Math.max(0,equip(p).fight-0);
+  return s;
+}
+function bad(p,m,deck){
+  const e=m.sim;
+  if(e==='skip')p.skip=1;
+  else if(e==='malus3')p.malus=-3;
+  else if(e==='malus2')p.skipWeapons=true;
+  else if(e==='loseitem'){if(p.hero.sim==='keepitem'&&Math.random()<.5)return;p.items.splice(Math.floor(Math.random()*p.items.length),1)}
+  else if(e==='loseall'){if(p.hero.sim!=='keepitem'||Math.random()<.5)p.items=[]}
+}
+function run(cards,opts){
+  const heroes=cards.filter(c=>c.type==='held'&&c.sim!=='none');
+  const monsters=expand(cards.filter(c=>c.type==='gegner'));
+  const traps=expand(cards.filter(c=>c.type==='falle'));
+  const items=expand(cards.filter(c=>['waffe','klamotte','fahrzeug'].includes(c.type)));
+  const n=opts.players;
+  const hs=shuffle(heroes.slice()).slice(0,n);
+  while(hs.length<n)hs.push(heroes[Math.floor(Math.random()*heroes.length)]);
+  const P=hs.map((h,i)=>({hero:h,seat:i,level:1,items:[],skip:0,malus:0,skipWeapons:false,wins:0}));
+  let door=shuffle(monsters.concat(traps)),tre=shuffle(items.slice());
+  const drawD=()=>{if(!door.length)door=shuffle(monsters.concat(traps));return door.pop()};
+  const drawT=()=>{if(!tre.length)tre=shuffle(items.slice());return tre.pop()};
+  P.forEach(p=>opts.app[p.hero.id]=(opts.app[p.hero.id]||0)+1);
+  if(items.length)P.forEach(p=>{p.items.push(drawT(),drawT())});
+  let turn=0;
+  while(turn<opts.maxTurns){
+    for(const p of P){
+      turn++;
+      if(p.skip>0){p.skip--;continue}
+      const m=drawD();
+      if(m.type==='falle'){bad(p,m);continue}
+      const key=m.id;const st=opts.stats[key]||(opts.stats[key]={enc:0,fight:0,win:0,run:0,runok:0,talk:0});
+      st.enc++;
+      const ms=m.power+((m.vsKids&&p.hero.kid)?m.vsKids:0);
+      const s=strength(p,m);
+      if(s>ms){
+        st.fight++;st.win++;win(p,m);
+      }else if(p.hero.sim==='talk8'&&ms<=8){st.talk++}
+      else{
+        st.fight++;
+        const eq=equip(p);let need=p.hero.sim==='run3'?3:5;
+        const bonus=eq.run;
+        if(eq.veh&&eq.veh.id==='quad'){}
+        st.run++;
+        let r=d6()+bonus;
+        if(p.hero.sim==='reroll'&&r<need)r=d6()+bonus;
+        if(r>=need)st.runok++;else bad(p,m);
+      }
+      if(m.type==='gegner'){p.malus=0;p.skipWeapons=false}
+      if(p.level>=10)return{winner:p,turns:Math.ceil(turn/n)};
+    }
+  }
+  return{winner:null,turns:Math.ceil(turn/n)};
+  function win(p,m){
+    p.level+=m.levels||1;p.wins++;
+    for(let i=0;i<(m.loot||0);i++)if(items.length)p.items.push(drawT());
+    if(p.level>10)p.level=10;
+  }
+}
+function many(cards,opts){
+  const o=Object.assign({players:4,games:3000,maxTurns:600},opts);
+  o.stats={};o.app={};const hw={},hn={},seat=Array(o.players).fill(0);let draws=0,turns=0;
+  for(let g=0;g<o.games;g++){
+    const heroes=cards.filter(c=>c.type==='held'&&c.sim!=='none');
+    const r=run(cards,o);turns+=r.turns;
+    if(!r.winner){draws++;continue}
+    hw[r.winner.hero.id]=(hw[r.winner.hero.id]||0)+1;seat[r.winner.seat]++;
+  }
+  return{o,hw,app:o.app,seat,draws,avgTurns:turns/o.games};
+}
+return{many};
+})();

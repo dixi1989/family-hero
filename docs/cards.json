@@ -1,0 +1,55 @@
+{
+"meta":{
+ "title":"Family Heroes",
+ "stylePrompt":"Zeichne im selben lustigen Cartoon-Stil wie das angehängte Stilvorlage-Bild: dicke schwarze Konturen, kräftige flache Farben, leichte Schattierung, humorvoll übertrieben. Hochformat 3:4, Motiv groß, ganz sichtbar und mittig, rundum etwas Rand. Einfacher warmer Pergament-Hintergrund bis an alle Bildränder. Kein Rahmen, kein Text, keine Logos, keine Markenfiguren.",
+ "heroPrompt":"Nutze das angehängte Foto für Gesicht und Frisur, freundlich und gut erkennbar.",
+ "targets":{"held":10,"gegner":15,"waffe":14,"klamotte":10,"fahrzeug":6,"falle":10,"klasse":4,"sonder":6}
+},
+"cards":[
+{"id":"mama","type":"held","name":"Mama","subtitle":"Weise vom Sessel","ability":"LASS UNS REDEN: Gegner bis Stärke 8 geht einfach. Kein Level, keine Beute.","status":"fertig","image":"cards/mama.png","qty":1,"motif":"Weise Heldin auf Sessel-Thron, Notizblock als Zauberbuch, ruhiges Leuchten","sim":"talk8"},
+{"id":"papa","type":"held","name":"Papa","subtitle":"Held der IT","ability":"NEUSTART: Einmal pro Kampf neu würfeln.","status":"fertig","image":"cards/papa.png","qty":1,"motif":"Sportlicher Held, Laptop als Schild, USB-Kabel als Lasso, kleine grüne Pupswolke","sim":"reroll"},
+{"id":"grosser","type":"held","name":"Der Große","subtitle":"Ritter vom Bolzplatz","ability":"VOLLTREFFER: Im Kampf würfeln, bei 4 bis 6 gibt es +3.","status":"fertig","image":"cards/grosser.png","qty":1,"motif":"Fußball-Ritter mit Ball am Fuß, Gamepad am Gürtel, Kopfhörer","sim":"hit3","kid":true},
+{"id":"kleiner","type":"held","name":"Der Kleine","subtitle":"Turn-Ninja","ability":"SALTO: Entkommt schon mit 3 oder höher.","status":"fertig","image":"cards/kleiner.png","qty":1,"motif":"Turn-Ninja im Handstand, umgeben von bunten Bausteinen","sim":"run3","kid":true},
+{"id":"cousine","type":"held","name":"Cousine","subtitle":"Welpenfee","ability":"WELPEN-EINSATZ: Beim Helfen +2 extra.","status":"fertig","image":"cards/cousine.png","qty":1,"motif":"Kleine Bastelfee mit Welpen in der Umhängetasche und Bastelschere","sim":"fight1","kid":true},
+{"id":"tante","type":"held","name":"Tante","subtitle":"Königin der Bastelkiste","ability":"HEISSKLEBER: 2 Waffen zusammenkleben, sie brauchen nur eine Hand.","status":"fertig","image":"cards/tante.png","qty":1,"motif":"Bastelfee mit Flügeln, Heißklebepistole als Zauberstab, Münzen und Glitzer","sim":"fight1"},
+{"id":"onkel","type":"held","name":"Onkel","subtitle":"Meister der Schrauben","ability":"LÄUFT WIEDER: Einmal pro Zug einen Gegenstand vom Ablagestapel zurückholen.","status":"fertig","image":"cards/onkel.png","qty":1,"motif":"Mechaniker-Held mit riesigem Schraubenschlüssel neben verdächtig zusammengeflicktem Kleinwagen","sim":"keepitem"},
+{"id":"opa","type":"held","name":"Opa","subtitle":"Bezwinger der Felder","ability":"TRAKTORFAHRER: Fahrzeuge geben +2 extra.","status":"fertig","image":"cards/opa.png","qty":1,"motif":"Jubelnder Held auf grünem Traktor mit rot-weißem Fanschal","sim":"vehicle2"},
+{"id":"omi","type":"held","name":"Omi","subtitle":"Herrin der Töpfe","ability":"LIEBLINGSESSEN: Einmal pro Runde +3 für jemanden im Kampf.","status":"fertig","image":"cards/omi.png","qty":1,"motif":"Küchen-Heldin mit Kochlöffel und dampfendem Topf, Peace-Zeichen mit zwei Fingern vor dem Mund","sim":"hit3"},
+{"id":"uromi","type":"sonder","name":"Uromi","subtitle":"Unser Schutzengel","ability":"UROMIS SEGEN: Rettet einmal vor der Schlimmen Sache.","status":"fertig","image":"cards/uromi.png","qty":1,"motif":"Liebevolle ältere Dame auf weicher Wolke, warmes goldenes Licht, sanftes Lächeln","sim":"none"},
+
+{"id":"nachbar","type":"gegner","name":"Der Nachbar","subtitle":"„Es ist Mittagsruhe!“","power":4,"bad":"Eine Runde keine Waffen einsetzen.","loot":1,"levels":1,"status":"fertig","image":"cards/nachbar.png","qty":1,"motif":"Grimmiger Nachbar im Bademantel mit Besen","sim":"malus2"},
+{"id":"erzieherin","type":"gegner","name":"Die Erzieherin","subtitle":"„Erst wird aufgeräumt!“","power":6,"bad":"Du räumst auf und setzt eine Runde aus.","loot":2,"levels":1,"status":"fertig","image":"cards/erzieherin.png","qty":1,"motif":"Strenge Erzieherin mit riesiger Aufräumkiste","sim":"skip"},
+{"id":"verkaeufer","type":"gegner","name":"Der Online-Verkäufer","subtitle":"„Versand auf eigenes Risiko!“","power":8,"bad":"Du verlierst einen Gegenstand.","loot":2,"levels":1,"status":"fertig","image":"cards/verkaeufer.png","qty":1,"motif":"Zwielichtiger Online-Verkäufer mit wackeligem Paketstapel","sim":"loseitem"},
+{"id":"lehrer","type":"gegner","name":"Der Lehrer","subtitle":"Gegen Kinder: Stärke +3","power":12,"vsKids":3,"bad":"Strafarbeit: Im nächsten Kampf -3.","loot":3,"levels":1,"status":"fertig","image":"cards/lehrer.png","qty":1,"motif":"Lehrer mit gigantischem Rotstift","sim":"malus3"},
+{"id":"finanzamt","type":"gegner","name":"Das Finanzamt","subtitle":"„Da fehlt noch ein Beleg!“","power":18,"bad":"Du verlierst alles außer deiner Unterhose.","loot":5,"levels":2,"status":"fertig","image":"cards/finanzamt.png","qty":1,"motif":"Finanzamt-Monster aus Aktenordnern mit Stempelfäusten","sim":"loseall"},
+
+{"id":"klotzpistole","type":"waffe","name":"Klötzchen-Pistole","subtitle":"Marlons Bausteinpistole","bonus":2,"hands":1,"ability":"","status":"idee","image":null,"qty":2,"motif":"Spielzeugpistole aus bunten Bausteinen"},
+{"id":"nerf","type":"waffe","name":"Schaumstoff-Blaster","subtitle":"Nerf-Gun","bonus":3,"hands":2,"ability":"","status":"idee","image":null,"qty":1,"motif":"Schaumstoffpfeil-Blaster, knallbunt"},
+{"id":"kissen","type":"waffe","name":"Sofakissenrolle","subtitle":"Weich, aber wuchtig","bonus":2,"hands":1,"ability":"","status":"idee","image":null,"qty":1,"motif":"Gerolltes Sofakissen als Keule"},
+{"id":"schlappen","type":"waffe","name":"Opas Schlappen","subtitle":"Wurfgeschoss mit Tradition","bonus":3,"hands":1,"ability":"","status":"idee","image":null,"qty":1,"motif":"Abgewetzter karierter Hausschuh, bedrohlich gehalten"},
+{"id":"ladekabel","type":"waffe","name":"Omis defektes Ladekabel","subtitle":"Lädt nicht, haut aber","bonus":1,"hands":1,"ability":"","status":"idee","image":null,"qty":1,"motif":"Kaputtes Ladekabel mit Klebeband, Funken sprühend"},
+{"id":"panzertape","type":"waffe","name":"Panzertape","subtitle":"Zubehör","bonus":1,"hands":0,"ability":"Zubehör: stapelbar auf jede Waffe.","status":"idee","image":null,"qty":2,"motif":"Dicke Rolle silbernes Panzertape"},
+{"id":"ersatzpfeile","type":"waffe","name":"Ersatzpfeile","subtitle":"Zubehör","bonus":2,"hands":0,"ability":"Zubehör: nur mit Blaster.","status":"idee","image":null,"qty":1,"motif":"Bündel bunter Schaumstoffpfeile im Köcher"},
+
+{"id":"pulli","type":"klamotte","name":"Klötzchen-Pulli","subtitle":"Kuschelig gepixelt","bonus":2,"ability":"","status":"idee","image":null,"qty":1,"motif":"Kapuzenpulli mit Klötzchen-Muster"},
+{"id":"jeans","type":"klamotte","name":"Löchrige Jeans","subtitle":"Luftig","bonus":1,"ability":"","status":"idee","image":null,"qty":1,"motif":"Löchrige Jeans mit bunten Flicken"},
+{"id":"muetze","type":"klamotte","name":"Verlorene Mütze","subtitle":"Wo ist die nur wieder?","bonus":3,"ability":"Nach dem Kampf weg: auf den Ablagestapel.","consume":true,"status":"idee","image":null,"qty":1,"motif":"Einsame Wollmütze, traurig, im Rampenlicht"},
+
+{"id":"kleinwagen","type":"fahrzeug","name":"Armins Kleinwagen","subtitle":"Fragliche Vergangenheit","bonus":0,"run":2,"ability":"+2 beim Weglaufen.","status":"idee","image":null,"qty":1,"motif":"Verbeulter, geflickter Kleinwagen mit mehrfarbigen Türen"},
+{"id":"gator","type":"fahrzeug","name":"Der Gator","subtitle":"Geländewagen mit Ladefläche","bonus":1,"run":1,"ability":"Nimmt einen Helfer gratis mit.","status":"idee","image":null,"qty":1,"motif":"Grün-gelber kleiner Geländewagen mit Ladefläche"},
+{"id":"traktor","type":"fahrzeug","name":"Opas Traktor","subtitle":"Langsam, aber unaufhaltsam","bonus":4,"run":-99,"ability":"+4 im Kampf, kein Weglaufen.","status":"idee","image":null,"qty":1,"motif":"Alter grüner Traktor"},
+{"id":"quad","type":"fahrzeug","name":"Das E-Quad","subtitle":"Viel zu schnell","bonus":0,"run":3,"ability":"+3 beim Weglaufen. Bei einer 1: Landung im Pool.","status":"idee","image":null,"qty":1,"motif":"Viel zu schnelles Elektro-Quad mit Rauchwolken"},
+
+{"id":"f_hmf","type":"falle","name":"Hand-Mund-Fuß","subtitle":"Die ganze Kita hat es","ability":"1 Runde darf dir niemand helfen.","sim":"skip","status":"idee","image":null,"qty":1,"motif":"Kind mit roten Punkten, Fieberthermometer, Taschentuchberg"},
+{"id":"f_hausaufgaben","type":"falle","name":"Hausaufgaben","subtitle":"Bis morgen!","ability":"Im nächsten Kampf -3.","sim":"malus3","status":"idee","image":null,"qty":1,"motif":"Riesiger Berg Hausaufgabenhefte, schwankend"},
+{"id":"f_ueberstunden","type":"falle","name":"Überstunden","subtitle":"Nur noch kurz...","ability":"Zug aussetzen.","sim":"skip","status":"idee","image":null,"qty":1,"motif":"Müder Bürostuhl um Mitternacht, Kaffeetassenberg"},
+{"id":"f_paedtag","type":"falle","name":"Pädagogischer Tag","subtitle":"Kita zu, Chaos offen","ability":"Alle geben eine Karte nach links.","sim":"none","status":"idee","image":null,"qty":1,"motif":"Verschlossene Kita-Tür mit Schild, Kinder fliegen heraus"},
+
+{"id":"k_uebernaechtigt","type":"klasse","name":"Übernächtigt","subtitle":"Klasse","ability":"+3 beim Weglaufen mit Kaffee oder Kakao, sonst -1 im Kampf.","status":"idee","image":null,"qty":1,"motif":"Zombie-Held mit Kaffeetasse und Augenringen"},
+{"id":"k_sportlich","type":"klasse","name":"Sportlich","subtitle":"Klasse","ability":"+2 beim Weglaufen, muss aber jedem Hilferuf folgen.","status":"idee","image":null,"qty":1,"motif":"Held im Trainingsanzug mit Pokal, Stirnband"},
+{"id":"k_vollgefressen","type":"klasse","name":"Vollgefressen","subtitle":"Klasse","ability":"+3 im Kampf, kann nicht weglaufen.","status":"idee","image":null,"qty":1,"motif":"Satter Held mit Kugelbauch und Tellerstapel"},
+
+{"id":"s_hoerbuch","type":"sonder","name":"Hörbuch","subtitle":"Ruhe, bitte","ability":"Ein Gegner schläft ein: Kampf sofort vorbei, keine Beute.","status":"idee","image":null,"qty":1,"motif":"Kopfhörer mit Musiknoten, Gegner schnarcht"},
+{"id":"s_suedurlaub","type":"sonder","name":"Südurlaub","subtitle":"Sonne, Meer, Pause","ability":"Verlasse einen Kampf sofort ohne Folgen.","status":"idee","image":null,"qty":1,"motif":"Strandliege, Sonnenschirm, Koffer, Palmen"},
+{"id":"s_pool","type":"sonder","name":"Pool im Garten","subtitle":"Alle rein!","ability":"Alle Spieler lassen eine Falle fallen.","status":"idee","image":null,"qty":1,"motif":"Aufblasbares Krokodil im Gartenpool, Wasserfontäne"}
+]}
