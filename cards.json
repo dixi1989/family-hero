@@ -508,10 +508,11 @@
    "subtitle": "Nur noch kurz...",
    "ability": "Zug aussetzen.",
    "sim": "skip",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_ueberstunden.png",
    "qty": 1,
-   "motif": "Müder Bürostuhl um Mitternacht, Kaffeetassenberg"
+   "motif": "Müder Bürostuhl um Mitternacht, Kaffeetassenberg",
+   "art": "art/f_ueberstunden.jpg"
   },
   {
    "id": "f_paedtag",
