@@ -47,7 +47,7 @@
     "name": "Rückseite Ereigniskarten",
     "hint": "Für die geplante Ereigniskarte pro Runde. Logo anhängen. Violett, damit sie sich von den anderen abhebt.",
     "prompt": "Zeichne die Rückseite einer Spielkarte. Hochformat 3:4, Motiv füllt die ganze Fläche bis zum Rand. Cartoon-Stil mit dicken schwarzen Konturen, kräftige flache Farben. Tiefviolette Hintergrundfläche mit einem feinen Muster aus kleinen Blitzen, Wolken und Sternen. In der Mitte ein großes Fragezeichen in einer leuchtenden Kugel, umgeben von kleinen Wetterzeichen (Regen, Sonne, Gewitter) und Konfetti. Wenn ein Logo angehängt ist, setze es oben in einer Banderole ein, sonst kein Text. Symmetrisch, mit einem schmalen hellen Zierrahmen rundum. Keine Personen, keine Marken.",
-    "image": null
+    "image": "extras/rueck_ereignis.jpg"
    }
   ]
  },
@@ -775,11 +775,12 @@
    "subtitle": "Idee der Kinder",
    "ability": "Stinkschutz: Monster unter Stärke 4 greifen dich nicht an.",
    "bonus": 1,
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/k_unterhose.png",
    "qty": 1,
    "motif": "Weiße Unterhose mit dicker brauner Bremsspur an einer Wäscheleine, Fliegen drumherum, Held hält sich die Nase zu",
-   "idea": "i115"
+   "idea": "i115",
+   "art": "art/k_unterhose.jpg"
   },
   {
    "id": "v_skateboard",
