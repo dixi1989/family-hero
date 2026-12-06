@@ -25,7 +25,9 @@
    "image": "cards/mama.png",
    "qty": 1,
    "motif": "Weise Heldin auf Sessel-Thron, Notizblock als Zauberbuch, ruhiges Leuchten",
-   "sim": "talk8"
+   "sim": "talk8",
+   "color": "#6a3c6e",
+   "art": "art/mama.png"
   },
   {
    "id": "papa",
@@ -37,7 +39,9 @@
    "image": "cards/papa.png",
    "qty": 1,
    "motif": "Sportlicher Held, Laptop als Schild, USB-Kabel als Lasso, kleine grüne Pupswolke",
-   "sim": "reroll"
+   "sim": "reroll",
+   "color": "#26568c",
+   "art": "art/papa.png"
   },
   {
    "id": "grosser",
@@ -51,7 +55,9 @@
    "motif": "Fußball-Ritter mit Ball am Fuß, Gamepad am Gürtel, Kopfhörer",
    "sim": "hit3",
    "kid": true,
-   "simP": 0.33
+   "simP": 0.33,
+   "color": "#a82d28",
+   "art": "art/grosser.png"
   },
   {
    "id": "kleiner",
@@ -64,7 +70,9 @@
    "qty": 1,
    "motif": "Turn-Ninja im Handstand, umgeben von bunten Bausteinen",
    "sim": "run3",
-   "kid": true
+   "kid": true,
+   "color": "#237346",
+   "art": "art/kleiner.png"
   },
   {
    "id": "cousine",
@@ -77,7 +85,9 @@
    "qty": 1,
    "motif": "Kleine Bastelfee mit Welpen in der Umhängetasche und Bastelschere",
    "sim": "fight1",
-   "kid": true
+   "kid": true,
+   "color": "#b03c78",
+   "art": "art/cousine.png"
   },
   {
    "id": "tante",
@@ -89,7 +99,9 @@
    "image": "cards/tante.png",
    "qty": 1,
    "motif": "Bastelfee mit Flügeln, Heißklebepistole als Zauberstab, Münzen und Glitzer",
-   "sim": "fight1"
+   "sim": "fight1",
+   "color": "#147d7d",
+   "art": "art/tante.png"
   },
   {
    "id": "onkel",
@@ -101,7 +113,9 @@
    "image": "cards/onkel.png",
    "qty": 1,
    "motif": "Mechaniker-Held mit riesigem Schraubenschlüssel neben verdächtig zusammengeflicktem Kleinwagen",
-   "sim": "keepitem"
+   "sim": "keepitem",
+   "color": "#50555f",
+   "art": "art/onkel.png"
   },
   {
    "id": "opa",
@@ -113,7 +127,9 @@
    "image": "cards/opa.png",
    "qty": 1,
    "motif": "Jubelnder Held auf grünem Traktor mit rot-weißem Fanschal",
-   "sim": "vehicle2"
+   "sim": "vehicle2",
+   "color": "#3c6928",
+   "art": "art/opa.png"
   },
   {
    "id": "omi",
@@ -125,7 +141,9 @@
    "image": "cards/omi.png",
    "qty": 1,
    "motif": "Küchen-Heldin mit Kochlöffel und dampfendem Topf, Peace-Zeichen mit zwei Fingern vor dem Mund",
-   "sim": "fight1"
+   "sim": "fight1",
+   "color": "#be5a1e",
+   "art": "art/omi.png"
   },
   {
    "id": "uromi",
@@ -137,7 +155,10 @@
    "image": "cards/uromi.png",
    "qty": 1,
    "motif": "Liebevolle ältere Dame auf weicher Wolke, warmes goldenes Licht, sanftes Lächeln",
-   "sim": "none"
+   "sim": "none",
+   "color": "#a57823",
+   "icon": "",
+   "art": "art/uromi.png"
   },
   {
    "id": "nachbar",
