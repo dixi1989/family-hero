@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Family Heroes – Kartenverwaltung</title><link rel="stylesheet" href="style.css"></head>
+<title>Family Heroes – Kartenverwaltung</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Comic+Relief:wght@400;700&display=swap"></head>
 <body>
 <header><h1>🃏 Family Heroes <small>Kartenverwaltung</small></h1>
-<nav id="tabs"></nav>
-<div id="dirty" hidden>Ungespeicherte Änderungen · <button id="btnExport">cards.json herunterladen</button> <button id="btnReset">Verwerfen</button></div></header>
+<nav id="tabs"></nav><button id="btnConn" style="position:absolute;right:1rem;top:.6rem">🔑 Verbindung</button>
+<div id="dirty" hidden>Ungespeicherte Änderungen<span id="pend"></span> · <button id="btnRepo">💾 Ins Repo speichern</button> <button id="btnExport">cards.json herunterladen</button> <button id="btnReset">Verwerfen</button></div></header>
 <main id="view"></main>
 <dialog id="dlg"></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>

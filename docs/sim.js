@@ -15,8 +15,8 @@ function equip(p){
 function strength(p,m){
   let s=p.level+equip(p).fight+p.malus;
   const h=p.hero.sim;
-  if(h==='hit3'&&Math.random()<.5)s+=3;
-  if(h==='fight1'||h==='reroll')s+=1;
+  if(h==='hit3'&&Math.random()<(p.hero.simP||.5))s+=3;
+  if(h==='fight1'||(h==='reroll'&&Math.random()<.5))s+=1;
   if(p.skipWeapons)s-=Math.max(0,equip(p).fight-0);
   return s;
 }
@@ -55,7 +55,7 @@ function run(cards,opts){
       const s=strength(p,m);
       if(s>ms){
         st.fight++;st.win++;win(p,m);
-      }else if(p.hero.sim==='talk8'&&ms<=8){st.talk++}
+      }else if(p.hero.sim==='talk8'&&ms<=8){st.talk++;if(items.length&&Math.random()<.5)p.items.push(drawT())}
       else{
         st.fight++;
         const eq=equip(p);let need=p.hero.sim==='run3'?3:5;
@@ -64,9 +64,10 @@ function run(cards,opts){
         st.run++;
         let r=d6()+bonus;
         if(p.hero.sim==='reroll'&&r<need)r=d6()+bonus;
-        if(r>=need)st.runok++;else bad(p,m);
+        if(r>=need){st.runok++;if(p.hero.sim==='run3'&&items.length)p.items.push(drawT())}else bad(p,m);
       }
       if(m.type==='gegner'){p.malus=0;p.skipWeapons=false}
+      if(p.hero.sim==='keepitem'&&items.length&&Math.random()<.25)p.items.push(drawT());
       if(p.level>=10)return{winner:p,turns:Math.ceil(turn/n)};
     }
   }

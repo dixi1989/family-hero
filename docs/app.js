@@ -6,7 +6,7 @@ async function load(){
   const l=localStorage.getItem(KEY);D=l?JSON.parse(l):JSON.parse(JSON.stringify(saved));render();
 }
 function dirty(){localStorage.setItem(KEY,JSON.stringify(D));updDirty()}
-function updDirty(){$('#dirty').hidden=JSON.stringify(D)===JSON.stringify(saved)}
+function updDirty(){const n=Object.keys(pending).length;$('#dirty').hidden=JSON.stringify(D)===JSON.stringify(saved)&&!n;$('#pend').textContent=n?` · ${n} neue(s) Bild(er)`:''}
 function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 $('#btnExport').onclick=()=>download('cards.json',JSON.stringify(D,null,1));
 $('#btnReset').onclick=()=>{if(confirm('Lokale Änderungen verwerfen?')){localStorage.removeItem(KEY);D=JSON.parse(JSON.stringify(saved));render()}};
@@ -17,7 +17,8 @@ function render(){
 }
 const byType=t=>D.cards.filter(c=>c.type===t);
 const count=(t,s)=>byType(t).filter(c=>!s||c.status===s).reduce((n,c)=>n+(c.qty||1),0);
-function tile(c){return `<div class="tile" onclick="edit('${c.id}')">${c.image?`<img src="${esc(c.image)}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
+const pending={};const imgSrc=c=>c.image?(pending[c.image]||c.image):'';
+function tile(c){return `<div class="tile" onclick="edit('${c.id}')">${c.image?`<img src="${esc(imgSrc(c))}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
 function meta(c){const p=[];if(c.power!=null)p.push('Stärke '+c.power);if(c.bonus!=null&&c.type!=='gegner')p.push('Bonus +'+c.bonus);if(c.run)p.push('Weglaufen '+(c.run>0?'+':'')+c.run);return p.join(' · ')}
 const VIEWS={
 uebersicht(){
@@ -37,8 +38,8 @@ prompts(){
   const todo=D.cards.filter(c=>c.status==='idee');
   const grp=Object.keys(TYPES).map(k=>{const l=todo.filter(c=>c.type===k);if(!l.length)return'';
    const all=`${D.meta.stylePrompt}\n\nErzeuge nacheinander ein Bild pro Motiv, warte nach jedem auf "weiter":\n`+l.map((c,i)=>`${i+1}. ${c.motif||c.name}`).join('\n');
-   return `<div class="box" style="margin:.7rem 0"><b>${TYPES[k]} (${l.length})</b> <button onclick="cp(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt kopieren</button>${l.map(c=>`<div class="row"><span style="flex:1"><b>${esc(c.name)}</b>: ${esc(c.motif)}</span><button onclick="cp(${JSON.stringify(D.meta.stylePrompt+'\n\nMotiv: '+(c.motif||c.name)+(c.type==='held'?'\n'+D.meta.heroPrompt:'')).replace(/"/g,'&quot;')})">Prompt</button></div>`).join('')}</div>`}).join('');
-  return `<h2>Gemini-Prompts</h2><p>Ablauf: Neuer Gemini-Chat, ein fertiges Kartenbild als <b>Stilvorlage</b> anhängen, Prompt einfügen. Bei Helden zusätzlich das Foto anhängen.</p>
+   return `<div class="box" style="margin:.7rem 0"><b>${TYPES[k]} (${l.length})</b> <button onclick="cp(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt kopieren</button> <button class="pri" onclick="gem(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt → Gemini</button>${l.map(c=>`<div class="row"><span style="flex:1"><b>${esc(c.name)}</b>: ${esc(c.motif)}</span><button onclick="cp(${JSON.stringify(D.meta.stylePrompt+'\n\nMotiv: '+(c.motif||c.name)+(c.type==='held'?'\n'+D.meta.heroPrompt:'')).replace(/"/g,'&quot;')})">Prompt</button><button class="pri" onclick="gem(${JSON.stringify(D.meta.stylePrompt+'\n\nMotiv: '+(c.motif||c.name)+(c.type==='held'?'\n'+D.meta.heroPrompt:'')).replace(/"/g,'&quot;')})">→ Gemini</button></div>`).join('')}</div>`}).join('');
+  return `<h2>Gemini-Prompts</h2><p>„→ Gemini“ kopiert den Prompt und öffnet Gemini in einem neuen Tab. Dort einfügen (Strg+V), das <b>Stilvorlage-Bild</b> anhängen (<a href="#" onclick="styleRef();return false">hier laden</a>) und bei Helden zusätzlich das Foto. Gemini lässt sich nicht vorbefüllen, Anhänge und Eingabe gehen nur von Hand.</p>
   <label>Stil-Prompt (gilt für alle)</label><textarea onchange="D.meta.stylePrompt=this.value;dirty()">${esc(D.meta.stylePrompt)}</textarea>
   <label>Zusatz für Helden</label><input value="${esc(D.meta.heroPrompt)}" onchange="D.meta.heroPrompt=this.value;dirty()">${grp||'<p>Alle Karten haben ein Bild. 🎉</p>'}`},
 balance(){return `<h2>Balance-Test</h2><p>Simuliert Partien mit vereinfachten Regeln (alle Karten werden automatisch ausgespielt, Heldenfähigkeiten grob angenähert). Gut, um grobe Schieflagen zu sehen, kein Ersatz für echte Testrunden.</p>
@@ -49,7 +50,7 @@ druck(){
   <div class="row"><button class="pri" onclick="zip()">ZIP mit Karten + Liste herunterladen</button><button onclick="window.print()">Druckvorschau (A4, 3 x 3)</button><button onclick="download('kartenliste.csv',csv(),'text/csv')">Kartenliste als CSV</button></div>
   <p><small>Kartenrückseite fehlt noch: eine gemeinsame Rückseite für Türkarten und eine für Schatzkarten ist geplant.</small></p>
   <table><tr><th>Karte</th><th>Typ</th><th>Anzahl</th></tr>${done.map(c=>`<tr><td>${esc(c.name)}</td><td>${TYPES[c.type]}</td><td>${c.qty||1}</td></tr>`).join('')}</table>
-  <div class="print">${done.flatMap(c=>Array(c.qty||1).fill(`<img src="${esc(c.image)}">`)).join('')}</div>`}
+  <div class="print">${done.flatMap(c=>Array(c.qty||1).fill(`<img src="${esc(imgSrc(c))}">`)).join('')}</div>`}
 };
 const AFTER={};
 window.cp=t=>{navigator.clipboard.writeText(t).then(()=>toast('Kopiert'))};
@@ -58,7 +59,7 @@ function csv(){return 'Name;Typ;Anzahl;Datei\n'+D.cards.filter(c=>c.image).map(c
 async function zip(){
   if(!window.JSZip)return alert('ZIP-Bibliothek konnte nicht geladen werden.');
   const z=new JSZip();z.file('kartenliste.csv',csv());
-  for(const c of D.cards.filter(c=>c.image)){const b=await (await fetch(c.image)).blob();z.file(c.type+'/'+c.id+'.png',b)}
+  for(const c of D.cards.filter(c=>c.image)){const b=await (await fetch(imgSrc(c))).blob();z.file(c.type+'/'+c.id+'.png',b)}
   const b=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='family_heroes_druck.zip';a.click()}
 function f(label,name,v,type='text'){return `<label>${label}</label><input name="${name}" type="${type}" value="${esc(v??'')}">`}
 function form(c,isNew){
@@ -66,12 +67,12 @@ function form(c,isNew){
   return `<form id="frm" onsubmit="return saveCard(event,${isNew?'true':'false'},'${c.id||''}')">
   <div class="two"><div><label>Typ</label><select name="type" onchange="this.form.dataset.t=this.value">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===t?'selected':''}>${v}</option>`).join('')}</select></div><div>${f('Name','name',c.name)}</div></div>
   ${f('Untertitel / Spruch','subtitle',c.subtitle)}
-  <div class="two">${f('Stärke (Gegner)','power',c.power,'number')}${f('Bonus (Items)','bonus',c.bonus,'number')}${f('Weglaufen-Bonus (Fahrzeug)','run',c.run,'number')}${f('Anzahl im Deck','qty',c.qty??1,'number')}</div>
+  ${isNew?'':`<label>Gemini-Bild hochladen (wird automatisch zur fertigen Karte gesetzt)</label><input type="file" accept="image/*" onchange="upImg('${c.id}',this.files[0])">`}<div class="two">${f('Stärke (Gegner)','power',c.power,'number')}${f('Bonus (Items)','bonus',c.bonus,'number')}${f('Weglaufen-Bonus (Fahrzeug)','run',c.run,'number')}${f('Anzahl im Deck','qty',c.qty??1,'number')}</div>
   <label>Fähigkeit / Effekt / Schlimme Sache</label><textarea name="ability">${esc(c.ability||c.bad||'')}</textarea>
   <label>Bild-Motiv (für Gemini)</label><textarea name="motif">${esc(c.motif)}</textarea>
   <div class="two"><div><label>Status</label><select name="status"><option ${c.status==='idee'?'selected':''}>idee</option><option ${c.status==='fertig'?'selected':''}>fertig</option></select></div>${f('Bilddatei (leer = noch keins)','image',c.image)}</div>
   <div class="row"><button class="pri">Speichern</button>${isNew?'':`<button type="button" onclick="delCard('${c.id}')">Löschen</button>`}<button type="button" onclick="${isNew?'tab=\'karten\';render()':'$(\'#dlg\').close()'}">Abbrechen</button></div></form>`}
-window.edit=id=>{const c=D.cards.find(x=>x.id===id);$('#dlg').innerHTML=`<h3>${esc(c.name)} <small>${meta(c)}</small></h3>${c.image?`<img src="${esc(c.image)}" style="max-height:300px;float:right;margin:0 0 .5rem .5rem">`:''}`+form(c,false);$('#dlg').showModal()};
+window.edit=id=>{const c=D.cards.find(x=>x.id===id);$('#dlg').innerHTML=`<h3>${esc(c.name)} <small>${meta(c)}</small></h3>${c.image?`<img src="${esc(imgSrc(c))}" style="max-height:300px;float:right;margin:0 0 .5rem .5rem">`:''}`+form(c,false);$('#dlg').showModal()};
 window.saveCard=(e,isNew,id)=>{
   e.preventDefault();const o=Object.fromEntries(new FormData(e.target));
   const num=k=>o[k]===''||o[k]==null?undefined:+o[k];
@@ -94,3 +95,82 @@ window.runSim=()=>{
   $('#simout').innerHTML=out.join('');
 };
 load();
+
+// ---------- Gemini ----------
+window.gem=t=>{navigator.clipboard.writeText(t).then(()=>toast('Prompt kopiert, Gemini öffnet sich'));window.open('https://gemini.google.com/app','_blank')};
+window.styleRef=()=>{const a=document.createElement('a');a.href='cards/papa.png';a.download='stilvorlage.png';a.click()};
+
+// ---------- GitHub-Anbindung ----------
+const CFG='fhConn';
+const conn=()=>Object.assign({owner:'dixi1989',repo:'family-hero',branch:'main',token:''},JSON.parse(localStorage.getItem(CFG)||'{}'));
+$('#btnConn').onclick=()=>{const c=conn();$('#dlg').innerHTML=`<h3>Verbindung zum Repo</h3><p>Zum Speichern ins Repo braucht diese Seite einen GitHub-Zugangsschlüssel (Fine-grained Token, nur für dieses Repo, Berechtigung „Contents: Read and write“). Er bleibt nur in diesem Browser gespeichert. Ohne Schlüssel kann niemand etwas ins Repo schreiben.</p>
+ <p><a target="_blank" href="https://github.com/settings/personal-access-tokens/new">Schlüssel auf GitHub erstellen</a></p>
+ <div class="two">${f('Besitzer','owner',c.owner)}${f('Repo','repo',c.repo)}</div>${f('Branch','branch',c.branch)}${f('Token','token',c.token,'password')}
+ <div class="row"><button class="pri" onclick="saveConn()">Speichern &amp; testen</button><button onclick="$('#dlg').close()">Schließen</button></div><div id="connmsg"></div>`;$('#dlg').showModal()};
+window.saveConn=async()=>{const g=n=>$('#dlg [name='+n+']').value.trim();const c={owner:g('owner'),repo:g('repo'),branch:g('branch'),token:g('token')};localStorage.setItem(CFG,JSON.stringify(c));
+  const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}`,{headers:hdr(c)});const j=await r.json().catch(()=>({}));
+  $('#connmsg').innerHTML=r.ok?(j.permissions&&j.permissions.push?'<p class="ok">Verbunden, Schreibzugriff vorhanden.</p>':'<p class="bad">Verbunden, aber kein Schreibzugriff.</p>'):`<p class="bad">Fehler ${r.status}: ${esc(j.message||'')}</p>`};
+const hdr=c=>({Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'});
+const b64txt=s=>btoa(unescape(encodeURIComponent(s)));
+const b64blob=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+async function put(c,path,content,msg){
+  const url=`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${path}`;let sha;
+  const g=await fetch(url+'?ref='+c.branch,{headers:hdr(c)});if(g.ok)sha=(await g.json()).sha;
+  const r=await fetch(url,{method:'PUT',headers:hdr(c),body:JSON.stringify({message:msg,content,branch:c.branch,sha})});
+  if(!r.ok)throw new Error(path+': '+r.status+' '+((await r.json().catch(()=>({}))).message||''));
+}
+$('#btnRepo').onclick=async()=>{
+  const c=conn();if(!c.token){toast('Erst Verbindung einrichten');$('#btnConn').click();return}
+  const b=$('#btnRepo');b.disabled=true;b.textContent='Speichere…';
+  try{
+    for(const [path,url] of Object.entries(pending)){
+      const blob=await (await fetch(url)).blob();await put(c,'docs/'+path,await b64blob(blob),'Karte '+path.split('/').pop());delete pending[path]}
+    await put(c,'docs/cards.json',b64txt(JSON.stringify(D,null,1)+'\n'),'Kartendaten aktualisiert');
+    saved=JSON.parse(JSON.stringify(D));localStorage.removeItem(KEY);toast('Im Repo gespeichert');render();
+  }catch(e){alert('Speichern fehlgeschlagen: '+e.message)}
+  b.disabled=false;b.textContent='💾 Ins Repo speichern';
+};
+
+// ---------- Kartenbild automatisch setzen ----------
+const COL={held:'#26568c',gegner:'#8c1e1e',waffe:'#7a4a1f',klamotte:'#6a3c6e',fahrzeug:'#2f7a45',falle:'#a85d00',klasse:'#1f7d7d',sonder:'#a57823'};
+function wrap(x,text,w){const out=[];let l='';for(const wd of text.split(' ')){const t=l?l+' '+wd:wd;if(x.measureText(t).width>w&&l){out.push(l);l=wd}else l=t}if(l)out.push(l);return out}
+function rr(x,a,b,c,d,r,fill,stroke,lw){x.beginPath();x.roundRect(a,b,c-a,d-b,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}}
+async function compose(c,file){
+  await Promise.all(['64px Anton','28px "Comic Relief"'].map(f=>document.fonts.load(f)));
+  const img=await createImageBitmap(file);const W=822,H=1122,INK='#281909',col=COL[c.type]||'#444',gg=c.type==='gegner';
+  // Hintergrundfarbe aus Ecke, Figurbereich per Abweichung bestimmen
+  const sm=document.createElement('canvas');const sc=200/img.width;sm.width=200;sm.height=Math.round(img.height*sc);const sx=sm.getContext('2d');sx.drawImage(img,0,0,sm.width,sm.height);
+  const px=sx.getImageData(0,0,sm.width,sm.height).data;const at=(x,y)=>{const i=(y*sm.width+x)*4;return[px[i],px[i+1],px[i+2]]};
+  const bg=at(6,6);let x0=1e9,y0=1e9,x1=0,y1=0;
+  for(let y=0;y<sm.height;y++)for(let x=0;x<sm.width;x++){const p=at(x,y);if(Math.abs(p[0]-bg[0])+Math.abs(p[1]-bg[1])+Math.abs(p[2]-bg[2])>70&&x>4&&y>4&&x<sm.width-4&&y<sm.height-4){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}}
+  const pad=10;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(sm.width,x1+pad);y1=Math.min(sm.height,y1+pad);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle=gg?'#2d1e23':col;x.fillRect(0,0,W,H);rr(x,50,50,W-50,H-50,30,gg?'#d6b496':'#f4d6a0',INK,6);
+  rr(x,78,74,W-78,196,20,col,INK,5);
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=3;x.lineJoin='round';
+  let s=62;do{x.font=s+'px Anton';s-=2}while(x.measureText(c.name.toUpperCase()).width>620&&s>20);
+  x.strokeText(c.name.toUpperCase(),W/2,122);x.fillText(c.name.toUpperCase(),W/2,122);
+  x.font='26px "Comic Relief"';x.fillText(c.subtitle||'',W/2,172);
+  const wy1=gg?808:858;
+  x.fillStyle=`rgb(${bg})`;x.fillRect(78,208,W-156,wy1-208);
+  const sw=(x1-x0)/sc,sh=(y1-y0)/sc,k=Math.min((W-176)/sw,(wy1-228)/sh),dw=sw*k,dh=sh*k;
+  const oc=document.createElement('canvas');oc.width=Math.ceil(dw);oc.height=Math.ceil(dh);const ox=oc.getContext('2d');
+  ox.drawImage(img,x0/sc,y0/sc,sw,sh,0,0,dw,dh);ox.globalCompositeOperation='destination-out';
+  const F=24;[[0,0,F,0,'h'],[dw,0,dw-F,0,'h'],[0,0,0,F,'v'],[0,dh,0,dh-F,'v']].forEach(([a,b,c2,d])=>{const g=ox.createLinearGradient(a,b,c2,d);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,dw,dh)});
+  x.drawImage(oc,(W-dw)/2,208+(wy1-208-dh)/2);
+  x.strokeStyle=INK;x.lineWidth=4;x.strokeRect(78,208,W-156,wy1-208);
+  const badge=(t,l)=>{x.beginPath();x.arc(149,279,65,0,7);x.fillStyle=col;x.fill();x.strokeStyle=INK;x.lineWidth=6;x.stroke();x.fillStyle='#fff';x.font='62px Anton';x.fillText(t,149,262);x.font='22px Anton';x.fillText(l,149,312)};
+  if(gg)badge(String(c.power),'STÄRKE');else if(c.bonus!=null&&c.type!=='held')badge((c.bonus>=0?'+':'')+c.bonus,'BONUS');
+  const by=gg?822:872;rr(x,78,by,W-78,1048,20,'#fff4dc',INK,4);
+  x.fillStyle=col;x.font='34px Anton';
+  if(gg){x.fillText('SCHLIMME SACHE',W/2,853);x.fillStyle=INK;x.font='28px "Comic Relief"';wrap(x,c.bad||'',620).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,901+i*36));
+    x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.moveTo(120,975);x.lineTo(W-120,975);x.stroke();x.fillStyle=INK;x.font='32px Anton';x.fillText(`BEUTE: ${c.loot} KARTE${c.loot>1?'N':''}  •  ${c.levels||1} LEVEL`,W/2,1012)}
+  else{const t=c.ability||(c.type==='waffe'?`${c.hands===2?'ZWEIHÄNDIG':c.hands===1?'EINHÄNDIG':'ZUBEHÖR'}: +${c.bonus} im Kampf.`:c.type==='klamotte'?`RÜSTUNG: +${c.bonus} im Kampf.`:'');const i=t.indexOf(':');const head=i>0&&i<28?t.slice(0,i).toUpperCase():'';const body=i>0&&i<28?t.slice(i+1).trim():t;
+    let y=908;if(head){x.fillText(head,W/2,y);y=952}else y=930;x.fillStyle=INK;x.font='26px "Comic Relief"';wrap(x,body,620).slice(0,3).forEach((l,j)=>x.fillText(l,W/2,y+j*32))}
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+window.upImg=async(id,file)=>{
+  if(!file)return;const c=D.cards.find(x=>x.id===id);
+  try{const blob=await compose(c,file);const path='cards/'+id+'.png';pending[path]=URL.createObjectURL(blob);c.image=path;c.status='fertig';dirty();$('#dlg').close();render();toast('Karte gesetzt, noch ins Repo speichern')}
+  catch(e){alert('Bild konnte nicht verarbeitet werden: '+e.message)}
+};
