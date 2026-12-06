@@ -12,9 +12,7 @@
    "falle": 10,
    "klasse": 4,
    "sonder": 6
-  },
-  "objectPrompt": "WICHTIG: Das angehängte Stilvorlage-Bild zeigt nur den Zeichenstil, NICHT den Inhalt. Übernimm daraus keine Person, keine Figur und keine Gegenstände. Zeichne NUR das beschriebene Objekt allein, ohne Person, ohne Hände, ohne Figur, ohne Schatten von Personen. Genau ein Objekt, kein Text.",
-  "personPrompt": "Das angehängte Stilvorlage-Bild zeigt nur den Zeichenstil. Übernimm daraus keine Gegenstände und nicht die Person, sondern zeichne genau diese eine Figur mit dem beschriebenen Motiv, als Ganzkörper-Karikatur."
+  }
  },
  "cards": [
   {
@@ -265,10 +263,11 @@
    "bonus": 4,
    "hands": 2,
    "ability": "",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/nerf.png",
    "qty": 1,
-   "motif": "Schaumstoffpfeil-Blaster, knallbunt"
+   "motif": "Schaumstoffpfeil-Blaster, knallbunt",
+   "art": "art/nerf.jpg"
   },
   {
    "id": "kissen",
@@ -793,11 +792,12 @@
    "ability": "Kopfsache UND Waffe in einem: +2, belegt keine Hand.",
    "bonus": 2,
    "hands": 0,
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/m_waffenmuetze.png",
    "qty": 1,
    "motif": "Helm mit eingebautem Schaumstoff-Pfeilwerfer obendrauf, Held zielt mit dem Kopf und grinst",
-   "idea": "i121"
+   "idea": "i121",
+   "art": "art/m_waffenmuetze.jpg"
   },
   {
    "id": "nerf1",
