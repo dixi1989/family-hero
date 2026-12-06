@@ -12,7 +12,9 @@
    "falle": 10,
    "klasse": 4,
    "sonder": 6
-  }
+  },
+  "objectPrompt": "WICHTIG: Das angehängte Stilvorlage-Bild zeigt nur den Zeichenstil, NICHT den Inhalt. Übernimm daraus keine Person, keine Figur und keine Gegenstände. Zeichne NUR das beschriebene Objekt allein, ohne Person, ohne Hände, ohne Figur, ohne Schatten von Personen. Genau ein Objekt, kein Text.",
+  "personPrompt": "Das angehängte Stilvorlage-Bild zeigt nur den Zeichenstil. Übernimm daraus keine Gegenstände und nicht die Person, sondern zeichne genau diese eine Figur mit dem beschriebenen Motiv, als Ganzkörper-Karikatur."
  },
  "cards": [
   {

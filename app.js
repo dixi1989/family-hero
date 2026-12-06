@@ -20,6 +20,9 @@ const count=(t,s)=>byType(t).filter(c=>!s||c.status===s).reduce((n,c)=>n+(c.qty|
 const pending={};const imgSrc=c=>c.image?(pending[c.image]||c.image):'';
 function tile(c){return `<div class="tile" style="--c:${COL[c.type]||'#281909'}" onclick="edit('${c.id}')">${c.art?`<img data-card="${c.id}" data-sc=".4" alt="">`:c.image?`<img src="${esc(imgSrc(c))}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
 function meta(c){const p=[];if(c.power!=null)p.push('Stärke '+c.power);if(c.bonus!=null&&c.type!=='gegner')p.push('Bonus +'+c.bonus);if(c.run)p.push('Weglaufen '+(c.run>0?'+':'')+c.run);return p.join(' · ')}
+const PERSON={held:1,gegner:1,falle:1};
+const hasPerson=c=>c.person!==undefined?c.person:!!PERSON[c.type];
+function promptFor(c){return D.meta.stylePrompt+'\n\n'+(hasPerson(c)?(D.meta.personPrompt||''):(D.meta.objectPrompt||''))+'\n\nMotiv: '+(c.motif||c.name)+(c.type==='held'?'\n'+D.meta.heroPrompt:'')}
 const VIEWS={
 uebersicht(){
   const tg=D.meta.targets;
@@ -37,10 +40,12 @@ neu(){return `<h2>Neue Kartenidee</h2>`+form({type:filt.type||'waffe',status:'id
 prompts(){
   const todo=D.cards.filter(c=>c.status==='idee');
   const grp=Object.keys(TYPES).map(k=>{const l=todo.filter(c=>c.type===k);if(!l.length)return'';
-   const all=`${D.meta.stylePrompt}\n\nErzeuge nacheinander ein Bild pro Motiv, warte nach jedem auf "weiter":\n`+l.map((c,i)=>`${i+1}. ${c.motif||c.name}`).join('\n');
-   return `<div class="box" style="margin:.7rem 0"><b>${TYPES[k]} (${l.length})</b> <button onclick="cp(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt kopieren</button> <button class="pri" onclick="gem(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt → Gemini</button>${l.map(c=>`<div class="row"><span style="flex:1"><b>${esc(c.name)}</b>: ${esc(c.motif)}</span><button onclick="cp(${JSON.stringify(D.meta.stylePrompt+'\n\nMotiv: '+(c.motif||c.name)+(c.type==='held'?'\n'+D.meta.heroPrompt:'')).replace(/"/g,'&quot;')})">Prompt</button><button class="pri" onclick="gem(${JSON.stringify(D.meta.stylePrompt+'\n\nMotiv: '+(c.motif||c.name)+(c.type==='held'?'\n'+D.meta.heroPrompt:'')).replace(/"/g,'&quot;')})">→ Gemini</button></div>`).join('')}</div>`}).join('');
+   const all=`${D.meta.stylePrompt}\n\n${D.meta.objectPrompt||''}\nBei Motiven mit [MIT PERSON] darf eine Person gezeichnet werden, bei [NUR OBJEKT, KEINE PERSON] niemals.\n\nErzeuge nacheinander ein Bild pro Motiv, warte nach jedem auf "weiter":\n`+l.map((c,i)=>`${i+1}. ${hasPerson(c)?'[MIT PERSON] ':'[NUR OBJEKT, KEINE PERSON] '}${c.motif||c.name}`).join('\n');
+   return `<div class="box" style="margin:.7rem 0"><b>${TYPES[k]} (${l.length})</b> <button onclick="cp(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt kopieren</button> <button class="pri" onclick="gem(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt → Gemini</button>${l.map(c=>`<div class="row"><span style="flex:1"><b>${esc(c.name)}</b> <small>${hasPerson(c)?'👤 mit Person':'📦 nur Objekt'}</small>: ${esc(c.motif)}</span><label style="margin:0"><input type="checkbox" style="width:auto" ${hasPerson(c)?'checked':''} onchange="D.cards.find(x=>x.id==='${c.id}').person=this.checked;dirty();render()"> Person</label><button onclick="cp(${JSON.stringify(promptFor(c)).replace(/"/g,'&quot;')})">Prompt</button><button class="pri" onclick="gem(${JSON.stringify(promptFor(c)).replace(/"/g,'&quot;')})">→ Gemini</button></div>`).join('')}</div>`}).join('');
   return `<h2>Gemini-Prompts</h2><p>„→ Gemini“ kopiert den Prompt und öffnet Gemini in einem neuen Tab. Dort einfügen (Strg+V), das <b>Stilvorlage-Bild</b> anhängen (<a href="#" onclick="styleRef();return false">hier laden</a>) und bei Helden zusätzlich das Foto. Gemini lässt sich nicht vorbefüllen, Anhänge und Eingabe gehen nur von Hand.</p>
   <label>Stil-Prompt (gilt für alle)</label><textarea onchange="D.meta.stylePrompt=this.value;dirty()">${esc(D.meta.stylePrompt)}</textarea>
+  <label>Zusatz: nur Objekt (Waffen, Klamotten, Fahrzeuge …)</label><textarea onchange="D.meta.objectPrompt=this.value;dirty()">${esc(D.meta.objectPrompt)}</textarea>
+  <label>Zusatz: mit Person (Helden, Gegner, Fallen)</label><textarea onchange="D.meta.personPrompt=this.value;dirty()">${esc(D.meta.personPrompt)}</textarea>
   <label>Zusatz für Helden</label><input value="${esc(D.meta.heroPrompt)}" onchange="D.meta.heroPrompt=this.value;dirty()">${grp||'<p>Alle Karten haben ein Bild. 🎉</p>'}`},
 balance(){return `<h2>Balance-Test</h2><p>Simuliert Partien mit vereinfachten Regeln (alle Karten werden automatisch ausgespielt, Heldenfähigkeiten grob angenähert). Gut, um grobe Schieflagen zu sehen, kein Ersatz für echte Testrunden.</p>
  <div class="row"><label>Spieler <select id="sp" style="width:auto">${[2,3,4,5,6].map(n=>`<option ${n===4?'selected':''}>${n}</option>`).join('')}</select></label><label>Partien <select id="sg" style="width:auto"><option>1000</option><option selected>3000</option><option>10000</option></select></label><label><input type="checkbox" id="si" checked style="width:auto"> Karten mit Status „idee“ mitsimulieren</label><button class="pri" onclick="runSim()">Simulation starten</button></div><div id="simout"></div>`},
@@ -220,6 +225,7 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';
   <label>Neues Bild (Gemini) hochladen</label><input type="file" accept="image/*" onchange="upImg('${id}',this.files[0])">
   <details><summary>Mehr</summary><label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
   <label>Bild-Motiv (für Gemini)<textarea oninput="qe('${id}','motif',this.value)">${esc(c.motif||'')}</textarea></label>
+  <label><input type="checkbox" style="width:auto" ${hasPerson(c)?'checked':''} onchange="qe('${id}','person',this.checked)"> Gemini-Bild mit Person (sonst nur das Objekt)</label>
   <label>Status<select onchange="qe('${id}','status',this.value)"><option ${c.status==='idee'?'selected':''}>idee</option><option ${c.status==='fertig'?'selected':''}>fertig</option></select></label>
   <button type="button" onclick="delCard('${id}')">Karte löschen</button></details>
   <div class="row"><button class="pri" onclick="$('#dlg').close()">Fertig</button></div></div></div>`;
