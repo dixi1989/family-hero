@@ -666,12 +666,13 @@
    "name": "Kaubonbons",
    "subtitle": "Idee der Kinder",
    "ability": "Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +2.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_kaubonbons.png",
    "qty": 2,
    "motif": "Bunte Tüte voller klebriger Kaubonbons, ein Bonbon hängt als Kaugummifaden zwischen den Zähnen eines Helden, der stark aufgepumpt aussieht",
    "idea": "i105",
-   "bonus": 2
+   "bonus": 2,
+   "art": "art/s_kaubonbons.jpg"
   },
   {
    "id": "s_cola",
