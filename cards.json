@@ -565,10 +565,11 @@
    "name": "Hörbuch",
    "subtitle": "Ruhe, bitte",
    "ability": "Ein Gegner schläft ein: Kampf sofort vorbei, keine Beute.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_hoerbuch.png",
    "qty": 1,
-   "motif": "Kopfhörer mit Musiknoten, Gegner schnarcht"
+   "motif": "Kopfhörer mit Musiknoten, Gegner schnarcht",
+   "art": "art/s_hoerbuch.jpg"
   },
   {
    "id": "s_suedurlaub",
