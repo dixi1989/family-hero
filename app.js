@@ -10,7 +10,7 @@ function updDirty(){const n=Object.keys(pending).length;$('#dirty').hidden=JSON.
 function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 $('#btnExport').onclick=()=>download('cards.json',JSON.stringify(D,null,1));
 $('#btnReset').onclick=()=>{if(confirm('Lokale Änderungen verwerfen?')){localStorage.removeItem(KEY);D=JSON.parse(JSON.stringify(saved));render()}};
-const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',prompts:'Gemini-Prompts',balance:'Balance-Test',extras:'Logo & Rückseiten',druck:'Druck & Export'};
+const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',prompts:'Gemini-Prompts',balance:'Balance-Test',extras:'Logo & Rückseiten','3d':'🧊 3D-Ansicht',druck:'Druck & Export'};
 function render(){
   $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
   $('#view').innerHTML=VIEWS[tab]();updDirty();(AFTER[tab]||(()=>{}))();hydrate();
@@ -35,7 +35,9 @@ uebersicht(){
 karten(){
   const list=D.cards.filter(c=>(!filt.type||c.type===filt.type)&&(!filt.status||c.status===filt.status));
   return `<div class="row"><select style="width:auto" onchange="filt.type=this.value;render()"><option value="">Alle Typen</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${filt.type===k?'selected':''}>${v}</option>`).join('')}</select>
-  <select style="width:auto" onchange="filt.status=this.value;render()"><option value="">Alle</option><option ${filt.status==='fertig'?'selected':''}>fertig</option><option ${filt.status==='idee'?'selected':''}>idee</option></select><span>${list.length} Karten</span></div><div class="grid">${list.map(tile).join('')}</div>`},
+  <select style="width:auto" onchange="filt.status=this.value;render()"><option value="">Alle</option><option ${filt.status==='fertig'?'selected':''}>fertig</option><option ${filt.status==='idee'?'selected':''}>idee</option></select><span>${list.length} Karten</span></div>
+  <h3>Logo &amp; Rückseiten</h3><div class="grid">${(D.meta.extras||[]).map(e=>`<div class="tile" style="--c:#281909" onclick="tab='extras';render()">${e.image?`<img src="${esc(pending[e.image]||e.image)}" alt="">`:`<div class="ph">noch kein Bild</div>`}<span class="badge ${e.image?'fertig':'idee'}">${e.image?'fertig':'idee'}</span><b>${esc(e.name)}</b><span>${esc(e.hint||'')}</span></div>`).join('')}</div>
+  <h3>Karten</h3><div class="grid">${list.map(tile).join('')}</div>`},
 neu(){return `<h2>Neue Kartenidee</h2>`+form({type:filt.type||'waffe',status:'idee',qty:1},true)},
 prompts(){
   const todo=D.cards.filter(c=>c.status==='idee');
@@ -63,7 +65,25 @@ VIEWS.extras=()=>`<h2>Logo &amp; Kartenrückseiten</h2><p>Prompt kopieren oder d
  <label>Bild hochladen</label><input type="file" accept="image/*" onchange="upExtra(${i},this.files[0])"></div></div></div>`).join('');
 window.upExtra=async(i,file)=>{if(!file)return;const e=D.meta.extras[i];const bmp=await createImageBitmap(file);const k=Math.min(1,1400/bmp.width);const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const path='extras/'+e.id+'.jpg';pending[path]=URL.createObjectURL(blob);e.image=path;dirty();render();toast('Bild gesetzt, noch ins Repo speichern')};
-const AFTER={};
+const BACK={gegner:'rueck_tuer',falle:'rueck_tuer',klasse:'rueck_tuer',held:'rueck_schatz',waffe:'rueck_schatz',klamotte:'rueck_schatz',fahrzeug:'rueck_schatz',sonder:'rueck_schatz'};
+let v3={id:null,rx:-8,ry:-25,auto:false};
+const list3=()=>D.cards.filter(c=>c.art||c.image);
+VIEWS['3d']=()=>{const L=list3();if(!v3.id||!L.find(c=>c.id===v3.id))v3.id=L[0]&&L[0].id;
+  return `<h2>3D-Ansicht</h2><p>Karte mit Finger oder Maus ziehen zum Drehen. Doppeltippen dreht um. Pfeiltasten wechseln die Karte. So sieht sie gedruckt aus, inklusive Rückseite und Kartendicke.</p>
+  <div class="row"><button onclick="go3(-1)">◀</button><select id="sel3" style="width:auto;max-width:60vw" onchange="v3.id=this.value;show3()">${L.map(c=>`<option value="${c.id}" ${c.id===v3.id?'selected':''}>${esc(c.name)} (${TYPES[c.type]})</option>`).join('')}</select><button onclick="go3(1)">▶</button><button onclick="flip3()">🔄 Umdrehen</button><label><input type="checkbox" style="width:auto" ${v3.auto?'checked':''} onchange="v3.auto=this.checked;spin3()"> Dreht sich</label></div>
+  <div class="scene" id="scene"><div class="card3d" id="c3d"><div class="face front"><img id="f3" alt=""></div><div class="face back" id="b3"></div><div class="edge el"></div><div class="edge er"></div><div class="edge et"></div><div class="edge eb"></div></div></div><div class="shadow3"></div>`};
+function app3(){const e=$('#c3d');if(e){e.style.transform=`rotateX(${v3.rx}deg) rotateY(${v3.ry}deg)`;e.style.setProperty('--g',(((v3.ry%360)+360)%360)/360*160-30+'%')}}
+window.show3=async()=>{const c=D.cards.find(x=>x.id===v3.id);if(!c||!$('#c3d'))return;const f=$('#f3');f.src=c.art?await renderUrl(c,.8):imgSrc(c);
+  const be=(D.meta.extras||[]).find(e=>e.id===BACK[c.type]);$('#b3').innerHTML=be&&be.image?`<img src="${esc(pending[be.image]||be.image)}" alt="">`:`<div class="noback">Rückseite fehlt noch<br><small>Tab „Logo &amp; Rückseiten“</small></div>`;app3()};
+window.go3=d=>{const L=list3();let i=L.findIndex(c=>c.id===v3.id);i=(i+d+L.length)%L.length;v3.id=L[i].id;const s=$('#sel3');if(s)s.value=v3.id;show3()};
+window.flip3=()=>{const e=$('#c3d');e.style.transition='transform .6s';v3.ry=Math.round(v3.ry/180)*180+180;app3();setTimeout(()=>{if(e)e.style.transition=''},650)};
+window.spin3=()=>{if(!v3.auto)return;const step=()=>{if(!v3.auto||!$('#c3d'))return;v3.ry+=.6;app3();requestAnimationFrame(step)};requestAnimationFrame(step)};
+const AFTERS3=()=>{show3();const sc=$('#scene');let dr=null;
+  sc.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY};sc.setPointerCapture(e.pointerId);sc.style.cursor='grabbing';v3.auto=false;const cb=document.querySelector('#view input[type=checkbox]');if(cb)cb.checked=false};
+  sc.onpointermove=e=>{if(!dr)return;v3.ry+=(e.clientX-dr.x)*.6;v3.rx=Math.max(-70,Math.min(70,v3.rx-(e.clientY-dr.y)*.6));dr={x:e.clientX,y:e.clientY};app3()};
+  sc.onpointerup=sc.onpointercancel=()=>{dr=null;sc.style.cursor='grab'};sc.ondblclick=flip3;spin3()};
+document.addEventListener('keydown',e=>{if(tab==='3d'&&e.key==='ArrowRight')go3(1);if(tab==='3d'&&e.key==='ArrowLeft')go3(-1)});
+const AFTER={};AFTER['3d']=()=>AFTERS3();
 let ideaFilter='offen',who=localStorage.getItem('fhWho')||'Papa',kidsMode=false;
 const WHO=['Papa','Mama','Josha','Marlon','Leonie','Omi','Opa','Tante','Onkel'];
 const KINDS={karte:'Kartenidee',regel:'Regel',quatsch:'Quatsch',notiz:'Notiz',aufgabe:'Aufgabe'};
