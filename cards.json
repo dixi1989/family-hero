@@ -569,12 +569,13 @@
    "type": "sonder",
    "name": "Kaubonbons",
    "subtitle": "Idee der Kinder",
-   "ability": "Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +2. (Wert ist ein Vorschlag)",
+   "ability": "Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +2.",
    "status": "idee",
    "image": null,
    "qty": 2,
    "motif": "Bunte Tüte voller klebriger Kaubonbons, ein Bonbon hängt als Kaugummifaden zwischen den Zähnen eines Helden, der stark aufgepumpt aussieht",
-   "idea": "i105"
+   "idea": "i105",
+   "bonus": 2
   }
  ],
  "ideas": [
