@@ -70,3 +70,37 @@ body.kids{font-size:20px}body.kids .notes{grid-template-columns:1fr}body.kids te
 .el,.er{width:var(--d);height:calc(var(--h) - 2*var(--r));top:var(--r)}.el{left:calc(var(--d)/-2);transform:rotateY(90deg)}.er{right:calc(var(--d)/-2);transform:rotateY(90deg)}
 .et,.eb{height:var(--d);width:calc(var(--w) - 2*var(--r));left:var(--r)}.et{top:calc(var(--d)/-2);transform:rotateX(90deg)}.eb{bottom:calc(var(--d)/-2);transform:rotateX(90deg)}
 .shadow3{width:min(240px,55vw);height:22px;margin:0 auto;border-radius:50%;background:radial-gradient(#0006,transparent 70%)}
+
+/* ---- Mobil ---- */
+table{display:block;overflow-x:auto;max-width:100%}
+img{max-width:100%}
+@media (max-width:700px){
+ body{font-size:15px}
+ header{position:static;padding:.5rem .6rem;border-bottom-width:4px;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+ h1{flex:1 1 100%;order:1}
+ #lnkAnl,#btnConn{position:static!important;order:2;font-size:.8rem!important;padding:.35rem .7rem!important;min-height:36px;display:inline-flex;align-items:center}
+ nav{order:3;flex:1 1 100%}#dirty{order:4;flex:1 1 100%}
+ h1{font-size:1.3rem;-webkit-text-stroke:1px var(--ink)}h1 small{display:block;font-size:.72rem}
+ nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:.35rem;margin:.4rem -.6rem 0;padding:.1rem .6rem .4rem;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav button{flex:0 0 auto;white-space:nowrap;padding:.5rem .8rem;font-size:.8rem;border-width:2px}
+ main{margin:.5rem .4rem;padding:.8rem;border-width:4px;border-radius:20px;box-shadow:0 0 0 3px #d6b496,0 6px 16px #0008;min-height:60vh}
+ h2{font-size:1.3rem}h3{font-size:1.1rem}
+ button,.btn{min-height:40px;padding:.4rem .8rem}
+ input,select,textarea{font-size:16px;padding:.5rem}
+ input[type=checkbox],input[type=radio]{width:auto}
+ .grid{grid-template-columns:repeat(2,1fr);gap:.55rem}
+ .tile b{font-size:.85rem}.tile span:not(.badge){font-size:.7rem}
+ .stat{grid-template-columns:1fr}
+ .notes{grid-template-columns:1fr}
+ .row{gap:.4rem}.row>select{flex:1 1 40%}
+ .two{grid-template-columns:1fr 1fr}
+ dialog{width:100%;max-width:100%!important;height:100%;max-height:100%;margin:0;border-radius:0;border-width:0;padding:.7rem;overflow-y:auto}
+ .qedit{gap:.6rem}.qprev{flex:1 1 100%;text-align:center}.qprev img{width:min(220px,60vw);margin:0 auto}
+ .qform{min-width:0;flex:1 1 100%}
+ .chip{padding:.35rem .8rem;font-size:1.1rem}
+ .scene{padding-top:1.2rem}
+ pre{font-size:.78rem}
+ td,th{font-size:.8rem;padding:.25rem .35rem}
+}
+@media (max-width:380px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
