@@ -685,11 +685,12 @@
    "subtitle": "Ohne Koffein und Zucker",
    "ability": "Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +1.",
    "bonus": 1,
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_kindercola.png",
    "qty": 2,
    "motif": "Kleine Kinderflasche mit braunem Saft ohne Markenzeichen, Strohhalm, Heiligenschein und ein 'zuckerfrei'-Herzchen, Held trinkt brav",
-   "idea": "i107"
+   "idea": "i107",
+   "art": "art/s_kindercola.jpg"
   },
   {
    "id": "f_strasse",
