@@ -545,10 +545,11 @@
    "name": "Sportlich",
    "subtitle": "Klasse",
    "ability": "+2 beim Weglaufen, muss aber jedem Hilferuf folgen.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/k_sportlich.png",
    "qty": 1,
-   "motif": "Held im Trainingsanzug mit Pokal, Stirnband"
+   "motif": "Held im Trainingsanzug mit Pokal, Stirnband",
+   "art": "art/k_sportlich.jpg"
   },
   {
    "id": "k_vollgefressen",
