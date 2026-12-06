@@ -614,6 +614,19 @@
    "qty": 1,
    "motif": "Straße mit rot-weißer Absperrung, Umleitungsschild und Baustellenlicht, ein Fahrzeug mit Held steht ratlos davor",
    "idea": "i108"
+  },
+  {
+   "id": "s_pizzaschnecken",
+   "type": "sonder",
+   "name": "Pizzaschnecken",
+   "subtitle": "Idee der Kinder",
+   "ability": "Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +2. (Wert ist ein Vorschlag)",
+   "bonus": 2,
+   "status": "idee",
+   "image": null,
+   "qty": 2,
+   "motif": "Blech mit dampfenden Pizzaschnecken, Käse zieht Fäden, ein Held strahlt und hat Superkraft-Funken um sich",
+   "idea": "i109"
   }
  ],
  "ideas": [
@@ -775,6 +788,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "f_strasse",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i109",
+   "text": "Pizzaschnecken als Verstärkung",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "s_pizzaschnecken",
    "date": "2026-12-06"
   }
  ]
