@@ -733,6 +733,18 @@
    "qty": 1,
    "motif": "Held springt mit einem BMX-Rad über eine Rampe, Staub und Grinsen",
    "idea": "i117"
+  },
+  {
+   "id": "s_dritte_hand",
+   "type": "sonder",
+   "name": "Die dritte Hand",
+   "subtitle": "Erweiterung",
+   "ability": "Du darfst einen Ausrüstungsplatz doppelt belegen: eine dritte Waffe, zwei Mützen oder zwei Unterhosen. Nur eine pro Held.",
+   "status": "idee",
+   "image": null,
+   "qty": 2,
+   "motif": "Held mit einem dritten Arm, der aus dem Rücken wächst und eine zusätzliche Waffe hält, Held guckt überrascht",
+   "idea": "i120"
   }
  ],
  "ideas": [
@@ -993,11 +1005,12 @@
   },
   {
    "id": "i120",
-   "text": "Slot-Erweiterer ('dritte Hand'): Held-Modifikation, mit der man einen Platz doppelt belegen darf (3. Waffe, zwei Mützen, zwei Unterhosen). Offen: was ist die dritte Hand? Vorschläge: Rucksack, Gürtel mit Haken, Gürteltasche, Jonglier-Talent, Kleiner Bruder trägt mit, Hilfs-Roboterarm aus dem Bastelkeller, Klebeband-Hand. Wirkung als Beikarte (Klasse/Sonder), eine pro Held.",
+   "text": "Die dritte Hand (Erweiterung): erlaubt einen Ausrüstungsplatz doppelt zu belegen. Name bleibt so.",
    "from": "Markus",
    "kind": "karte",
-   "status": "offen",
-   "date": "2026-12-06"
+   "status": "karte",
+   "date": "2026-12-06",
+   "cardId": "s_dritte_hand"
   }
  ]
 }
