@@ -24,6 +24,7 @@ function bad(p,m,deck){
   const e=m.sim;
   if(e==='skip')p.skip=1;
   else if(e==='malus3')p.malus=-3;
+  else if(e==='malus2n')p.malus=-2;
   else if(e==='malus2')p.skipWeapons=true;
   else if(e==='loseitem'){if(p.hero.sim==='keepitem'&&Math.random()<.5)return;p.items.splice(Math.floor(Math.random()*p.items.length),1)}
   else if(e==='loseall'){if(p.hero.sim!=='keepitem'||Math.random()<.5)p.items=[]}
