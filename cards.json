@@ -740,11 +740,12 @@
    "subtitle": "Idee der Kinder",
    "ability": "Einmalig: Spiele sie einem Spieler im Kampf auf den Teller. Der hat -1.",
    "bonus": -1,
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_aubergine.png",
    "qty": 2,
    "motif": "Riesige violette Aubergine mit fieser Grimasse auf einem Teller, ein Held schüttelt sich angewidert",
-   "idea": "i111"
+   "idea": "i111",
+   "art": "art/s_aubergine.jpg"
   },
   {
    "id": "s_fisch",
