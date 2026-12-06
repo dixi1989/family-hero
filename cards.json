@@ -521,10 +521,11 @@
    "subtitle": "Kita zu, Chaos offen",
    "ability": "Alle geben eine Karte nach links.",
    "sim": "none",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_paedtag.png",
    "qty": 1,
-   "motif": "Verschlossene Kita-Tür mit Schild, Kinder fliegen heraus"
+   "motif": "Verschlossene Kita-Tür mit Schild, Kinder fliegen heraus",
+   "art": "art/f_paedtag.jpg"
   },
   {
    "id": "k_uebernaechtigt",
