@@ -594,10 +594,11 @@
    "name": "Pool im Garten",
    "subtitle": "Alle rein!",
    "ability": "Alle Spieler lassen eine Falle fallen.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_pool.png",
    "qty": 1,
-   "motif": "Aufblasbares Krokodil im Gartenpool, Wasserfontäne"
+   "motif": "Aufblasbares Krokodil im Gartenpool, Wasserfontäne",
+   "art": "art/s_pool.jpg"
   },
   {
    "id": "f_laugenstange",
