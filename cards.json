@@ -627,6 +627,19 @@
    "qty": 2,
    "motif": "Blech mit dampfenden Pizzaschnecken, Käse zieht Fäden, ein Held strahlt und hat Superkraft-Funken um sich",
    "idea": "i109"
+  },
+  {
+   "id": "s_brokkoli",
+   "type": "sonder",
+   "name": "Brokkoli",
+   "subtitle": "Idee der Kinder",
+   "ability": "Einmalig: Spiele ihn einem Spieler im Kampf auf den Teller. Der hat -2. (Vorschlag)",
+   "bonus": -2,
+   "status": "idee",
+   "image": null,
+   "qty": 2,
+   "motif": "Riesiger Brokkoli mit grimmigem Gesicht auf einem Teller, ein Held schaut angewidert und hält sich die Nase zu",
+   "idea": "i110"
   }
  ],
  "ideas": [
@@ -797,6 +810,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "s_pizzaschnecken",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i110",
+   "text": "Minus-Karte für einen Kampf, zum Beispiel Brokkoli",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "s_brokkoli",
    "date": "2026-12-06"
   }
  ]
