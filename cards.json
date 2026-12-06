@@ -551,10 +551,12 @@
    "name": "Vollgefressen",
    "subtitle": "Klasse",
    "ability": "+3 im Kampf, kann nicht weglaufen.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/k_vollgefressen.png",
    "qty": 1,
-   "motif": "Satter Held mit Kugelbauch und Tellerstapel"
+   "motif": "Satter Held mit Kugelbauch und Tellerstapel",
+   "person": true,
+   "art": "art/k_vollgefressen.jpg"
   },
   {
    "id": "s_hoerbuch",
