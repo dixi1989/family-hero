@@ -692,6 +692,19 @@
    "sim": "loseitem",
    "motif": "Held schleppt einen riesigen Wäscheberg, Socken fliegen durch die Luft",
    "idea": "i113"
+  },
+  {
+   "id": "k_unterhose",
+   "type": "klamotte",
+   "name": "Unterhose mit Bremsspur",
+   "subtitle": "Idee der Kinder",
+   "ability": "Gegner ekeln sich und halten Abstand: +2 (Vorschlag, später verfeinern).",
+   "bonus": 2,
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Weiße Unterhose mit dicker brauner Bremsspur an einer Wäscheleine, Fliegen drumherum, Held hält sich die Nase zu",
+   "idea": "i115"
   }
  ],
  "ideas": [
@@ -906,6 +919,15 @@
    "from": "Markus",
    "kind": "aufgabe",
    "status": "offen",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i115",
+   "text": "Klamotte: Unterhose mit Bremsspur",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "k_unterhose",
    "date": "2026-12-06"
   }
  ]
