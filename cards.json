@@ -547,6 +547,22 @@
    "qty": 1,
    "motif": "Fußball fliegt gegen einen Helden, der sich mit schmerzverzerrtem Gesicht und Sternchen um den Kopf zusammenkrümmt, lustiger Cartoon, harmlos",
    "idea": "i103"
+  },
+  {
+   "id": "g_baum",
+   "type": "gegner",
+   "name": "Der wandelnde Baum",
+   "subtitle": "Idee von Josha",
+   "power": 9,
+   "bad": "Er hält dich mit seinen Ästen fest: Eine Runde aussetzen. (Vorschlag)",
+   "loot": 2,
+   "levels": 1,
+   "sim": "skip",
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Großer lustiger Baum mit Beinen, Armen aus Ästen, Händen und grimmigem Gesicht, Blätter fliegen, Vögel im Geäst",
+   "idea": "i104"
   }
  ],
  "ideas": [
@@ -663,6 +679,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "f_ball",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i104",
+   "text": "Gegner: Ein Baum mit Beinen, Händen und Gesicht",
+   "from": "Josha",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "g_baum",
    "date": "2026-12-06"
   }
  ]
