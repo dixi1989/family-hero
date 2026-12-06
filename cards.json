@@ -698,7 +698,7 @@
    "type": "klamotte",
    "name": "Unterhose mit Bremsspur",
    "subtitle": "Idee der Kinder",
-   "ability": "Stinkschutz: Monster bis Stärke 6 greifen dich nicht an (Vorschlag, später verfeinern).",
+   "ability": "Stinkschutz: Monster unter Stärke 4 greifen dich nicht an.",
    "bonus": 1,
    "status": "idee",
    "image": null,
