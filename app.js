@@ -13,12 +13,12 @@ $('#btnReset').onclick=()=>{if(confirm('Lokale Änderungen verwerfen?')){localSt
 const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',prompts:'Gemini-Prompts',balance:'Balance-Test',druck:'Druck & Export'};
 function render(){
   $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
-  $('#view').innerHTML=VIEWS[tab]();updDirty();(AFTER[tab]||(()=>{}))();
+  $('#view').innerHTML=VIEWS[tab]();updDirty();(AFTER[tab]||(()=>{}))();hydrate();
 }
 const byType=t=>D.cards.filter(c=>c.type===t);
 const count=(t,s)=>byType(t).filter(c=>!s||c.status===s).reduce((n,c)=>n+(c.qty||1),0);
 const pending={};const imgSrc=c=>c.image?(pending[c.image]||c.image):'';
-function tile(c){return `<div class="tile" style="--c:${COL[c.type]||'#281909'}" onclick="edit('${c.id}')">${c.image?`<img src="${esc(imgSrc(c))}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
+function tile(c){return `<div class="tile" style="--c:${COL[c.type]||'#281909'}" onclick="edit('${c.id}')">${c.art?`<img data-card="${c.id}" data-sc=".4" alt="">`:c.image?`<img src="${esc(imgSrc(c))}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
 function meta(c){const p=[];if(c.power!=null)p.push('Stärke '+c.power);if(c.bonus!=null&&c.type!=='gegner')p.push('Bonus +'+c.bonus);if(c.run)p.push('Weglaufen '+(c.run>0?'+':'')+c.run);return p.join(' · ')}
 const VIEWS={
 uebersicht(){
@@ -50,7 +50,7 @@ druck(){
   <div class="row"><button class="pri" onclick="zip()">ZIP mit Karten + Liste herunterladen</button><button onclick="window.print()">Druckvorschau (A4, 3 x 3)</button><button onclick="download('kartenliste.csv',csv(),'text/csv')">Kartenliste als CSV</button></div>
   <p><small>Kartenrückseite fehlt noch: eine gemeinsame Rückseite für Türkarten und eine für Schatzkarten ist geplant.</small></p>
   <table><tr><th>Karte</th><th>Typ</th><th>Anzahl</th></tr>${done.map(c=>`<tr><td>${esc(c.name)}</td><td>${TYPES[c.type]}</td><td>${c.qty||1}</td></tr>`).join('')}</table>
-  <div class="print">${done.flatMap(c=>Array(c.qty||1).fill(`<img src="${esc(imgSrc(c))}">`)).join('')}</div>`}
+  <div class="print">${done.flatMap(c=>Array(c.qty||1).fill(c.art?`<img data-card="${c.id}" data-sc=".8">`:`<img src="${esc(imgSrc(c))}">`)).join('')}</div>`}
 };
 const AFTER={};
 let ideaFilter='offen',who=localStorage.getItem('fhWho')||'Papa',kidsMode=false;
@@ -80,7 +80,7 @@ function csv(){return 'Name;Typ;Anzahl;Datei\n'+D.cards.filter(c=>c.image).map(c
 async function zip(){
   if(!window.JSZip)return alert('ZIP-Bibliothek konnte nicht geladen werden.');
   const z=new JSZip();z.file('kartenliste.csv',csv());
-  for(const c of D.cards.filter(c=>c.image)){const b=await (await fetch(imgSrc(c))).blob();z.file(c.type+'/'+c.id+'.png',b)}
+  for(const c of D.cards.filter(c=>c.image)){const b=c.art?await renderBlob(c,1):await (await fetch(imgSrc(c))).blob();z.file(c.type+'/'+c.id+'.png',b)}
   const b=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='family_heroes_druck.zip';a.click()}
 function f(label,name,v,type='text'){return `<label>${label}</label><input name="${name}" type="${type}" value="${esc(v??'')}">`}
 function form(c,isNew){
@@ -93,7 +93,6 @@ function form(c,isNew){
   <label>Bild-Motiv (für Gemini)</label><textarea name="motif">${esc(c.motif)}</textarea>
   <div class="two"><div><label>Status</label><select name="status"><option ${c.status==='idee'?'selected':''}>idee</option><option ${c.status==='fertig'?'selected':''}>fertig</option></select></div>${f('Bilddatei (leer = noch keins)','image',c.image)}</div>
   <div class="row"><button class="pri">Speichern</button>${isNew?'':`<button type="button" onclick="delCard('${c.id}')">Löschen</button>`}<button type="button" onclick="${isNew?'tab=\'karten\';render()':'$(\'#dlg\').close()'}">Abbrechen</button></div></form>`}
-window.edit=id=>{const c=D.cards.find(x=>x.id===id);$('#dlg').innerHTML=`<h3>${esc(c.name)} <small>${meta(c)}</small></h3>${c.image?`<img src="${esc(imgSrc(c))}" style="max-height:300px;float:right;margin:0 0 .5rem .5rem">`:''}`+form(c,false);$('#dlg').showModal()};
 window.saveCard=(e,isNew,id)=>{
   e.preventDefault();const o=Object.fromEntries(new FormData(e.target));
   const num=k=>o[k]===''||o[k]==null?undefined:+o[k];
@@ -144,6 +143,8 @@ $('#btnRepo').onclick=async()=>{
   const c=conn();if(!c.token){toast('Erst Verbindung einrichten');$('#btnConn').click();return}
   const b=$('#btnRepo');b.disabled=true;b.textContent='Speichere…';
   try{
+    const sg=Object.fromEntries(saved.cards.map(x=>[x.id,JSON.stringify(x)]));
+    for(const x of D.cards.filter(x=>x.art)){const path='cards/'+x.id+'.png';if(sg[x.id]!==JSON.stringify(x)||pending[x.art]){x.image=path;pending[path]=URL.createObjectURL(await renderBlob(x,1))}}
     for(const [path,url] of Object.entries(pending)){
       const blob=await (await fetch(url)).blob();await put(c,path,await b64blob(blob),'Karte '+path.split('/').pop());delete pending[path]}
     await put(c,'cards.json',b64txt(JSON.stringify(D,null,1)+'\n'),'Kartendaten aktualisiert');
@@ -156,42 +157,71 @@ $('#btnRepo').onclick=async()=>{
 const COL={held:'#26568c',gegner:'#8c1e1e',waffe:'#7a4a1f',klamotte:'#6a3c6e',fahrzeug:'#2f7a45',falle:'#a85d00',klasse:'#1f7d7d',sonder:'#a57823'};
 function wrap(x,text,w){const out=[];let l='';for(const wd of text.split(' ')){const t=l?l+' '+wd:wd;if(x.measureText(t).width>w&&l){out.push(l);l=wd}else l=t}if(l)out.push(l);return out}
 function rr(x,a,b,c,d,r,fill,stroke,lw){x.beginPath();x.roundRect(a,b,c-a,d-b,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}}
-async function compose(c,file){
-  await Promise.all(['64px Anton','28px "Comic Relief"'].map(f=>document.fonts.load(f)));
-  const img=await createImageBitmap(file);const W=822,H=1122,INK='#281909',col=COL[c.type]||'#444',gg=c.type==='gegner';
-  // Hintergrundfarbe aus Ecke, Figurbereich per Abweichung bestimmen
-  const sm=document.createElement('canvas');const sc=200/img.width;sm.width=200;sm.height=Math.round(img.height*sc);const sx=sm.getContext('2d');sx.drawImage(img,0,0,sm.width,sm.height);
+const DEFI={waffe:'⚔️',klamotte:'👕',fahrzeug:'🚗',falle:'⚠️',klasse:'⭐',sonder:'✨'};
+const EMO=['⚔️','🗡️','🛡️','🔫','🏹','👕','👖','🧢','👟','🧦','🚗','🚜','🏍️','🚲','🛹','🍕','🥦','🍆','🐟','💊','🥤','🍬','🧺','⚠️','💥','💤','⭐','✨','🔥','⚽','🎮','🔧','🧱','💩','🏊','🎧'];
+const fmt=n=>(n>0?'+':'')+n;
+const artCache={};
+function artBmp(c){const src=pending[c.art]||c.art;if(!artCache[src])artCache[src]=fetch(pending[c.art]?src:src+'?v='+(window.__v||(window.__v=Date.now()))).then(r=>r.blob()).then(createImageBitmap);return artCache[src]}
+function draw(c,img,sc=1){
+  const W=822,H=1122,INK='#281909',col=c.color||COL[c.type]||'#444',gg=c.type==='gegner';
+  const sm=document.createElement('canvas');const k0=200/img.width;sm.width=200;sm.height=Math.round(img.height*k0);const sx=sm.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0,sm.width,sm.height);
   const px=sx.getImageData(0,0,sm.width,sm.height).data;const at=(x,y)=>{const i=(y*sm.width+x)*4;return[px[i],px[i+1],px[i+2]]};
   const bg=at(6,6);let x0=1e9,y0=1e9,x1=0,y1=0;
   for(let y=0;y<sm.height;y++)for(let x=0;x<sm.width;x++){const p=at(x,y);if(Math.abs(p[0]-bg[0])+Math.abs(p[1]-bg[1])+Math.abs(p[2]-bg[2])>70&&x>4&&y>4&&x<sm.width-4&&y<sm.height-4){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}}
   const pad=10;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(sm.width,x1+pad);y1=Math.min(sm.height,y1+pad);
-  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);const x=cv.getContext('2d');x.scale(sc,sc);
   x.fillStyle=gg?'#2d1e23':col;x.fillRect(0,0,W,H);rr(x,50,50,W-50,H-50,30,gg?'#d6b496':'#f4d6a0',INK,6);
   rr(x,78,74,W-78,196,20,col,INK,5);
   x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=3;x.lineJoin='round';
-  let s=62;do{x.font=s+'px Anton';s-=2}while(x.measureText(c.name.toUpperCase()).width>620&&s>20);
-  x.strokeText(c.name.toUpperCase(),W/2,122);x.fillText(c.name.toUpperCase(),W/2,122);
+  const nm=(c.name||'').toUpperCase();let s=62;do{x.font=s+'px Anton';s-=2}while(x.measureText(nm).width>620&&s>20);
+  x.strokeText(nm,W/2,122);x.fillText(nm,W/2,122);
   x.font='26px "Comic Relief"';x.fillText(c.subtitle||'',W/2,172);
   const wy1=gg?808:858;
   x.fillStyle=`rgb(${bg})`;x.fillRect(78,208,W-156,wy1-208);
-  const sw=(x1-x0)/sc,sh=(y1-y0)/sc,k=Math.min((W-176)/sw,(wy1-228)/sh),dw=sw*k,dh=sh*k;
+  const sw=(x1-x0)/k0,sh=(y1-y0)/k0,k=Math.min((W-176)/sw,(wy1-228)/sh),dw=sw*k,dh=sh*k;
   const oc=document.createElement('canvas');oc.width=Math.ceil(dw);oc.height=Math.ceil(dh);const ox=oc.getContext('2d');
-  ox.drawImage(img,x0/sc,y0/sc,sw,sh,0,0,dw,dh);ox.globalCompositeOperation='destination-out';
-  const F=24;[[0,0,F,0,'h'],[dw,0,dw-F,0,'h'],[0,0,0,F,'v'],[0,dh,0,dh-F,'v']].forEach(([a,b,c2,d])=>{const g=ox.createLinearGradient(a,b,c2,d);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,dw,dh)});
+  ox.drawImage(img,x0/k0,y0/k0,sw,sh,0,0,dw,dh);ox.globalCompositeOperation='destination-out';
+  const F=24;[[0,0,F,0],[dw,0,dw-F,0],[0,0,0,F],[0,dh,0,dh-F]].forEach(([a,b,c2,d])=>{const g=ox.createLinearGradient(a,b,c2,d);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,dw,dh)});
   x.drawImage(oc,(W-dw)/2,208+(wy1-208-dh)/2);
   x.strokeStyle=INK;x.lineWidth=4;x.strokeRect(78,208,W-156,wy1-208);
-  const badge=(t,l)=>{x.beginPath();x.arc(149,279,65,0,7);x.fillStyle=col;x.fill();x.strokeStyle=INK;x.lineWidth=6;x.stroke();x.fillStyle='#fff';x.font='62px Anton';x.fillText(t,149,262);x.font='22px Anton';x.fillText(l,149,312)};
-  if(gg)badge(String(c.power),'STÄRKE');else if(c.bonus!=null&&c.type!=='held')badge((c.bonus>=0?'+':'')+c.bonus,'BONUS');
+  const badge=(t,l,cx)=>{x.beginPath();x.arc(cx,279,65,0,7);x.fillStyle=col;x.fill();x.strokeStyle=INK;x.lineWidth=6;x.stroke();x.fillStyle='#fff';x.font='62px Anton';x.fillText(t,cx,262);x.font='22px Anton';x.fillText(l,cx,312)};
+  if(gg){if(c.power!=null)badge(String(c.power),'STÄRKE',149)}
+  else if(c.bonus)badge(fmt(c.bonus),'BONUS',149);
+  else if(c.run>0&&c.run<50)badge(fmt(c.run),'FLUCHT',149);
+  const ic=c.icon===undefined?(DEFI[c.type]||''):c.icon;
+  if(ic){x.beginPath();x.arc(W-149,279,65,0,7);x.fillStyle='#fff4dc';x.fill();x.strokeStyle=INK;x.lineWidth=6;x.stroke();x.fillStyle=INK;x.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillText(ic,W-149,282)}
   const by=gg?822:872;rr(x,78,by,W-78,1048,20,'#fff4dc',INK,4);
   x.fillStyle=col;x.font='34px Anton';
   if(gg){x.fillText('SCHLIMME SACHE',W/2,853);x.fillStyle=INK;x.font='28px "Comic Relief"';wrap(x,c.bad||'',620).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,901+i*36));
     x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.moveTo(120,975);x.lineTo(W-120,975);x.stroke();x.fillStyle=INK;x.font='32px Anton';x.fillText(`BEUTE: ${c.loot} KARTE${c.loot>1?'N':''}  •  ${c.levels||1} LEVEL`,W/2,1012)}
-  else{const t=c.ability||(c.type==='waffe'?`${c.hands===2?'ZWEIHÄNDIG':c.hands===1?'EINHÄNDIG':'ZUBEHÖR'}: +${c.bonus} im Kampf.`:c.type==='klamotte'?`RÜSTUNG: +${c.bonus} im Kampf.`:'');const i=t.indexOf(':');const head=i>0&&i<28?t.slice(0,i).toUpperCase():'';const body=i>0&&i<28?t.slice(i+1).trim():t;
+  else{const t=c.ability||(c.type==='waffe'?`${c.hands===2?'ZWEIHÄNDIG':c.hands===1?'EINHÄNDIG':'ZUBEHÖR'}: ${fmt(c.bonus||0)} im Kampf.`:c.type==='klamotte'?`RÜSTUNG: ${fmt(c.bonus||0)} im Kampf.`:'');const i=t.indexOf(':');const head=i>0&&i<28?t.slice(0,i).toUpperCase():'';const body=i>0&&i<28?t.slice(i+1).trim():t;
     let y=908;if(head){x.fillText(head,W/2,y);y=952}else y=930;x.fillStyle=INK;x.font='26px "Comic Relief"';wrap(x,body,620).slice(0,3).forEach((l,j)=>x.fillText(l,W/2,y+j*32))}
-  return new Promise(r=>cv.toBlob(r,'image/png'));
+  return cv;
 }
+async function renderBlob(c,sc=1){await Promise.all(['64px Anton','28px "Comic Relief"'].map(f=>document.fonts.load(f)));const cv=draw(c,await artBmp(c),sc);return new Promise(r=>cv.toBlob(r,'image/png'))}
+const ucache={};
+async function renderUrl(c,sc){const key=JSON.stringify([c,sc,pending[c.art]]);if(!ucache[key])ucache[key]=URL.createObjectURL(await renderBlob(c,sc));return ucache[key]}
+function hydrate(){document.querySelectorAll('img[data-card]').forEach(async im=>{const c=D.cards.find(x=>x.id===im.dataset.card);if(!c||!c.art)return;try{im.src=await renderUrl(c,+im.dataset.sc||.5)}catch(e){console.error(e)}})}
 window.upImg=async(id,file)=>{
   if(!file)return;const c=D.cards.find(x=>x.id===id);
-  try{const blob=await compose(c,file);const path='cards/'+id+'.png';pending[path]=URL.createObjectURL(blob);c.image=path;c.status='fertig';dirty();$('#dlg').close();render();toast('Karte gesetzt, noch ins Repo speichern')}
+  try{const bmp=await createImageBitmap(file);const k=Math.min(1,1000/bmp.width);const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const path='art/'+id+'.jpg';pending[path]=URL.createObjectURL(blob);c.art=path;c.image='cards/'+id+'.png';c.status='fertig';dirty();render();edit(id);toast('Bild gesetzt, noch ins Repo speichern')}
   catch(e){alert('Bild konnte nicht verarbeitet werden: '+e.message)}
 };
+let qt;
+window.qe=(id,k,v,num)=>{const c=D.cards.find(x=>x.id===id);if(num){if(v==='')delete c[k];else c[k]=+v}else if(v==null)delete c[k];else c[k]=v;dirty();clearTimeout(qt);qt=setTimeout(async()=>{const p=$('#prev');if(p&&c.art)p.src=await renderUrl(c,.6)},150)};
+window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';
+  const inp=(k,l,t='number')=>`<label>${l}<input type="${t}" value="${esc(c[k]??'')}" oninput="qe('${id}','${k}',this.value,${t==='number'})"></label>`;
+  $('#dlg').innerHTML=`<div class="qedit"><div class="qprev"><img id="prev" ${c.art?`data-card="${id}" data-sc=".6"`:`src="${esc(imgSrc(c))}"`} alt=""><small>${c.art?'Vorschau aktualisiert sich beim Tippen':'Fertiges Bild, Text nicht änderbar. Neues Bild hochladen, dann geht es live.'}</small></div>
+  <div class="qform"><h3>${esc(c.name)}</h3>${inp('name','Name','text')}${inp('subtitle','Untertitel','text')}
+  <div class="two">${gg?inp('power','Stärke')+inp('loot','Beute-Karten')+inp('levels','Level'):inp('bonus','Bonus')+inp('run','Flucht')}${inp('qty','Anzahl im Deck')}</div>
+  <label>${gg?'Schlimme Sache':'Effekt (Titel vor dem Doppelpunkt wird fett)'}<textarea oninput="qe('${id}','${gg?'bad':'ability'}',this.value)">${esc((gg?c.bad:c.ability)||'')}</textarea></label>
+  ${gg?'':`<label>Icon (rechts oben)</label><div>${EMO.map(e=>`<span class="chip" onclick="qe('${id}','icon','${e}');document.getElementById('icoin').value='${e}'">${e}</span>`).join('')}<span class="chip" onclick="qe('${id}','icon','');document.getElementById('icoin').value=''">kein Icon</span><span class="chip" onclick="qe('${id}','icon',null);document.getElementById('icoin').value=''">Standard</span></div><input id="icoin" placeholder="oder eigenes Emoji einfügen" value="${esc(c.icon??'')}" oninput="qe('${id}','icon',this.value)">`}
+  <label>Neues Bild (Gemini) hochladen</label><input type="file" accept="image/*" onchange="upImg('${id}',this.files[0])">
+  <details><summary>Mehr</summary><label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
+  <label>Bild-Motiv (für Gemini)<textarea oninput="qe('${id}','motif',this.value)">${esc(c.motif||'')}</textarea></label>
+  <label>Status<select onchange="qe('${id}','status',this.value)"><option ${c.status==='idee'?'selected':''}>idee</option><option ${c.status==='fertig'?'selected':''}>fertig</option></select></label>
+  <button type="button" onclick="delCard('${id}')">Karte löschen</button></details>
+  <div class="row"><button class="pri" onclick="$('#dlg').close()">Fertig</button></div></div></div>`;
+  $('#dlg').showModal();hydrate()};
+$('#dlg').addEventListener('close',()=>{if(tab==='karten'||tab==='druck'||tab==='uebersicht')render()});

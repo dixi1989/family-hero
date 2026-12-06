@@ -152,7 +152,8 @@
    "image": "cards/nachbar.png",
    "qty": 3,
    "motif": "Grimmiger Nachbar im Bademantel mit Besen",
-   "sim": "malus2"
+   "sim": "malus2",
+   "art": "art/nachbar.png"
   },
   {
    "id": "erzieherin",
@@ -167,7 +168,8 @@
    "image": "cards/erzieherin.png",
    "qty": 3,
    "motif": "Strenge Erzieherin mit riesiger Aufräumkiste",
-   "sim": "skip"
+   "sim": "skip",
+   "art": "art/erzieherin.png"
   },
   {
    "id": "verkaeufer",
@@ -182,7 +184,8 @@
    "image": "cards/verkaeufer.png",
    "qty": 2,
    "motif": "Zwielichtiger Online-Verkäufer mit wackeligem Paketstapel",
-   "sim": "loseitem"
+   "sim": "loseitem",
+   "art": "art/verkaeufer.png"
   },
   {
    "id": "lehrer",
@@ -198,7 +201,8 @@
    "image": "cards/lehrer.png",
    "qty": 2,
    "motif": "Lehrer mit gigantischem Rotstift",
-   "sim": "malus3"
+   "sim": "malus3",
+   "art": "art/lehrer.png"
   },
   {
    "id": "finanzamt",
@@ -213,7 +217,8 @@
    "image": "cards/finanzamt.png",
    "qty": 1,
    "motif": "Finanzamt-Monster aus Aktenordnern mit Stempelfäusten",
-   "sim": "loseall"
+   "sim": "loseall",
+   "art": "art/finanzamt.png"
   },
   {
    "id": "klotzpistole",
@@ -226,7 +231,8 @@
    "status": "fertig",
    "image": "cards/klotzpistole.png",
    "qty": 2,
-   "motif": "Spielzeugpistole aus bunten Bausteinen"
+   "motif": "Spielzeugpistole aus bunten Bausteinen",
+   "art": "art/klotzpistole.jpg"
   },
   {
    "id": "nerf",
@@ -252,7 +258,8 @@
    "status": "fertig",
    "image": "cards/kissen.png",
    "qty": 1,
-   "motif": "Gerolltes Sofakissen als Keule"
+   "motif": "Gerolltes Sofakissen als Keule",
+   "art": "art/kissen.jpg"
   },
   {
    "id": "schlappen",
@@ -265,7 +272,8 @@
    "status": "fertig",
    "image": "cards/schlappen.png",
    "qty": 1,
-   "motif": "Abgewetzter karierter Hausschuh, bedrohlich gehalten"
+   "motif": "Abgewetzter karierter Hausschuh, bedrohlich gehalten",
+   "art": "art/schlappen.jpg"
   },
   {
    "id": "ladekabel",
@@ -278,7 +286,8 @@
    "status": "fertig",
    "image": "cards/ladekabel.png",
    "qty": 1,
-   "motif": "Kaputtes Ladekabel mit Klebeband, Funken sprühend"
+   "motif": "Kaputtes Ladekabel mit Klebeband, Funken sprühend",
+   "art": "art/ladekabel.jpg"
   },
   {
    "id": "panzertape",
@@ -316,7 +325,8 @@
    "status": "fertig",
    "image": "cards/pulli.png",
    "qty": 1,
-   "motif": "Kapuzenpulli mit Klötzchen-Muster"
+   "motif": "Kapuzenpulli mit Klötzchen-Muster",
+   "art": "art/pulli.jpg"
   },
   {
    "id": "jeans",
@@ -328,7 +338,8 @@
    "status": "fertig",
    "image": "cards/jeans.png",
    "qty": 1,
-   "motif": "Löchrige Jeans mit bunten Flicken"
+   "motif": "Löchrige Jeans mit bunten Flicken",
+   "art": "art/jeans.jpg"
   },
   {
    "id": "muetze",
@@ -341,7 +352,8 @@
    "status": "fertig",
    "image": "cards/muetze.png",
    "qty": 1,
-   "motif": "Einsame Wollmütze, traurig, im Rampenlicht"
+   "motif": "Einsame Wollmütze, traurig, im Rampenlicht",
+   "art": "art/muetze.jpg"
   },
   {
    "id": "kleinwagen",
@@ -354,7 +366,8 @@
    "status": "fertig",
    "image": "cards/kleinwagen.png",
    "qty": 1,
-   "motif": "Verbeulter, geflickter Kleinwagen mit mehrfarbigen Türen"
+   "motif": "Verbeulter, geflickter Kleinwagen mit mehrfarbigen Türen",
+   "art": "art/kleinwagen.jpg"
   },
   {
    "id": "gator",
@@ -367,7 +380,8 @@
    "status": "fertig",
    "image": "cards/gator.png",
    "qty": 1,
-   "motif": "Grün-gelber kleiner Geländewagen mit Ladefläche"
+   "motif": "Grün-gelber kleiner Geländewagen mit Ladefläche",
+   "art": "art/gator.jpg"
   },
   {
    "id": "traktor",
@@ -380,7 +394,8 @@
    "status": "fertig",
    "image": "cards/traktor.png",
    "qty": 1,
-   "motif": "Alter grüner Traktor"
+   "motif": "Alter grüner Traktor",
+   "art": "art/traktor.jpg"
   },
   {
    "id": "quad",
@@ -393,7 +408,8 @@
    "status": "fertig",
    "image": "cards/quad.png",
    "qty": 1,
-   "motif": "Viel zu schnelles Elektro-Quad mit Rauchwolken"
+   "motif": "Viel zu schnelles Elektro-Quad mit Rauchwolken",
+   "art": "art/quad.jpg"
   },
   {
    "id": "f_hmf",
@@ -772,7 +788,8 @@
    "image": "cards/nerf1.png",
    "qty": 2,
    "motif": "Bunte Schaumstoff-Pfeilpistole, Pfeile fliegen quer durchs Wohnzimmer",
-   "idea": "i122"
+   "idea": "i122",
+   "art": "art/nerf1.jpg"
   }
  ],
  "ideas": [
