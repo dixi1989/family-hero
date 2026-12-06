@@ -7,6 +7,7 @@ async function load(){
   // Alte lokale Stände mit neuen Repo-Daten auffüllen (neue Felder, neue Karten/Ideen, Meta)
   const cl=o=>JSON.parse(JSON.stringify(o));
   for(const k in saved.meta)if(D.meta[k]===undefined)D.meta[k]=cl(saved.meta[k]);
+  if((saved.meta.promptVersion||0)>(D.meta.promptVersion||0)){['objectPrompt','personPrompt','promptVersion'].forEach(k=>D.meta[k]=saved.meta[k])}
   for(const sc of saved.cards){const lc=D.cards.find(x=>x.id===sc.id);if(!lc)D.cards.push(cl(sc));else for(const k in sc)if(lc[k]===undefined&&!(k==='image'&&lc.image===null))lc[k]=cl(sc[k])}
   for(const se of (saved.meta.extras||[]))if(!(D.meta.extras||[]).find(x=>x.id===se.id))(D.meta.extras=D.meta.extras||[]).push(cl(se));
   for(const si of saved.ideas)if(!D.ideas.find(x=>x.id===si.id))D.ideas.push(cl(si));
@@ -50,8 +51,8 @@ prompts(){
   const todo=D.cards.filter(c=>c.status==='idee');
   const grp=Object.keys(TYPES).map(k=>{const l=todo.filter(c=>c.type===k);if(!l.length)return'';
    const all=`${D.meta.stylePrompt}\n\n${D.meta.objectPrompt||''}\nBei Motiven mit [MIT PERSON] darf eine Person gezeichnet werden, bei [NUR OBJEKT, KEINE PERSON] niemals.\n\nErzeuge nacheinander ein Bild pro Motiv, warte nach jedem auf "weiter":\n`+l.map((c,i)=>`${i+1}. ${hasPerson(c)?'[MIT PERSON] ':'[NUR OBJEKT, KEINE PERSON] '}${c.motif||c.name}`).join('\n');
-   return `<div class="box" style="margin:.7rem 0"><b>${TYPES[k]} (${l.length})</b> <button onclick="cp(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt kopieren</button> <button class="pri" onclick="gem(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt → Gemini</button>${l.map(c=>`<div class="row"><span style="flex:1"><b>${esc(c.name)}</b> <small>${hasPerson(c)?'👤 mit Person':'📦 nur Objekt'}</small>: ${esc(c.motif)}</span><label style="margin:0"><input type="checkbox" style="width:auto" ${hasPerson(c)?'checked':''} onchange="D.cards.find(x=>x.id==='${c.id}').person=this.checked;dirty();render()"> Person</label><button onclick="cp(${JSON.stringify(promptFor(c)).replace(/"/g,'&quot;')})">Prompt</button><button class="pri" onclick="gem(${JSON.stringify(promptFor(c)).replace(/"/g,'&quot;')})">→ Gemini</button></div>`).join('')}</div>`}).join('');
-  return `<h2>Gemini-Prompts</h2><p>„→ Gemini“ kopiert den Prompt und öffnet Gemini in einem neuen Tab. Dort einfügen (Strg+V), das <b>Stilvorlage-Bild</b> anhängen (<a href="#" onclick="styleRef();return false">hier laden</a>) und bei Helden zusätzlich das Foto. Gemini lässt sich nicht vorbefüllen, Anhänge und Eingabe gehen nur von Hand.</p>
+   return `<div class="box" style="margin:.7rem 0"><b>${TYPES[k]} (${l.length})</b> <button onclick="cp(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt kopieren</button> <button class="pri" onclick="gem(${JSON.stringify(all).replace(/"/g,'&quot;')})">Sammel-Prompt → Gemini</button>${l.map(c=>`<div class="row"><span style="flex:1"><b>${esc(c.name)}</b> <small>${hasPerson(c)?'👤 mit Person · <a href="#" onclick="styleRef(\'person\');return false">Vorlage Person</a>':'📦 nur Objekt · <a href="#" onclick="styleRef(\'objekt\');return false">Vorlage Objekt</a>'}</small>: ${esc(c.motif)}</span><label style="margin:0"><input type="checkbox" style="width:auto" ${hasPerson(c)?'checked':''} onchange="D.cards.find(x=>x.id==='${c.id}').person=this.checked;dirty();render()"> Person</label><button onclick="cp(${JSON.stringify(promptFor(c)).replace(/"/g,'&quot;')})">Prompt</button><button class="pri" onclick="gem(${JSON.stringify(promptFor(c)).replace(/"/g,'&quot;')})">→ Gemini</button></div>`).join('')}</div>`}).join('');
+  return `<h2>Gemini-Prompts</h2><p>„→ Gemini“ kopiert den Prompt und öffnet Gemini in einem neuen Tab. Dort einfügen (Strg+V), die passende <b>Stilvorlage</b> anhängen: <a href="#" onclick="styleRef('objekt');return false">Vorlage für Objekte</a> (zeigt keine Person) oder <a href="#" onclick="styleRef('person');return false">Vorlage für Personen</a>. Bei Helden zusätzlich das Foto. Gemini lässt sich nicht vorbefüllen, Anhänge und Eingabe gehen nur von Hand.</p>
   <label>Stil-Prompt (gilt für alle)</label><textarea onchange="D.meta.stylePrompt=this.value;dirty()">${esc(D.meta.stylePrompt)}</textarea>
   <label>Zusatz: nur Objekt (Waffen, Klamotten, Fahrzeuge …)</label><textarea onchange="D.meta.objectPrompt=this.value;dirty()">${esc(D.meta.objectPrompt)}</textarea>
   <label>Zusatz: mit Person (Helden, Gegner, Fallen)</label><textarea onchange="D.meta.personPrompt=this.value;dirty()">${esc(D.meta.personPrompt)}</textarea>
@@ -162,7 +163,7 @@ load();
 
 // ---------- Gemini ----------
 window.gem=t=>{navigator.clipboard.writeText(t).then(()=>toast('Prompt kopiert, Gemini öffnet sich'));window.open('https://gemini.google.com/app','_blank')};
-window.styleRef=()=>{const a=document.createElement('a');a.href='cards/papa.png';a.download='stilvorlage.png';a.click()};
+window.styleRef=(k)=>{const a=document.createElement('a');a.href=k==='objekt'?'stilvorlage-objekt.jpg':'stilvorlage-person.png';a.download=a.href.split('/').pop();a.click()};
 
 // ---------- GitHub-Anbindung ----------
 const CFG='fhConn';
