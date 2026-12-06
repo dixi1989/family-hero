@@ -5,13 +5,13 @@
   "heroPrompt": "Nutze das angehängte Foto für Gesicht und Frisur, freundlich und gut erkennbar.",
   "targets": {
    "held": 10,
-   "gegner": 24,
-   "waffe": 16,
-   "klamotte": 16,
-   "fahrzeug": 6,
-   "falle": 14,
-   "klasse": 4,
-   "sonder": 26
+   "gegner": 41,
+   "waffe": 20,
+   "klamotte": 22,
+   "fahrzeug": 9,
+   "falle": 19,
+   "klasse": 14,
+   "sonder": 35
   },
   "extras": [
    {
