@@ -589,6 +589,19 @@
    "qty": 1,
    "motif": "Kalte Colaflasche ohne Markenzeichen, Kohlensäureblasen sprudeln, Held jubelt und hat Superkräfte-Funken, Eltern im Hintergrund nicken widerwillig",
    "idea": "i106"
+  },
+  {
+   "id": "s_kindercola",
+   "type": "sonder",
+   "name": "Kindercola",
+   "subtitle": "Ohne Koffein und Zucker",
+   "ability": "Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +1.",
+   "bonus": 1,
+   "status": "idee",
+   "image": null,
+   "qty": 2,
+   "motif": "Kleine Kinderflasche mit braunem Saft ohne Markenzeichen, Strohhalm, Heiligenschein und ein 'zuckerfrei'-Herzchen, Held trinkt brav",
+   "idea": "i107"
   }
  ],
  "ideas": [
@@ -732,6 +745,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "s_cola",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i107",
+   "text": "Kindercola ohne Koffein und Zucker: Unterstützungskarte mit +1 im Kampf",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "s_kindercola",
    "date": "2026-12-06"
   }
  ]
