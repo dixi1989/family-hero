@@ -636,11 +636,12 @@
    "loot": 2,
    "levels": 1,
    "sim": "level1",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_baum.png",
    "qty": 1,
    "motif": "Großer lustiger Baum mit Beinen, Armen aus Ästen, Händen und grimmigem Gesicht, Blätter fliegen, Vögel im Geäst",
-   "idea": "i104"
+   "idea": "i104",
+   "art": "art/g_baum.jpg"
   },
   {
    "id": "s_kaubonbons",
