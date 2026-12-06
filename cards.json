@@ -679,6 +679,19 @@
    "qty": 1,
    "motif": "Riesiger Löffel mit giftgrüner, blubbernder Medizin, ein Held verzieht das ganze Gesicht",
    "idea": "i112"
+  },
+  {
+   "id": "f_waesche",
+   "type": "falle",
+   "name": "Wäsche machen müssen",
+   "subtitle": "Idee der Kinder",
+   "bad": "Die Klamotte, die du trägst, ist in der Wäsche: Leg eine Klamotte ab (Vorschlag, später verfeinern).",
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "sim": "loseitem",
+   "motif": "Held schleppt einen riesigen Wäscheberg, Socken fliegen durch die Luft",
+   "idea": "i113"
   }
  ],
  "ideas": [
@@ -876,6 +889,23 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "s_medikament",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i113",
+   "text": "Falle: Wäsche machen müssen",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "f_waesche",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i114",
+   "text": "Neuer Modus/Mechanik gesucht: aktuell zu viele Aussetzen-Fallen. Möglichkeiten: Aufgaben-Karten (Quatsch machen: Tier nachmachen, 10 Sek. Plank), Karte tauschen/klauen, Würfel-Duell zwischen Spielern, Familien-Quiz, Ereignis-Karte pro Runde. Fallen künftig lieber mit Minus, Abgeben oder Tauschen statt Aussetzen.",
+   "from": "Markus",
+   "kind": "aufgabe",
+   "status": "offen",
    "date": "2026-12-06"
   }
  ]
