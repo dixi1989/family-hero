@@ -509,5 +509,95 @@
    "qty": 1,
    "motif": "Aufblasbares Krokodil im Gartenpool, Wasserfontäne"
   }
+ ],
+ "ideas": [
+  {
+   "id": "i1",
+   "text": "Brainstorming mit den Kids im Dialogmodus: Was soll alles ins Spiel? Auch Quatsch ist willkommen.",
+   "from": "Papa",
+   "kind": "aufgabe",
+   "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i2",
+   "text": "Kartenrückseiten gestalten: eine für Türkarten, eine für Schatzkarten",
+   "from": "Papa",
+   "kind": "aufgabe",
+   "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i3",
+   "text": "Regelblatt mit Kurzanleitung für Kinder ab 8 schreiben",
+   "from": "Papa",
+   "kind": "aufgabe",
+   "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i4",
+   "text": "Omis Peace-Zeichen am Mund als Sonderkarte: Wer es auf einem Foto nachmacht, zieht eine Karte",
+   "from": "Papa",
+   "kind": "karte",
+   "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i5",
+   "text": "Papa pupst viel: Falle oder Waffe 'Stinkwolke', trifft alle am Tisch",
+   "from": "Papa",
+   "kind": "karte",
+   "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i6",
+   "text": "Opas Bayern-Fieber: Gegner oder Falle 'Der gegnerische Fanblock'",
+   "from": "Papa",
+   "kind": "karte",
+   "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i7",
+   "text": "Onkel hat ein Händchen für Autos mit fraglicher Vergangenheit: Sonderkarte 'Gebrauchtwagen-Deal'",
+   "from": "Papa",
+   "kind": "karte",
+   "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i8",
+   "text": "Josha zockt gern: Karte 'Nur noch ein Level!' (Zug aussetzen, dafür +2 im nächsten Kampf)",
+   "from": "Papa",
+   "kind": "karte",
+   "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i9",
+   "text": "Beide Jungs hören gern Hörbuch: Spezialkarte (Hörbuch ist schon als Karte angelegt)",
+   "from": "Papa",
+   "kind": "notiz",
+   "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i10",
+   "text": "Garten von Omi und Opa als Ort: Pool, Gator, Traktor, E-Quad. Vielleicht Ortskarten oder ein Spielplan",
+   "from": "Papa",
+   "kind": "regel",
+   "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i11",
+   "text": "Urlaub im Süden: Karte 'Südurlaub' (angelegt) und eventuell Gegner 'Sonnenbrand'",
+   "from": "Papa",
+   "kind": "karte",
+   "status": "neu",
+   "date": "2026-12-06"
+  }
  ]
 }

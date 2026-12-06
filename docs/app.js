@@ -2,15 +2,15 @@ const TYPES={held:'Helden',gegner:'Gegner',waffe:'Waffen',klamotte:'Klamotten',f
 const KEY='familyHeroesData';let D,saved,tab='uebersicht',filt={type:'',status:''};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function load(){
-  saved=await (await fetch('cards.json?'+Date.now())).json();
-  const l=localStorage.getItem(KEY);D=l?JSON.parse(l):JSON.parse(JSON.stringify(saved));render();
+  saved=await (await fetch('cards.json?'+Date.now())).json();saved.ideas=saved.ideas||[];
+  const l=localStorage.getItem(KEY);D=l?JSON.parse(l):JSON.parse(JSON.stringify(saved));D.ideas=D.ideas||JSON.parse(JSON.stringify(saved.ideas));render();
 }
 function dirty(){localStorage.setItem(KEY,JSON.stringify(D));updDirty()}
 function updDirty(){const n=Object.keys(pending).length;$('#dirty').hidden=JSON.stringify(D)===JSON.stringify(saved)&&!n;$('#pend').textContent=n?` · ${n} neue(s) Bild(er)`:''}
 function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 $('#btnExport').onclick=()=>download('cards.json',JSON.stringify(D,null,1));
 $('#btnReset').onclick=()=>{if(confirm('Lokale Änderungen verwerfen?')){localStorage.removeItem(KEY);D=JSON.parse(JSON.stringify(saved));render()}};
-const TABS={uebersicht:'Übersicht',karten:'Karten',neu:'+ Neue Idee',prompts:'Gemini-Prompts',balance:'Balance-Test',druck:'Druck & Export'};
+const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',prompts:'Gemini-Prompts',balance:'Balance-Test',druck:'Druck & Export'};
 function render(){
   $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
   $('#view').innerHTML=VIEWS[tab]();updDirty();(AFTER[tab]||(()=>{}))();
@@ -18,7 +18,7 @@ function render(){
 const byType=t=>D.cards.filter(c=>c.type===t);
 const count=(t,s)=>byType(t).filter(c=>!s||c.status===s).reduce((n,c)=>n+(c.qty||1),0);
 const pending={};const imgSrc=c=>c.image?(pending[c.image]||c.image):'';
-function tile(c){return `<div class="tile" onclick="edit('${c.id}')">${c.image?`<img src="${esc(imgSrc(c))}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
+function tile(c){return `<div class="tile" style="--c:${COL[c.type]||'#281909'}" onclick="edit('${c.id}')">${c.image?`<img src="${esc(imgSrc(c))}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
 function meta(c){const p=[];if(c.power!=null)p.push('Stärke '+c.power);if(c.bonus!=null&&c.type!=='gegner')p.push('Bonus +'+c.bonus);if(c.run)p.push('Weglaufen '+(c.run>0?'+':'')+c.run);return p.join(' · ')}
 const VIEWS={
 uebersicht(){
@@ -28,7 +28,7 @@ uebersicht(){
   const gaps=Object.keys(TYPES).filter(k=>byType(k).length<(tg[k]||0)).map(k=>`${TYPES[k]}: ${(tg[k]||0)-byType(k).length}`).join(', ')||'keine';
   const todo=D.cards.filter(c=>c.status==='idee').length;
   return `<h2>Stand</h2><p>${D.cards.length} Karten angelegt, davon ${D.cards.length-todo} mit Bild fertig, <b>${todo} warten auf ein Bild</b>. Noch zu füllende Lücken (Ziel minus angelegt): <b>${gaps}</b>.</p><div class="stat">${t}</div>
-  <h2>So geht's</h2><ol><li><b>+ Neue Idee</b>: Karte anlegen, Werte eintragen.</li><li><b>Gemini-Prompts</b>: Prompt kopieren, Bild erzeugen.</li><li>Bild bei Claude hochladen, ich setze die Karte und lege sie im Repo ab.</li><li><b>Balance-Test</b> prüft Werte, <b>Druck &amp; Export</b> liefert die Dateien für den Druckdienst.</li></ol><p><small>Änderungen hier liegen nur in deinem Browser. Mit „cards.json herunterladen“ sicherst du sie. Gib mir die Datei, dann übernehme ich sie ins Repo.</small></p>`},
+  <p>💡 <b>${(D.ideas||[]).filter(i=>i.status==='neu').length} offene Ideen</b> warten in der Ideenwerkstatt.</p><h2>So geht's</h2><ol><li><b>Ideenwerkstatt</b>: alles sammeln, auch Quatsch. Gute Ideen werden Karten.</li><li><b>+ Neue Idee</b>: Karte direkt anlegen, Werte eintragen.</li><li><b>Gemini-Prompts</b>: Prompt kopieren, Bild erzeugen.</li><li>Bild bei Claude hochladen, ich setze die Karte und lege sie im Repo ab.</li><li><b>Balance-Test</b> prüft Werte, <b>Druck &amp; Export</b> liefert die Dateien für den Druckdienst.</li></ol><p><small>Änderungen hier liegen nur in deinem Browser. Mit „cards.json herunterladen“ sicherst du sie. Gib mir die Datei, dann übernehme ich sie ins Repo.</small></p>`},
 karten(){
   const list=D.cards.filter(c=>(!filt.type||c.type===filt.type)&&(!filt.status||c.status===filt.status));
   return `<div class="row"><select style="width:auto" onchange="filt.type=this.value;render()"><option value="">Alle Typen</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${filt.type===k?'selected':''}>${v}</option>`).join('')}</select>
@@ -53,6 +53,27 @@ druck(){
   <div class="print">${done.flatMap(c=>Array(c.qty||1).fill(`<img src="${esc(imgSrc(c))}">`)).join('')}</div>`}
 };
 const AFTER={};
+let ideaFilter='offen',who=localStorage.getItem('fhWho')||'Papa',kidsMode=false;
+const WHO=['Papa','Mama','Josha','Marlon','Leonie','Omi','Opa','Tante','Onkel'];
+const KINDS={karte:'Kartenidee',regel:'Regel',quatsch:'Quatsch',notiz:'Notiz',aufgabe:'Aufgabe'};
+VIEWS.ideen=()=>{
+  const L=D.ideas||[];const show=L.filter(i=>ideaFilter==='alle'||(ideaFilter==='offen'?i.status==='neu':i.status===ideaFilter));
+  document.body.classList.toggle('kids',kidsMode);
+  return `<h2>Ideenwerkstatt</h2><div class="box"><label>Neue Idee (darf auch Quatsch sein)</label><textarea id="itext" placeholder="Was fällt dir ein?"></textarea>
+   <div>Von: ${WHO.map(w=>`<span class="chip ${w===who?'on':''}" onclick="who='${w}';localStorage.setItem('fhWho',who);render()">${w}</span>`).join('')}</div>
+   <div class="row"><select id="ikind" style="width:auto">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}" ${k==='karte'?'selected':''}>${v}</option>`).join('')}</select><button class="pri" onclick="addIdea()">Idee festhalten</button>
+   <label style="margin:0 0 0 auto"><input type="checkbox" style="width:auto" ${kidsMode?'checked':''} onchange="kidsMode=this.checked;render()"> Kindermodus (große Schrift)</label></div></div>
+   <div class="row">${['offen','karte','notiz','verworfen','alle'].map(s=>`<span class="chip ${s===ideaFilter?'on':''}" onclick="ideaFilter='${s}';render()">${s==='offen'?'Offen':s==='karte'?'Zur Karte geworden':s==='notiz'?'Nur Notiz':s==='verworfen'?'Verworfen':'Alle'}</span>`).join('')}<span>${show.length} Ideen</span></div>
+   <div class="notes">${show.map(i=>`<div class="note ${i.kind} ${i.status!=='neu'?'done':''}"><span class="kindtag">${KINDS[i.kind]||i.kind}</span><small>von ${esc(i.from)}${i.date?' · '+i.date:''}</small><p style="margin:.4rem 0">${esc(i.text)}</p>
+    <div class="row">${i.status==='neu'?`<button onclick="ideaToCard('${i.id}')">→ Karte</button><button class="pri" onclick="gem(${JSON.stringify(D.meta.stylePrompt+'\n\nMotiv: '+i.text).replace(/"/g,'&quot;')})">→ Gemini</button><button onclick="ideaSet('${i.id}','notiz')">Notiz</button><button onclick="ideaSet('${i.id}','verworfen')">Weg damit</button>`:`<span>${i.status==='karte'&&i.cardId?'Karte: '+esc((D.cards.find(c=>c.id===i.cardId)||{}).name||i.cardId):i.status}</span><button onclick="ideaSet('${i.id}','neu')">wieder öffnen</button>`}</div></div>`).join('')||'<p>Keine Ideen in dieser Ansicht.</p>'}</div>`};
+window.addIdea=()=>{const t=$('#itext').value.trim();if(!t)return;D.ideas.unshift({id:'i'+Date.now(),text:t,from:who,kind:$('#ikind').value,status:'neu',date:new Date().toISOString().slice(0,10)});dirty();render();toast('Idee festgehalten')};
+window.ideaSet=(id,s)=>{D.ideas.find(i=>i.id===id).status=s;dirty();render()};
+window.ideaToCard=id=>{const i=D.ideas.find(x=>x.id===id);
+  $('#dlg').innerHTML=`<h3>Idee wird Karte</h3><p>${esc(i.text)}</p><label>Kartentyp</label><select id="itype">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><label>Name der Karte</label><input id="iname" value="${esc(i.text.split(/[:.,!]/)[0].slice(0,40))}">
+  <div class="row"><button class="pri" onclick="mkCard('${id}')">Karte anlegen</button><button onclick="$('#dlg').close()">Abbrechen</button></div>`;$('#dlg').showModal()};
+window.mkCard=id=>{const i=D.ideas.find(x=>x.id===id);const t=$('#itype').value,n=$('#iname').value.trim()||'Neue Karte';
+  const c={id:t[0]+'_'+Date.now()%100000,type:t,name:n,subtitle:'',ability:'',motif:i.text,status:'idee',image:null,qty:1,idea:id};D.cards.push(c);i.status='karte';i.cardId=c.id;dirty();$('#dlg').close();render();edit(c.id)};
+
 window.cp=t=>{navigator.clipboard.writeText(t).then(()=>toast('Kopiert'))};
 function toast(m){const d=document.createElement('div');d.textContent=m;d.style='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:.5rem 1rem;border-radius:8px;z-index:99';document.body.append(d);setTimeout(()=>d.remove(),1200)}
 function csv(){return 'Name;Typ;Anzahl;Datei\n'+D.cards.filter(c=>c.image).map(c=>[c.name,TYPES[c.type],c.qty||1,c.image.split('/').pop()].join(';')).join('\n')}
