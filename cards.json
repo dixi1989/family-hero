@@ -495,10 +495,11 @@
    "subtitle": "Bis morgen!",
    "ability": "Im nächsten Kampf -3.",
    "sim": "malus3",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_hausaufgaben.png",
    "qty": 1,
-   "motif": "Riesiger Berg Hausaufgabenhefte, schwankend"
+   "motif": "Riesiger Berg Hausaufgabenhefte, schwankend",
+   "art": "art/f_hausaufgaben.jpg"
   },
   {
    "id": "f_ueberstunden",
@@ -812,12 +813,11 @@
    "ability": "Flink: +1 beim Weglaufen (Vorschlag, später verfeinern).",
    "run": 1,
    "bonus": 0,
-   "status": "fertig",
-   "image": "cards/v_skateboard.png",
+   "status": "idee",
+   "image": null,
    "qty": 1,
    "motif": "Held cool auf einem Skateboard, Knie wackeln, Helm schief",
-   "idea": "i117",
-   "art": "art/v_skateboard.jpg"
+   "idea": "i117"
   },
   {
    "id": "v_bmx",
