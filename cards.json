@@ -670,11 +670,12 @@
    "subtitle": "Idee der Kinder",
    "ability": "Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +3.",
    "bonus": 3,
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_cola.png",
    "qty": 1,
    "motif": "Kalte Colaflasche ohne Markenzeichen, Kohlensäureblasen sprudeln, Held jubelt und hat Superkräfte-Funken, Eltern im Hintergrund nicken widerwillig",
-   "idea": "i106"
+   "idea": "i106",
+   "art": "art/s_cola.jpg"
   },
   {
    "id": "s_kindercola",
