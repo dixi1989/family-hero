@@ -508,6 +508,32 @@
    "image": null,
    "qty": 1,
    "motif": "Aufblasbares Krokodil im Gartenpool, Wasserfontäne"
+  },
+  {
+   "id": "f_laugenstange",
+   "type": "falle",
+   "name": "Klebrige Laugenstange",
+   "subtitle": "Idee von Marlon",
+   "ability": "Du kannst eine Runde keine Waffe halten, sie klebt an der Hand.",
+   "sim": "malus2",
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Riesige Laugenstange mit Klebefäden an einer Kinderhand, Waffe klebt daran fest",
+   "idea": "i101"
+  },
+  {
+   "id": "f_popel",
+   "type": "falle",
+   "name": "Popel am Ärmel",
+   "subtitle": "Idee von Josha und Marlon",
+   "ability": "Der Popel geht nicht weg: Eine Runde aussetzen.",
+   "sim": "skip",
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Grüner, klebriger Popel am Pulloverärmel, der Fäden zieht, alle schauen angeekelt",
+   "idea": "i102"
   }
  ],
  "ideas": [
@@ -597,6 +623,24 @@
    "from": "Papa",
    "kind": "karte",
    "status": "neu",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i101",
+   "text": "Klebrige Laugenstange, die an der Hand klebt (Falle)",
+   "from": "Marlon",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "f_laugenstange",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i102",
+   "text": "Popel am Ärmel, der nicht richtig weggeht (Falle): eine Runde aussetzen",
+   "from": "Josha",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "f_popel",
    "date": "2026-12-06"
   }
  ]
