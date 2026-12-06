@@ -359,10 +359,11 @@
    "bonus": 1,
    "hands": 0,
    "ability": "Zubehör: stapelbar auf jede Waffe.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/panzertape.png",
    "qty": 2,
-   "motif": "Dicke Rolle silbernes Panzertape"
+   "motif": "Dicke Rolle silbernes Panzertape",
+   "art": "art/panzertape.jpg"
   },
   {
    "id": "ersatzpfeile",
@@ -372,10 +373,11 @@
    "bonus": 2,
    "hands": 0,
    "ability": "Zubehör: nur mit Blaster.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/ersatzpfeile.png",
    "qty": 1,
-   "motif": "Bündel bunter Schaumstoffpfeile im Köcher"
+   "motif": "Bündel bunter Schaumstoffpfeile im Köcher",
+   "art": "art/ersatzpfeile.jpg"
   },
   {
    "id": "pulli",
@@ -571,10 +573,11 @@
    "name": "Südurlaub",
    "subtitle": "Sonne, Meer, Pause",
    "ability": "Verlasse einen Kampf sofort ohne Folgen.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_suedurlaub.png",
    "qty": 1,
-   "motif": "Strandliege, Sonnenschirm, Koffer, Palmen"
+   "motif": "Strandliege, Sonnenschirm, Koffer, Palmen",
+   "art": "art/s_suedurlaub.jpg"
   },
   {
    "id": "s_pool",
