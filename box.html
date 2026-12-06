@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Heroes – Kartenbox 3D</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f3e6c8;color:#281909}
+header{padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;background:#281909;color:#fff4dc}
+header h1{font-size:1.1rem;margin:0;flex:1 1 100%}
+button,a.b{background:#fff4dc;color:#281909;border:3px solid #281909;border-radius:10px;padding:.35rem .7rem;font-weight:700;text-decoration:none;font-size:.95rem;cursor:pointer}
+header button,header a.b{border-color:#fff4dc}
+button.on{background:#c82328;color:#fff;border-color:#fff4dc}
+#v{width:100%;height:60vh;min-height:320px;touch-action:none}
+#v canvas{display:block}
+section{padding:.8rem 1rem}
+.dl{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.sw{display:inline-block;width:.9em;height:.9em;border:1px solid #000;border-radius:3px;vertical-align:-.1em;margin-right:.3em}
+small{opacity:.75}
+</style></head><body>
+<header><h1>🏰 Family Heroes – Kartenbox (3D-Vorschau)</h1>
+<button data-m="asm" class="on">Zusammengebaut</button><button data-m="exp">Explosion</button><button data-m="bed">Druckplatte</button>
+<a class="b" href="index.html">← Karten</a></header>
+<div id="v"></div>
+<section>
+<p>Drehen: ziehen · Zoomen: Mausrad / zwei Finger. Fach 67×92×46 mm, außen 73×98 mm, geschlossen ca. 50,2 mm.</p>
+<p><b>Filamente:</b> <span class="sw" style="background:#1e160f"></span>1 Schwarz · <span class="sw" style="background:#faf4e1"></span>2 Weiß · <span class="sw" style="background:#c82328"></span>3 Rot · <span class="sw" style="background:#286ebe"></span>4 Blau</p>
+<div class="dl">
+<a class="b" href="3d-box/Family_Heroes_Kartenbox.3mf" download>⬇ 3MF (Bambu, 4 Farben)</a>
+<a class="b" href="3d-box/Family_Heroes_Kartenbox_STL.zip" download>⬇ Alle STL (ZIP)</a>
+</div>
+<div class="dl" id="single"></div>
+<small>Deckel wird verkehrt herum gedruckt (Logo auf dem Druckbett). Ohne Stützen, 0,2 mm Schichthöhe.</small>
+</section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const P=[['Box_Unterteil',0x1e160f,'base'],['Deckel_Schwarz',0x1e160f,'lid'],['Deckel_Logo_Weiss',0xfaf4e1,'lid'],['Deckel_Logo_Rot',0xc82328,'lid'],['Deckel_Logo_Blau',0x286ebe,'lid']];
+const el=document.getElementById('v');
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xf3e6c8);
+const cam=new THREE.PerspectiveCamera(40,1,1,2000);
+const r=new THREE.WebGLRenderer({antialias:true});el.appendChild(r.domElement);
+sc.add(new THREE.HemisphereLight(0xffffff,0x998866,1.1));
+const dl=new THREE.DirectionalLight(0xffffff,1.2);dl.position.set(80,-120,200);sc.add(dl);
+const ctl=new OrbitControls(cam,r.domElement);ctl.enableDamping=true;
+function size(){const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const root=new THREE.Group();sc.add(root);
+const base=new THREE.Group(),lid=new THREE.Group();root.add(base,lid);
+const L=new STLLoader();
+await Promise.all(P.map(([n,c,g])=>new Promise(ok=>L.load('3d-box/stl/'+n+'.stl',geo=>{
+ const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:0,flatShading:false}));
+ (g=='base'?base:lid).add(m);ok();}))));
+const bb=g=>new THREE.Box3().setFromObject(g);
+const b0=bb(base),l0=bb(lid);
+const bc=b0.getCenter(new THREE.Vector3()),lc=l0.getCenter(new THREE.Vector3());
+const lh=l0.max.z-l0.min.z;
+// Lid-Pivot: um Mittelpunkt, damit Drehen einfach ist
+lid.children.forEach(m=>m.position.sub(lc));
+base.children.forEach(m=>m.position.sub(bc));
+base.position.set(0,0,0);
+const H=b0.max.z-b0.min.z;
+const lidBed=lc.clone().sub(bc);
+// Basis liegt mit z-Mitte bei bc.z → nach Verschiebung zentriert; Deckel obenauf:
+base.position.z=0;
+function setMode(k){
+ // base mittig im Ursprung (Höhe H zentriert), Deckel darüber
+ if(k=='bed'){base.position.set(-45,0,H/2);lid.rotation.set(0,0,0);lid.position.set(45,0,lh/2);ctl.target.set(0,0,10);cam.position.set(0,-190,150)}
+ else{lid.rotation.set(Math.PI,0,0);lid.position.set(0,0,H/2+lh/2+(k=='exp'?35:0));ctl.target.set(0,0,k=='exp'?15:0);cam.position.set(110,-150,k=='exp'?110:80)}
+ if(cam.aspect<1){cam.position.sub(ctl.target).multiplyScalar(1.9).add(ctl.target)}
+ ctl.update();
+}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x==b));setMode(b.dataset.m)});
+setMode('asm');
+const s=document.getElementById('single');
+P.forEach(([n])=>{const a=document.createElement('a');a.className='b';a.href='3d-box/stl/'+n+'.stl';a.download=n+'.stl';a.textContent='⬇ '+n+'.stl';s.appendChild(a)});
+(function loop(){requestAnimationFrame(loop);ctl.update();r.render(sc,cam)})();
+</script></body></html>

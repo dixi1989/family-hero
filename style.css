@@ -78,7 +78,7 @@ img{max-width:100%}
  body{font-size:15px}
  header{position:static;padding:.5rem .6rem;border-bottom-width:4px;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
  h1{flex:1 1 100%;order:1}
- #lnkAnl,#btnConn{position:static!important;order:2;font-size:.8rem!important;padding:.35rem .7rem!important;min-height:36px;display:inline-flex;align-items:center}
+ #lnkAnl,#lnkBox,#btnConn{position:static!important;order:2;font-size:.8rem!important;padding:.35rem .7rem!important;min-height:36px;display:inline-flex;align-items:center}
  nav{order:3;flex:1 1 100%}#dirty{order:4;flex:1 1 100%}
  h1{font-size:1.3rem;-webkit-text-stroke:1px var(--ink)}h1 small{display:block;font-size:.72rem}
  nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:.35rem;margin:.4rem -.6rem 0;padding:.1rem .6rem .4rem;scrollbar-width:none}
