@@ -233,7 +233,7 @@
    "type": "waffe",
    "name": "Schaumstoff-Blaster",
    "subtitle": "Nerf-Gun",
-   "bonus": 3,
+   "bonus": 4,
    "hands": 2,
    "ability": "",
    "status": "idee",
@@ -749,16 +749,30 @@
   {
    "id": "m_waffenmuetze",
    "type": "waffe",
-   "name": "Waffenmütze",
+   "name": "Pfeilwerfer-Helm",
    "subtitle": "Idee der Kinder",
-   "ability": "Zählt als Kopfsache UND Waffe: +2 und belegt keine Hand. Welche Waffe drin steckt, ist offen (Vorschlag: Propeller zum Wegpusten).",
+   "ability": "Kopfsache UND Waffe in einem: +2, belegt keine Hand.",
    "bonus": 2,
    "hands": 0,
    "status": "idee",
    "image": null,
    "qty": 1,
-   "motif": "Mütze mit Propeller, Bommel-Schleuder oder Wasserpistole obendrauf, Held grinst stolz",
+   "motif": "Helm mit eingebautem Schaumstoff-Pfeilwerfer obendrauf, Held zielt mit dem Kopf und grinst",
    "idea": "i121"
+  },
+  {
+   "id": "nerf1",
+   "type": "waffe",
+   "name": "Schaumpfeil-Pistole",
+   "subtitle": "Idee der Kinder",
+   "ability": "Einhändig: +2.",
+   "bonus": 2,
+   "hands": 1,
+   "status": "idee",
+   "image": null,
+   "qty": 2,
+   "motif": "Bunte Schaumstoff-Pfeilpistole, Pfeile fliegen quer durchs Wohnzimmer",
+   "idea": "i122"
   }
  ],
  "ideas": [
@@ -1028,11 +1042,20 @@
   },
   {
    "id": "i121",
-   "text": "Waffenmütze: Mütze und Waffe in einem. Offen: welche Waffe? Vorschläge: Propeller, Bommel-Schleuder, Wasserpistole, Pfeil-Helm, Katapult-Mütze.",
+   "text": "Waffenmütze entschieden: Helm mit Pfeilwerfer (Kopf + Waffe, +2, keine Hand)",
    "from": "Kinder",
    "kind": "karte",
-   "status": "offen",
+   "status": "karte",
    "cardId": "m_waffenmuetze",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i122",
+   "text": "Pfeil-Waffen in zwei Größen: einhändige Schaumpfeil-Pistole (+2) und zweihändiger Blaster mit mehr Angriff (+4).",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "nerf1",
    "date": "2026-12-06"
   }
  ]
