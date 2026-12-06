@@ -633,13 +633,39 @@
    "type": "sonder",
    "name": "Brokkoli",
    "subtitle": "Idee der Kinder",
-   "ability": "Einmalig: Spiele ihn einem Spieler im Kampf auf den Teller. Der hat -2. (Vorschlag)",
-   "bonus": -2,
+   "ability": "Einmalig: Spiele ihn einem Spieler im Kampf auf den Teller. Der hat -1.",
+   "bonus": -1,
    "status": "idee",
    "image": null,
    "qty": 2,
    "motif": "Riesiger Brokkoli mit grimmigem Gesicht auf einem Teller, ein Held schaut angewidert und hält sich die Nase zu",
    "idea": "i110"
+  },
+  {
+   "id": "s_aubergine",
+   "type": "sonder",
+   "name": "Aubergine",
+   "subtitle": "Idee der Kinder",
+   "ability": "Einmalig: Spiele sie einem Spieler im Kampf auf den Teller. Der hat -1.",
+   "bonus": -1,
+   "status": "idee",
+   "image": null,
+   "qty": 2,
+   "motif": "Riesige violette Aubergine mit fieser Grimasse auf einem Teller, ein Held schüttelt sich angewidert",
+   "idea": "i111"
+  },
+  {
+   "id": "s_fisch",
+   "type": "sonder",
+   "name": "Fisch",
+   "subtitle": "Idee der Kinder",
+   "ability": "Einmalig: Spiele ihn einem Spieler im Kampf auf den Teller. Der hat -2.",
+   "bonus": -2,
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "motif": "Ganzer Fisch mit Glubschaugen auf einem Teller, riecht grün, ein Held hält sich die Nase zu",
+   "idea": "i111"
   }
  ],
  "ideas": [
@@ -819,6 +845,15 @@
    "kind": "karte",
    "status": "karte",
    "cardId": "s_brokkoli",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "i111",
+   "text": "Minus-Karten aus Lebensmitteln, die Kinder nicht mögen: Aubergine (-1) und Fisch (-2)",
+   "from": "Kinder",
+   "kind": "karte",
+   "status": "karte",
+   "cardId": "s_aubergine",
    "date": "2026-12-06"
   }
  ]
