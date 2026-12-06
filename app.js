@@ -71,7 +71,7 @@ VIEWS.extras=()=>`<h2>Logo &amp; Kartenrückseiten</h2><p>Prompt kopieren oder d
  <label>Bild hochladen</label><input type="file" accept="image/*" onchange="upExtra(${i},this.files[0])"></div></div></div>`).join('');
 window.upExtra=async(i,file)=>{if(!file)return;const e=D.meta.extras[i];const bmp=await createImageBitmap(file);const k=Math.min(1,1400/bmp.width);const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const path='extras/'+e.id+'.jpg';pending[path]=URL.createObjectURL(blob);e.image=path;dirty();render();toast('Bild gesetzt, noch ins Repo speichern')};
-const BACK={gegner:'rueck_tuer',falle:'rueck_tuer',klasse:'rueck_tuer',held:'rueck_schatz',waffe:'rueck_schatz',klamotte:'rueck_schatz',fahrzeug:'rueck_schatz',sonder:'rueck_schatz'};
+const BACK={gegner:'rueck_tuer',falle:'rueck_tuer',klasse:'rueck_tuer',held:'none',waffe:'rueck_schatz',klamotte:'rueck_schatz',fahrzeug:'rueck_schatz',sonder:'rueck_schatz'};
 let v3={id:null,rx:-8,ry:-25,auto:false};
 const list3=()=>D.cards.filter(c=>c.art||c.image);
 VIEWS['3d']=()=>{const L=list3();if(!v3.id||!L.find(c=>c.id===v3.id))v3.id=L[0]&&L[0].id;
@@ -80,7 +80,7 @@ VIEWS['3d']=()=>{const L=list3();if(!v3.id||!L.find(c=>c.id===v3.id))v3.id=L[0]&
   <div class="scene" id="scene"><div class="card3d" id="c3d"><div class="face front"><img id="f3" alt=""></div><div class="face back" id="b3"></div><div class="edge el"></div><div class="edge er"></div><div class="edge et"></div><div class="edge eb"></div></div></div><div class="shadow3"></div>`};
 function app3(){const e=$('#c3d');if(e){e.style.transform=`rotateX(${v3.rx}deg) rotateY(${v3.ry}deg)`;e.style.setProperty('--g',(((v3.ry%360)+360)%360)/360*160-30+'%')}}
 window.show3=async()=>{const c=D.cards.find(x=>x.id===v3.id);if(!c||!$('#c3d'))return;const f=$('#f3');f.src=c.art?await renderUrl(c,.8):imgSrc(c);
-  const be=(D.meta.extras||[]).find(e=>e.id===BACK[c.type]);$('#b3').innerHTML=be&&be.image?`<img src="${esc(pending[be.image]||be.image)}" alt="">`:`<div class="noback">Rückseite fehlt noch<br><small>Tab „Logo &amp; Rückseiten“</small></div>`;app3()};
+  const bk=c.back||BACK[c.type];const be=(D.meta.extras||[]).find(e=>e.id===bk);$('#b3').innerHTML=bk==='none'?`<div class="noback" style="background:#3a2a2e">Helden haben keine eigene Rückseite<br><small>Sie liegen offen auf dem Tisch</small></div>`:be&&be.image?`<img src="${esc(pending[be.image]||be.image)}" alt="">`:`<div class="noback">Rückseite fehlt noch<br><small>Tab „Logo &amp; Rückseiten“</small></div>`;app3()};
 window.go3=d=>{const L=list3();let i=L.findIndex(c=>c.id===v3.id);i=(i+d+L.length)%L.length;v3.id=L[i].id;const s=$('#sel3');if(s)s.value=v3.id;show3()};
 window.flip3=()=>{const e=$('#c3d');e.style.transition='transform .6s';v3.ry=Math.round(v3.ry/180)*180+180;app3();setTimeout(()=>{if(e)e.style.transition=''},650)};
 window.spin3=()=>{if(!v3.auto)return;const step=()=>{if(!v3.auto||!$('#c3d'))return;v3.ry+=.6;app3();requestAnimationFrame(step)};requestAnimationFrame(step)};

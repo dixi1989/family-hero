@@ -181,7 +181,8 @@
    "sim": "none",
    "color": "#a57823",
    "icon": "",
-   "art": "art/uromi.png"
+   "art": "art/uromi.png",
+   "back": "none"
   },
   {
    "id": "nachbar",
