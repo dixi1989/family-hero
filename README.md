@@ -3,8 +3,8 @@
 Lustiges Familien-Kartenspiel im Munchkin-Stil, ab 8-10 Jahren.
 
 ## Verwaltungsoberfläche (GitHub Pages)
-`docs/` enthält die Oberfläche: Übersicht, Karten, Ideen, Gemini-Prompts, Balance-Test, Druck-Export.
-Die Kartendaten stehen in `docs/cards.json`, die Bilder in `docs/cards/` (822 x 1122 px, Poker 63 x 88 mm).
+Die Oberfläche liegt direkt im Hauptordner (`index.html`): Übersicht, Karten, Ideen, Gemini-Prompts, Balance-Test, Druck-Export.
+Die Kartendaten stehen in `cards.json`, die Bilder in `cards/` (822 x 1122 px, Poker 63 x 88 mm).
 
 ## Ablauf
 1. Idee in der Oberfläche anlegen, Prompt für Gemini kopieren, Bild erzeugen.

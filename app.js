@@ -145,8 +145,8 @@ $('#btnRepo').onclick=async()=>{
   const b=$('#btnRepo');b.disabled=true;b.textContent='Speichere…';
   try{
     for(const [path,url] of Object.entries(pending)){
-      const blob=await (await fetch(url)).blob();await put(c,'docs/'+path,await b64blob(blob),'Karte '+path.split('/').pop());delete pending[path]}
-    await put(c,'docs/cards.json',b64txt(JSON.stringify(D,null,1)+'\n'),'Kartendaten aktualisiert');
+      const blob=await (await fetch(url)).blob();await put(c,path,await b64blob(blob),'Karte '+path.split('/').pop());delete pending[path]}
+    await put(c,'cards.json',b64txt(JSON.stringify(D,null,1)+'\n'),'Kartendaten aktualisiert');
     saved=JSON.parse(JSON.stringify(D));localStorage.removeItem(KEY);toast('Im Repo gespeichert');render();
   }catch(e){alert('Speichern fehlgeschlagen: '+e.message)}
   b.disabled=false;b.textContent='💾 Ins Repo speichern';
