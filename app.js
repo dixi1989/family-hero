@@ -186,19 +186,20 @@ async function put(c,path,content,msg){
   const r=await fetch(url,{method:'PUT',headers:hdr(c),body:JSON.stringify({message:msg,content,branch:c.branch,sha})});
   if(!r.ok)throw new Error(path+': '+r.status+' '+((await r.json().catch(()=>({}))).message||''));
 }
-$('#btnRepo').onclick=async()=>{
-  const c=conn();if(!c.token){toast('Erst Verbindung einrichten');$('#btnConn').click();return}
-  const b=$('#btnRepo');b.disabled=true;b.textContent='Speichere…';
+async function saveRepo(){
+  const c=conn();if(!c.token){toast('Erst Verbindung einrichten');$('#dlg').open&&$('#dlg').close();$('#btnConn').click();return null}
+  let ok=false;const b=$('#btnRepo');b.disabled=true;b.textContent='Speichere…';
   try{
     const sg=Object.fromEntries(saved.cards.map(x=>[x.id,JSON.stringify(x)]));
     for(const x of D.cards.filter(x=>x.art)){const path='cards/'+x.id+'.png';if(sg[x.id]!==JSON.stringify(x)||pending[x.art]){x.image=path;pending[path]=URL.createObjectURL(await renderBlob(x,1))}}
     for(const [path,url] of Object.entries(pending)){
       const blob=await (await fetch(url)).blob();await put(c,path,await b64blob(blob),'Karte '+path.split('/').pop());delete pending[path]}
     await put(c,'cards.json',b64txt(JSON.stringify(D,null,1)+'\n'),'Kartendaten aktualisiert');
-    saved=JSON.parse(JSON.stringify(D));localStorage.removeItem(KEY);toast('Im Repo gespeichert');render();
+    saved=JSON.parse(JSON.stringify(D));localStorage.removeItem(KEY);toast('Im Repo gespeichert');ok=true;render();
   }catch(e){alert('Speichern fehlgeschlagen: '+e.message)}
-  b.disabled=false;b.textContent='💾 Ins Repo speichern';
-};
+  b.disabled=false;b.textContent='💾 Ins Repo speichern';return ok;
+}
+$('#btnRepo').onclick=saveRepo;
 
 // ---------- Kartenbild automatisch setzen ----------
 const COL={held:'#26568c',gegner:'#8c1e1e',waffe:'#7a4a1f',klamotte:'#6a3c6e',fahrzeug:'#2f7a45',falle:'#a85d00',klasse:'#1f7d7d',sonder:'#a57823'};
@@ -207,8 +208,11 @@ function rr(x,a,b,c,d,r,fill,stroke,lw){x.beginPath();x.roundRect(a,b,c-a,d-b,r)
 const DEFI={waffe:'⚔️',klamotte:'👕',fahrzeug:'🚗',falle:'⚠️',klasse:'⭐',sonder:'✨'};
 const EMO=['⚔️','🗡️','🛡️','🔫','🏹','👕','👖','🧢','👟','🧦','🚗','🚜','🏍️','🚲','🛹','🍕','🥦','🍆','🐟','💊','🥤','🍬','🧺','⚠️','💥','💤','⭐','✨','🔥','⚽','🎮','🔧','🧱','💩','🏊','🎧'];
 const fmt=n=>(n>0?'+':'')+n;
+const decodeImg=async b=>{try{return await createImageBitmap(b)}catch(e1){
+  const u=URL.createObjectURL(b);try{const im=new Image();im.src=u;await im.decode();return await createImageBitmap(im)}catch(e2){
+   try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});return im}catch(e3){throw new Error('Format nicht lesbar (z.B. HEIC/Live-Foto). Bitte in Gemini als PNG oder JPG herunterladen oder per Screenshot speichern.')}}}};
 const artCache={};
-function artBmp(c){const src=pending[c.art]||c.art;if(!artCache[src])artCache[src]=fetch(pending[c.art]?src:src+'?v='+(window.__v||(window.__v=Date.now()))).then(r=>r.blob()).then(createImageBitmap);return artCache[src]}
+function artBmp(c){const src=pending[c.art]||c.art;if(!artCache[src])artCache[src]=fetch(pending[c.art]?src:src+'?v='+(window.__v||(window.__v=Date.now()))).then(r=>r.blob()).then(decodeImg);return artCache[src]}
 function draw(c,img,sc=1){
   const W=822,H=1122,INK='#281909',col=c.color||COL[c.type]||'#444',gg=c.type==='gegner';
   const sm=document.createElement('canvas');const k0=200/img.width;sm.width=200;sm.height=Math.round(img.height*k0);const sx=sm.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0,sm.width,sm.height);
@@ -251,14 +255,20 @@ async function renderUrl(c,sc){const key=JSON.stringify([c,sc,pending[c.art]]);i
 function hydrate(){document.querySelectorAll('img[data-card]').forEach(async im=>{const c=D.cards.find(x=>x.id===im.dataset.card);if(!c||!c.art)return;try{im.src=await renderUrl(c,+im.dataset.sc||.5)}catch(e){console.error(e)}})}
 window.upImg=async(id,file)=>{
   if(!file)return;const c=D.cards.find(x=>x.id===id);
-  try{const bmp=await createImageBitmap(file);const k=Math.min(1,1000/bmp.width);const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  try{const bmp=await decodeImg(file);const bw=bmp.width||bmp.naturalWidth,bh=bmp.height||bmp.naturalHeight;const k=Math.min(1,1000/bw);const cv=document.createElement('canvas');cv.width=Math.round(bw*k);cv.height=Math.round(bh*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
     const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const path='art/'+id+'.jpg';pending[path]=URL.createObjectURL(blob);c.art=path;c.image='cards/'+id+'.png';c.status='fertig';dirty();render();edit(id);toast('Bild gesetzt, noch ins Repo speichern')}
   catch(e){alert('Bild konnte nicht verarbeitet werden: '+e.message)}
 };
 let qt;
 window.qe=(id,k,v,num)=>{const c=D.cards.find(x=>x.id===id);if(num){if(v==='')delete c[k];else c[k]=+v}else if(v==null)delete c[k];else c[k]=v;dirty();clearTimeout(qt);qt=setTimeout(async()=>{const p=$('#prev');if(p&&c.art)p.src=await renderUrl(c,.6)},150)};
 window.pUp=id=>{const c=D.cards.find(x=>x.id===id),t=$('#pfull');if(t)t.value=promptFor(c)};
-window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';
+let snap=null;
+const cardChanged=()=>{if(!snap)return false;const c=D.cards.find(x=>x.id===snap.id);return !c||JSON.stringify(c)!==snap.card||(c.art&&pending[c.art])!==snap.pend};
+window.finish=id=>{if(!cardChanged()){snap=null;$('#dlg').close();return}
+  $('#dlg').innerHTML=`<h3>Änderungen speichern?</h3><p>Du hast diese Karte geändert. Soll das jetzt fest im Repo gespeichert werden?</p><div class="row"><button class="pri" onclick="finSave('${id}')">💾 Speichern</button><button onclick="finDiscard('${id}')">Verwerfen</button><button onclick="edit('${id}')">Weiter bearbeiten</button></div>`};
+window.finSave=async id=>{const ok=await saveRepo();if(ok===null){snap=null;return}if(ok){snap=null;$('#dlg').close()}else edit(id)};
+window.finDiscard=id=>{const i=D.cards.findIndex(x=>x.id===id);if(i>=0&&snap){const old=JSON.parse(snap.card);if(old.art&&pending[old.art]!==snap.pend){if(snap.pend)pending[old.art]=snap.pend;else delete pending[old.art]}D.cards[i]=old}snap=null;dirty();$('#dlg').close();render()};
+window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';if(!snap||snap.id!==id||!$('#dlg').open)snap={id,card:JSON.stringify(c),pend:c.art&&pending[c.art]};
   const inp=(k,l,t='number')=>`<label>${l}<input type="${t}" value="${esc(c[k]??'')}" oninput="qe('${id}','${k}',this.value,${t==='number'})"></label>`;
   $('#dlg').innerHTML=`<div class="qedit"><div class="qprev"><img id="prev" ${c.art?`data-card="${id}" data-sc=".6"`:`src="${esc(imgSrc(c))}"`} alt=""><small>${c.art?'Vorschau aktualisiert sich beim Tippen':'Fertiges Bild, Text nicht änderbar. Neues Bild hochladen, dann geht es live.'}</small></div>
   <div class="qform"><h3>${esc(c.name)}</h3>${inp('name','Name','text')}${inp('subtitle','Untertitel','text')}
@@ -275,6 +285,7 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';
   <details><summary>Mehr</summary><label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
   <label>Status<select onchange="qe('${id}','status',this.value)"><option ${c.status==='idee'?'selected':''}>idee</option><option ${c.status==='fertig'?'selected':''}>fertig</option></select></label>
   <button type="button" onclick="delCard('${id}')">Karte löschen</button></details>
-  <div class="row"><button class="pri" onclick="$('#dlg').close()">Fertig</button></div></div></div>`;
+  <div class="row"><button class="pri" onclick="finish('${id}')">Fertig</button></div></div></div>`;
   $('#dlg').showModal();hydrate()};
+$('#dlg').addEventListener('cancel',e=>{if(snap&&cardChanged()){e.preventDefault();finish(snap.id)}else snap=null});
 $('#dlg').addEventListener('close',()=>{if(tab==='karten'||tab==='druck'||tab==='uebersicht')render()});
