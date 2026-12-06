@@ -533,10 +533,11 @@
    "name": "Übernächtigt",
    "subtitle": "Klasse",
    "ability": "+3 beim Weglaufen mit Kaffee oder Kakao, sonst -1 im Kampf.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/k_uebernaechtigt.png",
    "qty": 1,
-   "motif": "Zombie-Held mit Kaffeetasse und Augenringen"
+   "motif": "Zombie-Held mit Kaffeetasse und Augenringen",
+   "art": "art/k_uebernaechtigt.jpg"
   },
   {
    "id": "k_sportlich",
