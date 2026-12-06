@@ -482,11 +482,10 @@
    "subtitle": "Die ganze Kita hat es",
    "ability": "1 Runde darf dir niemand helfen.",
    "sim": "skip",
-   "status": "fertig",
-   "image": "cards/f_hmf.png",
+   "status": "idee",
+   "image": null,
    "qty": 1,
-   "motif": "Kind mit roten Punkten, Fieberthermometer, Taschentuchberg",
-   "art": "art/f_hmf.jpg"
+   "motif": "Kind mit roten Punkten, Fieberthermometer, Taschentuchberg"
   },
   {
    "id": "f_hausaufgaben",
