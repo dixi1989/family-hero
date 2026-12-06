@@ -89,6 +89,8 @@ const AFTERS3=()=>{show3();const sc=$('#scene');let dr=null;
   sc.onpointermove=e=>{if(!dr)return;v3.ry+=(e.clientX-dr.x)*.6;v3.rx=Math.max(-70,Math.min(70,v3.rx-(e.clientY-dr.y)*.6));dr={x:e.clientX,y:e.clientY};app3()};
   sc.onpointerup=sc.onpointercancel=()=>{dr=null;sc.style.cursor='grab'};sc.ondblclick=flip3;spin3()};
 document.addEventListener('keydown',e=>{if(tab==='3d'&&e.key==='ArrowRight')go3(1);if(tab==='3d'&&e.key==='ArrowLeft')go3(-1)});
+VIEWS.extras_old=VIEWS.extras;
+VIEWS.extras=()=>VIEWS.extras_old()+`<h2>Marke &amp; Downloads</h2><p>Logo und Icons zum Wiederverwenden (Karten, Anleitung, Druck, Webseite). Rechtsklick oder Tippen auf „Herunterladen“.</p><div class="grid">${[['logo.png','Logo mit Schriftzug, transparent'],['logo-wappen.png','Nur Wappen, transparent'],['apple-touch-icon.png','Handy-Icon 180 px'],['icon-192.png','Icon 192 px'],['favicon-32.png','Favicon 32 px']].map(([f,t])=>`<div class="tile" style="--c:#281909;background:#e8d3a4"><img src="${f}" style="object-fit:contain;background:repeating-conic-gradient(#fff 0 25%,#ddd 0 50%) 50%/16px 16px;aspect-ratio:1" alt=""><b>${f}</b><span>${t}</span><span><a href="${f}" download>Herunterladen</a></span></div>`).join('')}</div><p><a href="anleitung.html" target="_blank">📖 Spielanleitung öffnen</a> · Logo steckt auch in der Anleitung.</p>`;
 const AFTER={};AFTER['3d']=()=>AFTERS3();
 let ideaFilter='offen',who=localStorage.getItem('fhWho')||'Papa',kidsMode=false;
 const WHO=['Papa','Mama','Josha','Marlon','Leonie','Omi','Opa','Tante','Onkel'];
