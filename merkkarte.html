@@ -1,0 +1,61 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Heroes – Merkkarte</title>
+<style>
+:root{--ink:#281909;--pap:#f4d6a0;--card:#fff4dc}
+*{box-sizing:border-box}body{margin:0;background:#2d1e23;font-family:'Comic Relief',system-ui,sans-serif;color:var(--ink);padding:1rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center}
+.card{width:822px;height:1122px;position:relative;flex:none;zoom:var(--z,1)}
+.bg{position:absolute;inset:0;background:var(--c)}
+.in{position:absolute;inset:50px;background:var(--pap);border:6px solid var(--ink);border-radius:30px}
+.hd{position:absolute;left:78px;right:78px;top:74px;height:122px;background:var(--c);border:5px solid var(--ink);border-radius:20px;text-align:center;color:#fff;font-family:Anton,Impact,sans-serif;font-size:64px;line-height:1;padding-top:14px;letter-spacing:.03em;text-shadow:-3px 0 var(--ink),3px 0 var(--ink),0 -3px var(--ink),0 3px var(--ink),2px 2px var(--ink),-2px -2px var(--ink),2px -2px var(--ink),-2px 2px var(--ink)}
+.hd small{display:block;font-family:'Comic Relief';font-size:26px;letter-spacing:0;text-shadow:none;margin-top:6px}
+.body{position:absolute;left:78px;right:78px;top:210px;bottom:122px;display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:16px;align-items:center;background:var(--card);border:4px solid var(--ink);border-radius:18px;padding:6px 14px;flex:1;min-height:0}
+.n{flex:none;width:66px;height:66px;border-radius:50%;background:var(--c);border:6px solid var(--ink);color:#fff;font:46px/54px Anton,sans-serif;text-align:center}
+.step b{font-family:Anton,sans-serif;font-weight:400;font-size:31px;letter-spacing:.03em;color:var(--c);display:block;line-height:1.05}
+.step span{font-size:25px;line-height:1.18;display:block}
+.step img{width:64px;flex:none}
+.goal{background:var(--c);color:#fff;border:4px solid var(--ink);border-radius:16px;text-align:center;font-family:Anton,sans-serif;font-size:32px;padding:6px;flex:none;letter-spacing:.04em}
+.grp{font-family:Anton,sans-serif;font-size:29px;color:var(--c);letter-spacing:.04em;margin:0;border-bottom:3px solid var(--c)}
+.row{display:flex;gap:14px;align-items:center;background:var(--card);border:4px solid var(--k);border-radius:16px;padding:3px 12px;flex:1;min-height:0}
+.row .ic{flex:none;width:56px;height:56px;border-radius:50%;background:#fff4dc;border:5px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.row .ic img{width:40px}
+.row b{font-family:Anton,sans-serif;font-weight:400;font-size:30px;color:var(--k);letter-spacing:.03em;line-height:1;display:block}
+.row span{font-size:23px;line-height:1.2;display:block}
+.foot{position:absolute;left:88px;bottom:62px;font:17px Anton,sans-serif;letter-spacing:.03em}
+.foot.r{left:auto;right:88px}
+.btns{width:100%;text-align:center;color:#fff;font-family:system-ui}
+.btns a{color:#ffd54a}
+</style></head><body>
+<div class="btns">Merkkarte im Pokerformat (63 × 88 mm). Als PNG: <a href="merkkarte/vorderseite.png" download>Vorderseite</a> · <a href="merkkarte/rueckseite.png" download>Rückseite</a> · <a href="anleitung.html">zur Anleitung</a></div>
+<div class="card" id="front" style="--c:#8c1e1e"><div class="bg"></div><div class="in"></div>
+<div class="hd">DEIN ZUG<small>Kurz und knapp</small></div>
+<div class="body">
+ <div class="step"><div class="n">1</div><div><b>TÜR AUFDECKEN</b><span>Oberste Türkarte ziehen und allen zeigen.</span></div></div>
+ <div class="step"><div class="n">2</div><div><b>FALLE ODER GEGNER?</b><span>Falle trifft dich sofort. Gegner heißt Kampf. Klasse oder Sonderkarte kommt auf die Hand.</span></div></div>
+ <div class="step"><div class="n">3</div><div><b>KAMPF</b><span>Level + Boni höher als der Gegner? Gleichstand gewinnt der Gegner. Sieg: Level und Beute.</span></div><img data-i="schwert"></div>
+ <div class="step"><div class="n">4</div><div><b>ODER WEGLAUFEN</b><span>Würfeln: ab 5 entkommst du. Sonst gibt es die Schlimme Sache.</span></div><img data-i="wuerfel"></div>
+ <div class="step"><div class="n">5</div><div><b>KEIN KAMPF GEHABT?</b><span>Gegner von der Hand spielen oder eine Schatzkarte ziehen.</span></div></div>
+ <div class="goal">AUSRÜSTEN GEHT JEDERZEIT · ZIEL: LEVEL 10</div>
+</div>
+<div class="foot">FH1 ★</div></div>
+
+<div class="card" id="back" style="--c:#26568c"><div class="bg"></div><div class="in"></div>
+<div class="hd">KARTENARTEN<small>Das gibt es im Spiel</small></div>
+<div class="body" style="gap:8px">
+ <div class="grp" style="--c:#8c1e1e">TÜRKARTEN · ROTE RÜCKSEITE</div>
+ <div class="row" style="--k:#8c1e1e"><div class="ic"><img data-i="explosion"></div><div><b>GEGNER</b><span>Besiegen oder weglaufen.</span></div></div>
+ <div class="row" style="--k:#a85d00"><div class="ic"><img data-i="warnung"></div><div><b>FALLEN</b><span>Wirken sofort auf dich.</span></div></div>
+ <div class="row" style="--k:#1f7d7d"><div class="ic"><img data-i="stern"></div><div><b>KLASSEN</b><span>Höchstens eine pro Held.</span></div></div>
+ <div class="grp" style="--c:#26568c">SCHATZKARTEN · BLAUE RÜCKSEITE</div>
+ <div class="row" style="--k:#7a4a1f"><div class="ic"><img data-i="schwert"></div><div><b>WAFFEN</b><span>2 Hände. Zubehör braucht keine.</span></div></div>
+ <div class="row" style="--k:#6a3c6e"><div class="ic"><img data-i="shirt"></div><div><b>KLAMOTTEN</b><span>Kopf 1 · Füße 2 · Körper 2</span></div></div>
+ <div class="row" style="--k:#2f7a45"><div class="ic"><img data-i="auto"></div><div><b>FAHRZEUGE</b><span>1 pro Held. Hilft beim Weglaufen.</span></div></div>
+ <div class="row" style="--k:#a57823"><div class="ic"><img data-i="funke"></div><div><b>SONDERKARTEN</b><span>Meist einmalig, dann ablegen.</span></div></div>
+ <div class="row" style="--k:#26568c"><div class="ic"><img data-i="helm"></div><div><b>HELDEN</b><span>Deine Figur mit eigener Fähigkeit.</span></div></div>
+</div>
+<div class="foot">FH1 ★</div></div>
+<script src="icons.js"></script>
+<script>
+document.querySelectorAll('img[data-i]').forEach(i=>i.src=iconUrl(i.dataset.i));
+if(innerWidth<900){const z=Math.min(1,(innerWidth-32)/822);document.documentElement.style.setProperty('--z',z)}
+</script></body></html>
