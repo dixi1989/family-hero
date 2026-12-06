@@ -607,11 +607,12 @@
    "subtitle": "Idee von Josha und Marlon",
    "ability": "Der Popel geht nicht weg: Eine Runde aussetzen.",
    "sim": "skip",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_popel.png",
    "qty": 1,
    "motif": "Grüner, klebriger Popel am Pulloverärmel, der Fäden zieht, alle schauen angeekelt",
-   "idea": "i102"
+   "idea": "i102",
+   "art": "art/f_popel.jpg"
   },
   {
    "id": "f_ball",
@@ -620,11 +621,12 @@
    "subtitle": "Idee von Josha und Marlon",
    "ability": "Du krümmst dich vor Schmerz: Im nächsten Kampf -2.",
    "sim": "malus2n",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_ball.png",
    "qty": 1,
    "motif": "Fußball fliegt gegen einen Helden, der sich mit schmerzverzerrtem Gesicht und Sternchen um den Kopf zusammenkrümmt, lustiger Cartoon, harmlos",
-   "idea": "i103"
+   "idea": "i103",
+   "art": "art/f_ball.jpg"
   },
   {
    "id": "g_baum",
