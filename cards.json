@@ -831,11 +831,12 @@
    "name": "Die dritte Hand",
    "subtitle": "Erweiterung",
    "ability": "Du darfst einen Ausrüstungsplatz doppelt belegen: eine dritte Waffe, zwei Mützen oder zwei Unterhosen. Nur eine pro Held.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_dritte_hand.png",
    "qty": 2,
    "motif": "Held mit einem dritten Arm, der aus dem Rücken wächst und eine zusätzliche Waffe hält, Held guckt überrascht",
-   "idea": "i120"
+   "idea": "i120",
+   "art": "art/s_dritte_hand.jpg"
   },
   {
    "id": "m_waffenmuetze",
