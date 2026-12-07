@@ -1179,10 +1179,10 @@
    "type": "gegner",
    "name": "Das Schaummonster",
    "subtitle": "Aus der Badewanne!",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Großes Schaumbad-Monster aus Seifenschaum mit Augen und Gummi-Entchen im Mund, Badewanne",
-   "image": null,
+   "image": "cards/g_schaum.png",
    "power": 7,
    "bad": "Du bist eingeschäumt: Eine Runde aussetzen.",
    "loot": 2,
@@ -1190,7 +1190,8 @@
    "sim": "skip",
    "idea": "i128",
    "no": 23,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/g_schaum.jpg"
   },
   {
    "id": "g_konsole",
