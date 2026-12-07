@@ -1,0 +1,11 @@
+{
+  "name": "family-heroes-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gemini": "node gemini-start.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
