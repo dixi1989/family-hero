@@ -1198,10 +1198,10 @@
    "type": "gegner",
    "name": "Die Zeitfresser-Konsole",
    "subtitle": "Gleich bin ich fertig!",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Spielkonsole mit Controller-Armen und hungrigem Maul, saugt Uhren und Zeiger ein, Bildschirm-Augen",
-   "image": null,
+   "image": "cards/g_konsole.png",
    "power": 9,
    "bad": "Du verzockst dich: Zwei Runden aussetzen.",
    "loot": 2,
@@ -1209,7 +1209,8 @@
    "sim": "skip2",
    "idea": "i129",
    "no": 24,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/g_konsole.jpg"
   },
   {
    "id": "g_wespen",
