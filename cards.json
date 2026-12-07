@@ -1726,8 +1726,8 @@
    "type": "gegner",
    "name": "Die Mathearbeit",
    "subtitle": "Aufgabe 1 von 47",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_mathe.png",
    "qty": 1,
    "motif": "Riesiger Stapel Prüfungsblätter mit bösem Gesicht, Stift als Schwert, Zahlen und Rechenzeichen schweben wie Gewitterwolken, ein schwitzender Schüler am Pult, Uhr tickt im Hintergrund",
    "power": 7,
@@ -1736,7 +1736,8 @@
    "bad": "Du bist ratlos: Eine Runde aussetzen, außer du würfelst 5 oder mehr.",
    "set": "FH1",
    "sim": "skip",
-   "no": 33
+   "no": 33,
+   "art": "art/g_mathe.jpg"
   },
   {
    "id": "g_brennnessel",
