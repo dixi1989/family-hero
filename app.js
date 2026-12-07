@@ -265,7 +265,8 @@ function wrap(x,text,w){const out=[];let l='';for(const wd of text.split(' ')){c
 function rr(x,a,b,c,d,r,fill,stroke,lw){x.beginPath();x.roundRect(a,b,c-a,d-b,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}}
 const DEFI={waffe:'schwert',klamotte:'shirt',fahrzeug:'auto',falle:'warnung',klasse:'stern',sonder:'funke'};
 const ICOIMG={};
-const iconLoad=async c=>{const n=c.icon===undefined?DEFI[c.type]:c.icon;if(!n||!window.ICONS||!ICONS[n]||ICOIMG[n])return;await new Promise(r=>{const im=new Image();im.onload=()=>{ICOIMG[n]=im;r()};im.onerror=r;im.src=iconUrl(n)})};
+const iconOf=c=>c.type==='waffe'?(c.hands===2?'hand2':'hand1'):c.type==='klamotte'?(c.icon===undefined?({kopf:'helm',schuhe:'schuh',koerper:'hose'}[c.slot]||'shirt'):c.icon):'';
+const iconLoad=async c=>{const n=iconOf(c);if(!n||!window.ICONS||!ICONS[n]||ICOIMG[n])return;await new Promise(r=>{const im=new Image();im.onload=()=>{ICOIMG[n]=im;r()};im.onerror=r;im.src=iconUrl(n)})};
 const cardTotal=()=>(D.meta&&D.meta.total)||D.cards.length;
 const EMO=['⚔️','🗡️','🛡️','🔫','🏹','👕','👖','🧢','👟','🧦','🚗','🚜','🏍️','🚲','🛹','🍕','🥦','🍆','🐟','💊','🥤','🍬','🧺','⚠️','💥','💤','⭐','✨','🔥','⚽','🎮','🔧','🧱','💩','🏊','🎧'];
 const fmt=n=>(n>0?'+':'')+n;
@@ -300,7 +301,7 @@ function draw(c,img,sc=1){
   if(gg){if(c.power!=null)badge(String(c.power),'STÄRKE',149)}
   else if(c.bonus)badge(fmt(c.bonus),'BONUS',149);
   else if(c.run>0&&c.run<50)badge(fmt(c.run),'FLUCHT',149);
-  const ic=c.icon===undefined?(DEFI[c.type]||''):c.icon;
+  const ic=iconOf(c);
   if(ic){x.beginPath();x.arc(W-149,279,65,0,7);x.fillStyle='#fff4dc';x.fill();x.strokeStyle=INK;x.lineWidth=6;x.stroke();
     if(ICOIMG[ic])x.drawImage(ICOIMG[ic],W-149-40,279-40,80,80);else{x.fillStyle=INK;x.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillText(ic,W-149,282)}}
   const by=gg?822:872;rr(x,78,by,W-78,1048,20,'#fff4dc',INK,4);
@@ -325,7 +326,7 @@ window.upImg=async(id,file)=>{
 };
 let qt;
 window.qe=(id,k,v,num)=>{const c=D.cards.find(x=>x.id===id);if(num){if(v==='')delete c[k];else c[k]=+v}else if(v==null)delete c[k];else c[k]=v;dirty();clearTimeout(qt);qt=setTimeout(async()=>{const p=$('#prev');if(p&&c.art)p.src=await renderUrl(c,.6)},150)};
-const icoName=c=>c.icon===undefined?DEFI[c.type]:c.icon;
+const icoName=c=>iconOf(c);
 const icoSum=c=>{const n=icoName(c);return n&&ICONS[n]?`<img src="${iconUrl(n)}" width="34" height="34"> ${ICONS[n][0]}${c.icon===undefined?' (Standard)':''}`:(n?esc(n):'kein Icon')};
 window.setIcon=(id,v)=>{qe(id,'icon',v);const c=D.cards.find(x=>x.id===id);$('#icosum').innerHTML=icoSum(c);$('#icodd').open=false};
 window.pUp=id=>{const c=D.cards.find(x=>x.id===id),t=$('#pfull');if(t)t.value=promptFor(c)};
@@ -338,7 +339,7 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';snap={i
   <div class="qform"><h3>${esc(c.name)}</h3>${inp('name','Name','text')}${inp('subtitle','Untertitel','text')}
   <div class="two">${gg?inp('power','Stärke')+inp('loot','Beute-Karten')+inp('levels','Level'):inp('bonus','Bonus')+inp('run','Flucht')}${inp('qty','Anzahl im Deck')}${inp('no','Kartennr. (x/'+cardTotal()+')')}</div>
   <label>${gg?'Schlimme Sache':'Effekt (Titel vor dem Doppelpunkt wird fett)'}<textarea oninput="qe('${id}','${gg?'bad':'ability'}',this.value)">${esc((gg?c.bad:c.ability)||'')}</textarea></label>
-  ${gg?'':`<label>Icon (rechts oben)</label><details class="icodd" id="icodd"><summary id="icosum">${icoSum(c)}</summary><div class="icogrid">${Object.entries(ICONS).map(([k,v])=>`<button type="button" title="${v[0]}" onclick="setIcon('${id}','${k}')"><img src="${iconUrl(k)}" alt="${v[0]}"></button>`).join('')}<button type="button" onclick="setIcon('${id}','')">kein Icon</button><button type="button" onclick="setIcon('${id}',null)">Standard</button></div></details>`}
+  ${c.type!=='klamotte'?'':`<label>Icon (rechts oben, zeigt die Kleidungsart)</label><details class="icodd" id="icodd"><summary id="icosum">${icoSum(c)}</summary><div class="icogrid">${Object.entries(ICONS).map(([k,v])=>`<button type="button" title="${v[0]}" onclick="setIcon('${id}','${k}')"><img src="${iconUrl(k)}" alt="${v[0]}"></button>`).join('')}<button type="button" onclick="setIcon('${id}','')">kein Icon</button><button type="button" onclick="setIcon('${id}',null)">Standard</button></div></details>`}
   <label>Neues Bild (Gemini) hochladen</label><input type="file" accept="image/*" onchange="upImg('${id}',this.files[0])">
   <div class="box" style="margin:.7rem 0"><b>🎨 Gemini-Prompt</b> <small id="pmode">${hasPerson(c)?'👤 mit Person':'📦 nur Objekt'}</small>
   <label>Bild-Motiv<textarea oninput="qe('${id}','motif',this.value);pUp('${id}')">${esc(c.motif||'')}</textarea></label>
