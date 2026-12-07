@@ -1460,10 +1460,10 @@
    "type": "klamotte",
    "name": "Bunt lackierte Fußnägel",
    "subtitle": "Zehen-Glitzer",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Nackter Fuß mit bunt lackierten glitzernden Zehennägeln in allen Regenbogenfarben",
-   "image": null,
+   "image": "cards/kl_fussnaegel.png",
    "bonus": 1,
    "slot": "schuhe",
    "ability": "Zählt als Schuhwerk. Gegen den Legostein hilft es trotzdem nicht.",
@@ -1471,7 +1471,8 @@
    "icon": "schuh",
    "idea": "i144",
    "no": 48,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/kl_fussnaegel.jpg"
   },
   {
    "id": "kl_winterstiefel",
