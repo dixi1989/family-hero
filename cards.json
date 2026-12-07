@@ -1498,17 +1498,18 @@
    "type": "klamotte",
    "name": "Sandalen mit weißen Socken",
    "subtitle": "Mode-Verbrechen",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Braune Sandalen mit weißen Tennissocken, stolz präsentiert",
-   "image": null,
+   "image": "cards/kl_sandalen.png",
    "bonus": 1,
    "slot": "schuhe",
    "ability": "Mode-Verbrechen: Wirf vor dem Kampf eine Münze. Kopf: +2 extra. Zahl: -1.",
    "icon": "muenze",
    "idea": "i146",
    "no": 50,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/kl_sandalen.jpg"
   },
   {
    "id": "kl_sneaker",
