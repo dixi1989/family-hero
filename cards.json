@@ -1302,16 +1302,17 @@
    "type": "falle",
    "name": "Pups im Auto",
    "subtitle": "Es gibt kein Entrinnen",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Familienauto von innen, grüne Stinkwolke, alle halten sich die Nase zu, Fenster klemmen",
-   "image": null,
+   "image": "cards/f_pups.png",
    "ability": "Fenster klemmt: Im nächsten Kampf kannst du nicht weglaufen.",
    "sim": "norun",
    "icon": "wolke",
    "idea": "i135",
    "no": 73,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/f_pups.jpg"
   },
   {
    "id": "s_tcg",
