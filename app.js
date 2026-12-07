@@ -49,13 +49,21 @@ const hasPerson=c=>c.person!==undefined?c.person:!!PERSON[c.type];
 function promptFor(c){return D.meta.stylePrompt+'\n\n'+(hasPerson(c)?(D.meta.personPrompt||''):(D.meta.objectPrompt||''))+'\n\nMotiv: '+(c.motif||c.name)+(c.type==='held'?'\n'+D.meta.heroPrompt:'')}
 
 const DEFS={gegner:{power:5,loot:1,levels:1,bad:'Er ärgert dich: Im nächsten Kampf -2.',sim:'malus2n'},waffe:{bonus:1,hands:1},klamotte:{bonus:1,slot:'koerper'},fahrzeug:{bonus:2,run:2},falle:{ability:'Du hast Pech: Eine Runde aussetzen.',sim:'skip'},sonder:{ability:'Einmalig: +2 im Kampf.'},klasse:{ability:'Klassen-Fähigkeit: noch festlegen.'},held:{ability:'Heldenkraft: noch festlegen.',sim:'fight1'}};
-const MOTIF={gegner:'Lustiges übertriebenes Monster-Gegner "{n}"{s}, grimmig und trotzdem albern',waffe:'Lustige Spielzeug-Waffe "{n}"{s}, übertrieben groß und bunt',klamotte:'Lustiges Kleidungsstück "{n}"{s}, einzeln dargestellt',fahrzeug:'Lustiges Fahrzeug "{n}"{s}, voll beladen und schräg',falle:'Lustige Pechsituation "{n}"{s}, Held schaut entsetzt',sonder:'Lustiger Alltags-Gegenstand "{n}"{s}, in Szene gesetzt',klasse:'Lustige Heldenklasse "{n}"{s}, typische Pose mit Ausrüstung',held:'Lustiger Familien-Held "{n}"{s}, freundlich und heldenhaft in Pose'};
+const MOTIF={
+gegner:'Ganzkörper-Monster "{n}"{s}: übertriebene Comic-Figur, die aus dem Namen entsteht (typische Merkmale und Requisiten von "{n}" als Körper, riesige freche Augen, großes Maul mit Zähnen, Bewegungslinien), bedrohlich und trotzdem albern. Im Hintergrund eine passende Alltagsumgebung (Wohnzimmer, Schule, Garten oder Straße) mit kleinen Details{e}',
+waffe:'Der Gegenstand "{n}"{s} groß und mittig, schräg von vorn, wie eine legendäre Waffe in Szene gesetzt: Glanzlichter, Funken oder Wirkungs-Linien, kleine lustige Details am Gegenstand, ein paar Alltags-Requisiten im Hintergrund{e}',
+klamotte:'Das Kleidungsstück "{n}"{s} einzeln und groß mittig, leicht schräg dargestellt, mit auffälligen Mustern, Falten, kleinen lustigen Details (Flecken, Sticker, Nähte), um es herum ein paar Glitzer-Akzente oder Duftlinien{e}',
+fahrzeug:'Das Fahrzeug "{n}"{s} in Fahrt, von der Seite, leicht übertrieben (zu voll beladen, wackelig oder zu schnell), Staubwolken und Tempo-Linien, ein lachender Fahrer, einfacher Hintergrund mit Weg oder Straße{e}',
+falle:'Szene zum Pech "{n}"{s}: ein genervter oder entsetzter Held in der Mitte, der gerade vom Pech erwischt wird, mit deutlich sichtbarer Ursache (Gegenstand, Wolke, Pfütze, Chaos) und übertriebener Mimik, Alltags-Hintergrund{e}',
+sonder:'Der Gegenstand oder die Szene "{n}"{s} groß und mittig, klar erkennbar, mit lustigen Details und kleinen Wirkungs-Effekten (Funken, Sterne, Wellen), dazu eine passende kleine Alltags-Umgebung{e}',
+klasse:'Heldenklasse "{n}"{s}: Held in typischer Pose mit Klassen-Ausrüstung und Symbol, selbstbewusstes Grinsen, Schweif aus Funken oder Staub, bunter Hintergrund{e}',
+held:'Familien-Held "{n}"{s} in heroischer, freundlicher Pose mit seinen Alltags-Requisiten, lachendes Gesicht, Umhang oder Accessoire, lustige Details, einfacher bunter Hintergrund{e}'};
 window.fillDefaults=(quiet)=>{let n=0;const SLOTICO={kopf:'helm',schuhe:'schuh',koerper:'hose'};
   D.cards.forEach(c=>{if(c.status==='fertig'||c.art)return;let ch=false;const d=DEFS[c.type]||{};
     Object.entries(d).forEach(([k,v])=>{if(c[k]===undefined||c[k]===null||c[k]===''){c[k]=v;ch=true}});
     if(c.type==='sonder'&&c.bonus===undefined&&d.ability&&c.ability===d.ability){c.bonus=2;ch=true}
     if(c.type==='klamotte'&&!c.icon){c.icon=SLOTICO[c.slot]||'shirt';ch=true}
-    if(!c.motif){c.motif=(MOTIF[c.type]||'Lustiges Motiv "{n}"{s}').replace('{n}',c.name||'').replace('{s}',c.subtitle?' ("'+c.subtitle+'")':'');ch=true}
+    if(!c.motif){c.motif=(MOTIF[c.type]||'Lustiges Motiv "{n}"{s}').replace(/\{n\}/g,c.name||'').replace('{s}',c.subtitle?' (Spruch: "'+c.subtitle+'")':'').replace('{e}',(c.bad||c.ability)?'. Die Szene zeigt den Effekt: '+(c.bad||c.ability):'.');ch=true}
     if(c.qty==null){c.qty=1;ch=true}if(!c.set){c.set=D.meta.defaultSet||'FH1';ch=true}
     if(ch)n++});
   if(n){dirty();render()}if(!quiet)alert(n?n+' Karten mit Standardwerten und Gemini-Motiv ergänzt (nur Ideen ohne Bild). Prompts sind jetzt in jeder Karte aktuell.':'Alle Ideen-Karten sind bereits vollständig.');return n};
