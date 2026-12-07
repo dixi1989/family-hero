@@ -1516,10 +1516,10 @@
    "type": "klamotte",
    "name": "Coole Sneaker",
    "subtitle": "Mit Blinklicht",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Bunte moderne Sneaker mit blinkender Sohle, Leuchteffekte",
-   "image": null,
+   "image": "cards/kl_sneaker.png",
    "bonus": 2,
    "slot": "schuhe",
    "run": 1,
@@ -1527,17 +1527,18 @@
    "icon": "schuh",
    "idea": "i147",
    "no": 51,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/kl_sneaker.jpg"
   },
   {
    "id": "kl_speedo",
    "type": "klamotte",
    "name": "Speedo-Badehose",
    "subtitle": "Superschnell",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Knallenge Badehose mit Wellenmuster auf einer Leine, Wassertropfen",
-   "image": null,
+   "image": "cards/kl_speedo.png",
    "bonus": 0,
    "slot": "koerper",
    "run": 2,
@@ -1545,7 +1546,8 @@
    "icon": "hose",
    "idea": "i148",
    "no": 52,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/kl_speedo.jpg"
   },
   {
    "id": "kl_enge_jeans",
