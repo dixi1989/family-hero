@@ -1591,16 +1591,17 @@
    "type": "klamotte",
    "name": "Coole Cap",
    "subtitle": "Schild nach hinten",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Coole Baseball-Cap mit gebogenem Schirm und Sticker",
-   "image": null,
+   "image": "cards/kl_cap.png",
    "bonus": 2,
    "slot": "kopf",
    "icon": "muetze",
    "idea": "i151",
    "no": 55,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/kl_cap.jpg"
   },
   {
    "id": "kl_fahrradhelm",
