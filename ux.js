@@ -3,13 +3,7 @@
 const dlg=$('#dlg'),header=document.querySelector('header');
 const isEditor=()=>!!dlg.querySelector('.qedit');
 
-// Schließen auf allen Wegen gleich: bei geänderter Karte erst nachfragen
-function requestClose(){
-  if(!dlg.open)return;
-  if(dlg.querySelector('.confirm')&&snap)edit(snap.id);
-  else if(isEditor()&&snap)finish(snap.id);
-  else dlg.close();
-}
+const requestClose=()=>{if(dlg.open)dlg.close()};
 
 // Zurück-Taste / Zurück-Geste schließt das Fenster statt die Seite zu verlassen
 let skipPop=false;
@@ -37,9 +31,7 @@ const ids=()=>[...document.querySelectorAll('#view .tile[data-id]:not([hidden])'
 function step(d){
   if(!isEditor()||!snap)return;
   const L=ids(),i=L.indexOf(snap.id),next=L[i+d];if(i<0||!next)return;
-  const changed=cardChanged();clearTimeout(qt);snap=null;
-  edit(next);dlg.scrollTop=0;
-  if(changed)toast('Änderung gemerkt, noch nicht im Repo');
+  clearTimeout(qt);edit(next);dlg.scrollTop=0;
 }
 document.addEventListener('keydown',e=>{
   if(!dlg.open||e.target.matches('input,textarea,select'))return;
@@ -81,10 +73,15 @@ new ResizeObserver(stick).observe(header);addEventListener('resize',stick);
 // Nach jedem Neuaufbau
 window.uxAfter=(same,y)=>{
   document.querySelectorAll('#view .tile[onclick],#view .chip').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button')});
-  if(tab==='karten')search();
+  if(tab==='karten'){search();
+    const ch=new Set(changes().filter(x=>x.group==='cards').map(x=>x.id));
+    document.querySelectorAll('#cardgrid .tile').forEach(t=>t.classList.toggle('changed',ch.has(t.dataset.id)));
+  }
   const on=$('#tabs .on'),n=$('#tabs');
   if(on){on.setAttribute('aria-current','page');n.scrollLeft=on.offsetLeft-n.offsetLeft-(n.clientWidth-on.offsetWidth)/2}
   if(same)scrollTo(0,y);else scrollTo(0,Math.min(y,Math.max(0,-parseFloat(header.style.top)||0)));
 };
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.tile[role=button],.chip')){e.preventDefault();e.target.click()}});
 })();
+
+load(); // erst starten, wenn alle Skripte da sind

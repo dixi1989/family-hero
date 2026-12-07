@@ -144,3 +144,14 @@ dialog{padding:0 1rem 1rem;overscroll-behavior:contain;max-height:92vh;max-heigh
 }
 @media print{.dlgbar,.dlgfoot{display:none}}
 @media (max-width:700px){#dirty{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;font-size:.75rem}#dirty[hidden]{display:none}#dirty button{min-height:34px;padding:.2rem .5rem}}
+
+/* ---- Änderungsliste ---- */
+#ndiff{font-weight:700}
+.dlgfoot{gap:.5rem;flex-wrap:wrap}.dlgfoot [hidden]{display:none}#undoCard{margin-right:auto;min-width:0}
+.tile.changed::after{content:'● geändert';position:absolute;top:6px;left:6px;background:#ffd54a;color:#000;border:2px solid var(--ink);border-radius:9px;padding:0 6px;font-size:.72rem}
+.difflist h4{margin:1rem 0 .3rem}
+.diff{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:.5rem;margin:.4rem 0}
+.diffhead{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}.diffhead b{flex:1;min-width:8rem}
+.state{font-size:.72rem;color:#fff;border-radius:8px;padding:0 .4rem;background:#8a5a00}.state.neu{background:var(--green)}.state.gelöscht{background:var(--red)}
+.diffrow{font-size:.85rem;margin-top:.3rem;overflow-wrap:anywhere}.diffrow small{display:block;opacity:.65}
+.diffrow del{background:#ffdada}.diffrow ins{background:#d6f5cf;text-decoration:none}

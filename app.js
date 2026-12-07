@@ -2,25 +2,33 @@ const TYPES={held:'Helden',gegner:'Gegner',waffe:'Waffen',klamotte:'Klamotten',f
 const KEY='familyHeroesData';let D,saved,tab='uebersicht',filt={type:'',status:'',set:'',q:''},lastTab=null;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function load(){
-  saved=await (await fetch('cards.json?'+Date.now())).json();saved.ideas=saved.ideas||[];
+  saved=await (await fetch('cards.json?'+Date.now())).json();saved.ideas=saved.ideas||[];norm(saved);
   if(TABS[location.hash.slice(1)])tab=location.hash.slice(1);
-  const l=localStorage.getItem(KEY);D=l?JSON.parse(l):JSON.parse(JSON.stringify(saved));D.ideas=D.ideas||JSON.parse(JSON.stringify(saved.ideas));
-  // Alte lokale Stände mit neuen Repo-Daten auffüllen (neue Felder, neue Karten/Ideen, Meta)
-  const cl=o=>JSON.parse(JSON.stringify(o));
-  for(const k in saved.meta)if(D.meta[k]===undefined)D.meta[k]=cl(saved.meta[k]);
-  if((saved.meta.promptVersion||0)>(D.meta.promptVersion||0)){['objectPrompt','personPrompt','promptVersion'].forEach(k=>D.meta[k]=saved.meta[k])}
-  for(const sc of saved.cards){const lc=D.cards.find(x=>x.id===sc.id);if(!lc)D.cards.push(cl(sc));else for(const k in sc)if(lc[k]===undefined&&!(k==='image'&&lc.image===null))lc[k]=cl(sc[k])}
-  for(const se of (saved.meta.extras||[]))if(!(D.meta.extras||[]).find(x=>x.id===se.id))(D.meta.extras=D.meta.extras||[]).push(cl(se));
-  for(const si of saved.ideas)if(!D.ideas.find(x=>x.id===si.id))D.ideas.push(cl(si));
+  const l=localStorage.getItem(KEY),b=localStorage.getItem(BASE);
+  D=l?JSON.parse(l):clone(saved);D.ideas=D.ideas||clone(saved.ideas);
+  if(l&&b)D=merge3(JSON.parse(b),D,saved);
+  else if(l){ // alter lokaler Stand ohne Vergleichsbasis: neue Felder, Karten und Ideen ergänzen
+    for(const k in saved.meta)if(D.meta[k]===undefined)D.meta[k]=clone(saved.meta[k]);
+    if((saved.meta.promptVersion||0)>(D.meta.promptVersion||0)){['objectPrompt','personPrompt','promptVersion'].forEach(k=>D.meta[k]=saved.meta[k])}
+    for(const sc of saved.cards){const lc=D.cards.find(x=>x.id===sc.id);if(!lc)D.cards.push(clone(sc));else for(const k in sc)if(lc[k]===undefined&&!(k==='image'&&lc.image===null))lc[k]=clone(sc[k])}
+    for(const se of (saved.meta.extras||[]))if(!(D.meta.extras||[]).find(x=>x.id===se.id))(D.meta.extras=D.meta.extras||[]).push(clone(se));
+    for(const si of saved.ideas)if(!D.ideas.find(x=>x.id===si.id))D.ideas.push(clone(si));
+  }
+  norm();await restoreImages();if(l)dirty();
   render();
 }
-function dirty(){localStorage.setItem(KEY,JSON.stringify(D));updDirty()}
-function updDirty(){const n=Object.keys(pending).length;$('#dirty').hidden=JSON.stringify(D)===JSON.stringify(saved)&&!n;$('#pend').textContent=n?` · ${n} neue(s) Bild(er)`:''}
+function dirty(){
+  if(changes().length){localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem(BASE,JSON.stringify(saved))}
+  else{localStorage.removeItem(KEY);localStorage.removeItem(BASE)}
+  syncImages();updDirty();
+}
+function updDirty(){
+  const n=changes().length;$('#dirty').hidden=!n;$('#ndiff').textContent=n===1?'1 Änderung':n+' Änderungen';
+  const u=$('#undoCard');if(u&&snap)u.hidden=!changes().some(x=>x.group==='cards'&&x.id===snap.id);
+}
 function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
-$('#btnExport').onclick=()=>download('cards.json',JSON.stringify(D,null,1));
-$('#btnReset').onclick=()=>{if(confirm('Lokale Änderungen verwerfen?')){localStorage.removeItem(KEY);D=JSON.parse(JSON.stringify(saved));render()}};
 const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',balance:'Balance-Test',extras:'Logo & Rückseiten','3d':'🧊 3D-Ansicht',druck:'Druck & Export'};
-function norm(){let mx=Math.max(0,...(D.cards||[]).map(c=>c.no||0));(D.cards||[]).forEach(c=>{if(c.icon&&window.ICONS&&!ICONS[c.icon]&&EMOJI2ICON[c.icon])c.icon=EMOJI2ICON[c.icon];if(!c.no)c.no=++mx;if(!c.set)c.set='FH1'});const m={};(D.cards||[]).forEach(c=>{m[c.id]=c;if((c.art||c.image)&&c.status!=='fertig')c.status='fertig'});(D.ideas||[]).forEach(i=>{if(i.cardId&&m[i.cardId]&&m[i.cardId].status==='fertig'&&i.status!=='karte')i.status='karte'})}
+function norm(D_=D){const D=D_;let mx=Math.max(0,...(D.cards||[]).map(c=>c.no||0));(D.cards||[]).forEach(c=>{if(c.icon&&window.ICONS&&!ICONS[c.icon]&&EMOJI2ICON[c.icon])c.icon=EMOJI2ICON[c.icon];if(!c.no)c.no=++mx;if(!c.set)c.set='FH1'});const m={};(D.cards||[]).forEach(c=>{m[c.id]=c;if((c.art||c.image)&&c.status!=='fertig')c.status='fertig'});(D.ideas||[]).forEach(i=>{if(i.cardId&&m[i.cardId]&&m[i.cardId].status==='fertig'&&i.status!=='karte')i.status='karte'})}
 function render(){norm();
   const same=lastTab===tab,y=scrollY,draft=same&&$('#itext')?[$('#itext').value,$('#ikind').value]:null;
   if(location.hash.slice(1)!==tab)history[lastTab===null?'replaceState':'pushState'](null,'','#'+tab);
@@ -50,7 +58,7 @@ uebersicht(){
   const tot=D.cards.reduce((n,c)=>n+(c.qty||1),0),ttot=Object.values(tg).reduce((a,b)=>a+b,0)||1;
   const cmp=`<h2>Vergleich mit Munchkin 1</h2><p><small>Munchkin-Anteile sind grobe Richtwerte (ca. 168 Karten). Wir: ${tot} Karten angelegt (Mehrfach-Karten über „Anzahl“ mitgezählt), Ziel ${ttot} (Munchkin 1: ca. 171).</small></p><table class="cmp"><tr><th>Gruppe</th><th>Jetzt</th><th>Ziel</th><th>Munchkin</th><th>Nachlegen</th></tr>${GR.map(([n,ks,ref])=>{const h=ks.reduce((a,k)=>a+count(k),0),g=ks.reduce((a,k)=>a+(tg[k]||0),0),miss=Math.max(0,g-h);return `<tr><td>${n}</td><td>${h} (${Math.round(h/tot*100)} %)</td><td>${g} (${Math.round(g/ttot*100)} %)</td><td>${ref} %</td><td><b style="color:${miss?'#c82328':'#2a8a3a'}">${miss?'+'+miss:'ok'}</b></td></tr>`}).join('')}</table>`;
   return `<h2>Stand</h2><p>${D.cards.reduce((n,c)=>n+(c.qty||1),0)} Karten angelegt, davon ${D.cards.filter(c=>c.status!=='idee').length} Motive mit Bild fertig, <b>${todo} warten auf ein Bild</b>. Noch zu füllende Lücken (Ziel minus angelegt): <b>${gaps}</b>.</p><div class="stat">${t}</div>${cmp}
-  <p>💡 <b>${(D.ideas||[]).filter(i=>i.status==='neu').length} offene Ideen</b> warten in der Ideenwerkstatt.</p><h2>So geht's</h2><ol><li><b>Ideenwerkstatt</b>: alles sammeln, auch Quatsch. Gute Ideen werden Karten.</li><li><b>+ Neue Idee</b>: Karte direkt anlegen, Werte eintragen.</li><li><b>Karte öffnen</b>: Der Gemini-Prompt steht direkt in der Karte. Kopieren, Bild erzeugen.</li><li>Bild bei Claude hochladen, ich setze die Karte und lege sie im Repo ab.</li><li><b>Balance-Test</b> prüft Werte, <b>Druck &amp; Export</b> liefert die Dateien für den Druckdienst.</li></ol><p><small>Änderungen hier liegen nur in deinem Browser. Mit „cards.json herunterladen“ sicherst du sie. Gib mir die Datei, dann übernehme ich sie ins Repo.</small></p>`},
+  <p>💡 <b>${(D.ideas||[]).filter(i=>i.status==='neu').length} offene Ideen</b> warten in der Ideenwerkstatt.</p><h2>So geht's</h2><ol><li><b>Ideenwerkstatt</b>: alles sammeln, auch Quatsch. Gute Ideen werden Karten.</li><li><b>+ Neue Idee</b>: Karte direkt anlegen, Werte eintragen.</li><li><b>Karte öffnen</b>: Der Gemini-Prompt steht direkt in der Karte. Kopieren, Bild erzeugen.</li><li>Bild bei Claude hochladen, ich setze die Karte und lege sie im Repo ab.</li><li><b>Balance-Test</b> prüft Werte, <b>Druck &amp; Export</b> liefert die Dateien für den Druckdienst.</li></ol><p><small>Änderungen werden zuerst nur in diesem Browser gesammelt. Oben unter „Ansehen“ siehst du, was vom Repo abweicht, und speicherst alles auf einmal.</small></p>`},
 karten(){
   const list=D.cards.filter(c=>(!filt.type||c.type===filt.type)&&(!filt.status||c.status===filt.status)&&(!filt.set||(c.set||'FH1')===filt.set));
   const sets=[...new Set(D.cards.map(c=>c.set||'FH1'))];
@@ -174,7 +182,6 @@ window.runSim=()=>{
   out.push(`<h3>Gegner</h3><table><tr><th>Gegner</th><th>Stärke</th><th>Begegnungen</th><th>Besiegt</th><th>Flucht gelungen</th></tr>${mo.map(c=>{const s=r.o.stats[c.id];const wr=s.win/s.enc;const fl=s.run?s.runok/s.run:0;return `<tr><td>${esc(c.name)}</td><td>${c.power}</td><td>${s.enc}</td><td class="${wr<.1||wr>.9?'bad':''}">${(wr*100).toFixed(0)} %</td><td>${s.run?(fl*100).toFixed(0)+' %':'–'}</td></tr>`}).join('')}</table><p><small>Rot: fast nie oder fast immer zu besiegen. Gegner mit &lt;10 % Siegquote sind Sperren, bei &gt;90 % zu leicht.</small></p>`);
   $('#simout').innerHTML=out.join('');
 };
-load();
 
 // ---------- Gemini ----------
 window.gem=t=>{navigator.clipboard.writeText(t).then(()=>toast('Prompt kopiert, Gemini öffnet sich'));window.open('https://gemini.google.com/app','_blank')};
@@ -212,14 +219,17 @@ async function saveRepo(){
   const c=conn();if(!c.token){toast('Erst Verbindung einrichten');$('#dlg').open&&$('#dlg').close();$('#btnConn').click();return null}
   let ok=false;const b=$('#btnRepo');b.disabled=true;b.textContent='Speichere…';
   try{
+    const q=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/cards.json?ref=${c.branch}&_=${Date.now()}`,{headers:{...hdr(c),Accept:'application/vnd.github.raw+json'},cache:'no-store'});
+    if(q.ok){const theirs=await q.json();theirs.ideas=theirs.ideas||[];norm(theirs);D=merge3(saved,D,theirs);saved=theirs;dirty()}
+    else if(q.status!==404)throw new Error('Repo-Stand nicht lesbar ('+q.status+')');
     const sg=Object.fromEntries(saved.cards.map(x=>[x.id,JSON.stringify(x)]));
     for(const x of D.cards.filter(x=>x.art)){const path='cards/'+x.id+'.png';if(sg[x.id]!==JSON.stringify(x)||pending[x.art]||cardTotal()!==(saved.meta.total||saved.cards.length)){x.image=path;pending[path]=URL.createObjectURL(await renderBlob(x,1))}}
     for(const [path,url] of Object.entries(pending)){
       const blob=await (await fetch(url)).blob();await put(c,path,await b64blob(blob),'Karte '+path.split('/').pop());delete pending[path]}
     await put(c,'cards.json',b64txt(JSON.stringify(D,null,1)+'\n'),'Kartendaten aktualisiert');
-    saved=JSON.parse(JSON.stringify(D));localStorage.removeItem(KEY);toast('Im Repo gespeichert');ok=true;render();
-  }catch(e){alert('Speichern fehlgeschlagen: '+e.message)}
-  b.disabled=false;b.textContent='💾 Ins Repo speichern';return ok;
+    saved=JSON.parse(JSON.stringify(D));for(const p in pending)delete pending[p];dirty();toast('Im Repo gespeichert');ok=true;render();
+  }catch(e){dirty();alert('Speichern fehlgeschlagen: '+e.message)}
+  b.disabled=false;b.textContent='💾 Speichern';return ok;
 }
 $('#btnRepo').onclick=saveRepo;
 
@@ -293,14 +303,10 @@ const icoName=c=>c.icon===undefined?DEFI[c.type]:c.icon;
 const icoSum=c=>{const n=icoName(c);return n&&ICONS[n]?`<img src="${iconUrl(n)}" width="34" height="34"> ${ICONS[n][0]}${c.icon===undefined?' (Standard)':''}`:(n?esc(n):'kein Icon')};
 window.setIcon=(id,v)=>{qe(id,'icon',v);const c=D.cards.find(x=>x.id===id);$('#icosum').innerHTML=icoSum(c);$('#icodd').open=false};
 window.pUp=id=>{const c=D.cards.find(x=>x.id===id),t=$('#pfull');if(t)t.value=promptFor(c)};
-let snap=null;
-const cardChanged=()=>{if(!snap)return false;const c=D.cards.find(x=>x.id===snap.id);return !c||JSON.stringify(c)!==snap.card||(c.art&&pending[c.art])!==snap.pend};
-window.finish=id=>{if(!cardChanged()){snap=null;$('#dlg').close();return}
-  $('#dlg').innerHTML=`<div class="confirm"></div><h3>Änderungen speichern?</h3><p>Du hast diese Karte geändert. Soll das jetzt fest im Repo gespeichert werden?</p><div class="row"><button class="pri" onclick="finSave('${id}')">💾 Speichern</button><button onclick="finLater()">Später speichern</button><button onclick="finDiscard('${id}')">Verwerfen</button><button onclick="edit('${id}')">Weiter bearbeiten</button></div>`};
-window.finSave=async id=>{const ok=await saveRepo();if(ok===null){snap=null;return}if(ok){snap=null;$('#dlg').close()}else edit(id)};
-window.finLater=()=>{snap=null;$('#dlg').close()};
-window.finDiscard=id=>{const i=D.cards.findIndex(x=>x.id===id);if(i>=0&&snap){const old=JSON.parse(snap.card);if(old.art&&pending[old.art]!==snap.pend){if(snap.pend)pending[old.art]=snap.pend;else delete pending[old.art]}D.cards[i]=old}snap=null;dirty();$('#dlg').close();render()};
-window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';if(!snap||snap.id!==id||!$('#dlg').open)snap={id,card:JSON.stringify(c),pend:c.art&&pending[c.art]};
+let snap=null; // gerade geöffnete Karte
+window.finish=()=>$('#dlg').close();
+window.undoCard=id=>{revert('cards',id);dirty();render();if(D.cards.some(c=>c.id===id))edit(id);else $('#dlg').close()};
+window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';snap={id};
   const inp=(k,l,t='number')=>`<label>${l}<input type="${t}" value="${esc(c[k]??'')}" oninput="qe('${id}','${k}',this.value,${t==='number'})"></label>`;
   $('#dlg').innerHTML=`<div class="qedit"><div class="qprev"><img id="prev" ${c.art?`data-card="${id}" data-sc=".6"`:`src="${esc(imgSrc(c))}"`} alt=""><small>${c.art?'Vorschau aktualisiert sich beim Tippen':'Fertiges Bild, Text nicht änderbar. Neues Bild hochladen, dann geht es live.'}</small></div>
   <div class="qform"><h3>${esc(c.name)}</h3>${inp('name','Name','text')}${inp('subtitle','Untertitel','text')}
@@ -317,7 +323,6 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';if(!sna
   <details><summary>Mehr</summary><label>Set (Edition, steht unten links auf der Karte)<input value="${esc(c.set||'FH1')}" maxlength="8" onchange="qe('${id}','set',this.value.trim()||'FH1')"></label>${c.type==='klamotte'?`<label>Ausrüstungsplatz<select onchange="qe('${id}','slot',this.value)">${[['kopf','Kopf'],['schuhe','Füße (Schuhwerk)'],['koerper','Körper (Pulli, Hose)']].map(([k,v])=>`<option value="${k}" ${(c.slot||'koerper')===k?'selected':''}>${v}</option>`).join('')}</select></label>`:''}<label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
   <label>Status<select onchange="qe('${id}','status',this.value)"><option ${c.status==='idee'?'selected':''}>idee</option><option ${c.status==='fertig'?'selected':''}>fertig</option></select></label>
   <button type="button" onclick="delCard('${id}')">Karte löschen</button></details>
-  </div></div><div class="dlgfoot"><button class="pri" onclick="finish('${id}')">Fertig</button></div>`;
-  $('#dlg').showModal();hydrate()};
-$('#dlg').addEventListener('cancel',e=>{if(snap&&cardChanged()){e.preventDefault();finish(snap.id)}else snap=null});
+  </div></div><div class="dlgfoot"><button type="button" id="undoCard" onclick="undoCard('${id}')" hidden>↶ Karte zurücksetzen</button><button class="pri" onclick="finish()">Fertig</button></div>`;
+  $('#dlg').showModal();hydrate();updDirty()};
 $('#dlg').addEventListener('close',()=>{if(tab==='karten'||tab==='druck'||tab==='uebersicht')render()});
