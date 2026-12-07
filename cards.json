@@ -1084,8 +1084,8 @@
    "name": "Sonnenbrand",
    "subtitle": "Aua, nicht anfassen!",
    "motif": "Grinsende fiese Comic-Sonne mit Sonnenbrille und glühenden Laser-Strahlen, die auf einen krebsroten Urlauber im Liegestuhl zielen, Dampf steigt von seiner roten Haut, kaputte Sonnencreme-Tube im Sand, Strandschirm in der Ecke",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_49181.png",
    "qty": 1,
    "idea": "i11",
    "no": 18,
@@ -1094,17 +1094,18 @@
    "loot": 1,
    "levels": 1,
    "bad": "Du bist knallrot: Im nächsten Kampf -2.",
-   "sim": "malus2n"
+   "sim": "malus2n",
+   "art": "art/g_49181.jpg"
   },
   {
    "id": "g_staubsauger",
    "type": "gegner",
    "name": "Der Lego-Fresser",
    "subtitle": "Saugt alles, was klein und bunt ist",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Wütender Roboter-Staubsauger mit riesigem Maul, aus dem bunte Legosteine fliegen, Kabel als Schwanz",
-   "image": null,
+   "image": "cards/g_staubsauger.png",
    "power": 7,
    "bad": "Er saugt dir einen Gegenstand weg.",
    "loot": 2,
@@ -1112,7 +1113,8 @@
    "sim": "loseitem",
    "idea": "i124",
    "no": 19,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/g_staubsauger.jpg"
   },
   {
    "id": "g_wecker",
