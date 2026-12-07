@@ -1709,8 +1709,8 @@
    "type": "gegner",
    "name": "Das WLAN-Aus",
    "subtitle": "Kein Netz, kein Spaß",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_wlan.png",
    "qty": 1,
    "motif": "Wütender Router mit blinkenden roten Lichtern und Antennen wie Hörnern, Ladekreis über dem Kopf, genervte Kinder mit Tablets und Handys im Wohnzimmer, Kabelsalat, durchgestrichenes WLAN-Symbol",
    "power": 6,
@@ -1718,7 +1718,8 @@
    "levels": 1,
    "bad": "Alles lahmgelegt: Du darfst eine Runde keine Sonderkarten spielen.",
    "set": "FH1",
-   "no": 32
+   "no": 32,
+   "art": "art/g_wlan.jpg"
   },
   {
    "id": "g_mathe",
