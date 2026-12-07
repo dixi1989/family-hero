@@ -1422,27 +1422,28 @@
    "type": "waffe",
    "name": "Hämmerchen der Kleinen",
    "subtitle": "Klein, aber oho",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Kleiner bunter Spielzeughammer mit überraschend glühendem Kopf und Funken",
-   "image": null,
+   "image": "cards/w_haemmerchen.png",
    "bonus": 4,
    "hands": 1,
    "ability": "",
    "icon": "werkzeug",
    "idea": "i142",
    "no": 42,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/w_haemmerchen.jpg"
   },
   {
    "id": "w_klatsche",
    "type": "waffe",
    "name": "Fliegenklatsche",
    "subtitle": "Platsch!",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Rote Fliegenklatsche mit dicken Löchern, ein Insekt flüchtet",
-   "image": null,
+   "image": "cards/w_klatsche.png",
    "bonus": 1,
    "hands": 1,
    "ability": "Gegen Wespen und Moskitos: +3 extra.",
@@ -1451,7 +1452,8 @@
    "icon": "werkzeug",
    "idea": "i143",
    "no": 43,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/w_klatsche.jpg"
   },
   {
    "id": "kl_fussnaegel",
