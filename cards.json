@@ -1573,17 +1573,18 @@
    "type": "klamotte",
    "name": "Halloween-Maske",
    "subtitle": "Buh!",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Gruselige Halloween-Maske mit Fangzähnen und Spinnweben",
-   "image": null,
+   "image": "cards/kl_halloween.png",
    "bonus": 1,
    "slot": "kopf",
    "ability": "Schreckgesicht: Würfle vor dem Kampf. Bei einer 6 flieht der Gegner, keine Beute.",
    "icon": "wuerfel",
    "idea": "i150",
    "no": 54,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/kl_halloween.jpg"
   },
   {
    "id": "kl_cap",
