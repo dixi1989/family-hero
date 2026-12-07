@@ -1276,10 +1276,10 @@
    "type": "gegner",
    "name": "Die streitenden Brüder",
    "subtitle": "Er hat angefangen!",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Zwei Brüder, die sich gegenseitig an den Haaren ziehen und streiten, Chaos, Spielsachen fliegen",
-   "image": null,
+   "image": "cards/g_brueder.png",
    "power": 8,
    "vsKids": 2,
    "bad": "Du musst schlichten: Im nächsten Kampf -3.",
@@ -1288,7 +1288,8 @@
    "sim": "malus3",
    "idea": "i133",
    "no": 28,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/g_brueder.jpg"
   },
   {
    "id": "g_bus",
