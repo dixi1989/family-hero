@@ -47,6 +47,18 @@ function meta(c){const p=[];if(c.power!=null)p.push('Stärke '+c.power);if(c.bon
 const PERSON={held:1,gegner:1,falle:1};
 const hasPerson=c=>c.person!==undefined?c.person:!!PERSON[c.type];
 function promptFor(c){return D.meta.stylePrompt+'\n\n'+(hasPerson(c)?(D.meta.personPrompt||''):(D.meta.objectPrompt||''))+'\n\nMotiv: '+(c.motif||c.name)+(c.type==='held'?'\n'+D.meta.heroPrompt:'')}
+
+const DEFS={gegner:{power:5,loot:1,levels:1,bad:'Er ärgert dich: Im nächsten Kampf -2.',sim:'malus2n'},waffe:{bonus:1,hands:1},klamotte:{bonus:1,slot:'koerper'},fahrzeug:{bonus:2,run:2},falle:{ability:'Du hast Pech: Eine Runde aussetzen.',sim:'skip'},sonder:{ability:'Einmalig: +2 im Kampf.'},klasse:{ability:'Klassen-Fähigkeit: noch festlegen.'},held:{ability:'Heldenkraft: noch festlegen.',sim:'fight1'}};
+const MOTIF={gegner:'Lustiges übertriebenes Monster-Gegner "{n}"{s}, grimmig und trotzdem albern',waffe:'Lustige Spielzeug-Waffe "{n}"{s}, übertrieben groß und bunt',klamotte:'Lustiges Kleidungsstück "{n}"{s}, einzeln dargestellt',fahrzeug:'Lustiges Fahrzeug "{n}"{s}, voll beladen und schräg',falle:'Lustige Pechsituation "{n}"{s}, Held schaut entsetzt',sonder:'Lustiger Alltags-Gegenstand "{n}"{s}, in Szene gesetzt',klasse:'Lustige Heldenklasse "{n}"{s}, typische Pose mit Ausrüstung',held:'Lustiger Familien-Held "{n}"{s}, freundlich und heldenhaft in Pose'};
+window.fillDefaults=(quiet)=>{let n=0;const SLOTICO={kopf:'helm',schuhe:'schuh',koerper:'hose'};
+  D.cards.forEach(c=>{if(c.status==='fertig'||c.art)return;let ch=false;const d=DEFS[c.type]||{};
+    Object.entries(d).forEach(([k,v])=>{if(c[k]===undefined||c[k]===null||c[k]===''){c[k]=v;ch=true}});
+    if(c.type==='sonder'&&c.bonus===undefined&&d.ability&&c.ability===d.ability){c.bonus=2;ch=true}
+    if(c.type==='klamotte'&&!c.icon){c.icon=SLOTICO[c.slot]||'shirt';ch=true}
+    if(!c.motif){c.motif=(MOTIF[c.type]||'Lustiges Motiv "{n}"{s}').replace('{n}',c.name||'').replace('{s}',c.subtitle?' ("'+c.subtitle+'")':'');ch=true}
+    if(c.qty==null){c.qty=1;ch=true}if(!c.set){c.set=D.meta.defaultSet||'FH1';ch=true}
+    if(ch)n++});
+  if(n){dirty();render()}if(!quiet)alert(n?n+' Karten mit Standardwerten und Gemini-Motiv ergänzt (nur Ideen ohne Bild). Prompts sind jetzt in jeder Karte aktuell.':'Alle Ideen-Karten sind bereits vollständig.');return n};
 const VIEWS={
 uebersicht(){
   const tg=D.meta.targets;
@@ -63,7 +75,7 @@ karten(){
   const list=D.cards.filter(c=>(!filt.type||c.type===filt.type)&&(!filt.status||c.status===filt.status)&&(!filt.set||(c.set||'FH1')===filt.set));
   const sets=[...new Set(D.cards.map(c=>c.set||'FH1'))];
   return `<div class="row filters"><input type="search" id="q" placeholder="🔍 Karte suchen" aria-label="Karte suchen" value="${esc(filt.q)}" oninput="filt.q=this.value;search()"><select style="width:auto" onchange="filt.type=this.value;render()"><option value="">Alle Typen</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${filt.type===k?'selected':''}>${v}</option>`).join('')}</select>
-  <select style="width:auto" onchange="filt.status=this.value;render()"><option value="">Alle</option><option ${filt.status==='fertig'?'selected':''}>fertig</option><option ${filt.status==='idee'?'selected':''}>idee</option></select>${sets.length>1?`<select style="width:auto" onchange="filt.set=this.value;render()"><option value="">Alle Sets</option>${sets.map(k=>`<option ${filt.set===k?'selected':''}>${k}</option>`).join('')}</select>`:''}<span id="qcount">${list.length} Karten</span></div>
+  <select style="width:auto" onchange="filt.status=this.value;render()"><option value="">Alle</option><option ${filt.status==='fertig'?'selected':''}>fertig</option><option ${filt.status==='idee'?'selected':''}>idee</option></select>${sets.length>1?`<select style="width:auto" onchange="filt.set=this.value;render()"><option value="">Alle Sets</option>${sets.map(k=>`<option ${filt.set===k?'selected':''}>${k}</option>`).join('')}</select>`:''}<button onclick="fillDefaults()">Lücken mit Defaults füllen</button><span id="qcount">${list.length} Karten</span></div>
   <div class="grid" id="cardgrid">${list.map(tile).join('')}</div><p id="qnone" hidden>Keine Karte gefunden.</p>
   <h3>Logo &amp; Rückseiten</h3><div class="grid">${(D.meta.extras||[]).map(e=>`<div class="tile" style="--c:#281909" onclick="tab='extras';render()">${e.image?`<img src="${esc(pending[e.image]||e.image)}" alt="">`:`<div class="ph">noch kein Bild</div>`}<span class="badge ${e.image?'fertig':'idee'}">${e.image?'fertig':'idee'}</span><b>${esc(e.name)}</b><span>${esc(e.hint||'')}</span></div>`).join('')}</div>
   <details style="margin-top:1rem"><summary><b>Kartennummern</b></summary>
