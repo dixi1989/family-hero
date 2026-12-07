@@ -1645,14 +1645,15 @@
    "subtitle": "Das sagst du jedes Mal",
    "ability": "Du zockst weiter: Eine Runde aussetzen.",
    "sim": "skip",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_nurlevel.png",
    "qty": 1,
    "icon": "controller",
    "motif": "Held auf dem Sofa mit Controller in der Hand, müde Augen, Bildschirm leuchtet, Uhr zeigt tief in der Nacht, Snacks und Getränke um ihn herum",
    "idea": "i8",
    "no": 74,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/f_nurlevel.jpg"
   }
  ],
  "ideas": [
