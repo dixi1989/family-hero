@@ -1554,10 +1554,10 @@
    "type": "klamotte",
    "name": "Zu enge Jeans",
    "subtitle": "Atmen wird überbewertet",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Extrem enge Jeans, die kurz vor dem Platzen sind, Naht ächzt, Knopf springt ab",
-   "image": null,
+   "image": "cards/kl_enge_jeans.png",
    "bonus": 2,
    "slot": "koerper",
    "run": -1,
@@ -1565,7 +1565,8 @@
    "icon": "hose",
    "idea": "i149",
    "no": 53,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/kl_enge_jeans.jpg"
   },
   {
    "id": "kl_halloween",
