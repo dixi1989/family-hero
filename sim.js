@@ -18,7 +18,7 @@ function strength(p,m){
   let s=p.level+equip(p).fight+p.malus;
   const h=p.hero.sim;
   if(h==='hit3'&&Math.random()<(p.hero.simP||.5))s+=3;
-  if(h==='fight1'||(h==='reroll'&&Math.random()<.5))s+=1;
+  if(h==='fight1'||(h==='vehicle2'&&Math.random()<.5)||(h==='reroll'&&Math.random()<.5))s+=1;
   if(m&&m.tag)p.items.forEach(i=>{if(i.type==='waffe'&&i.vsTag===m.tag)s+=i.vsBonus||0});
   if(p.skipWeapons)s-=Math.max(0,equip(p).fight-0);
   return s;
@@ -58,7 +58,7 @@ function run(cards,opts){
   const drawD=()=>{if(!door.length)door=shuffle(monsters.concat(traps));return door.pop()};
   const drawT=()=>{if(!tre.length)tre=shuffle(items.slice());return tre.pop()};
   P.forEach(p=>opts.app[p.hero.id]=(opts.app[p.hero.id]||0)+1);
-  if(items.length)P.forEach(p=>{p.items.push(drawT(),drawT())});
+  if(items.length)P.forEach(p=>{for(let k=0;k<(opts.startItems||2)+(p.hero.sim==='reroll'&&Math.random()<.4?1:0);k++)p.items.push(drawT())});
   let turn=0;
   while(turn<opts.maxTurns){
     for(const p of P){
@@ -72,27 +72,27 @@ function run(cards,opts){
       const s=strength(p,m);
       if(s>ms){
         st.fight++;st.win++;win(p,m);
-      }else if(p.hero.sim==='talk8'&&ms<=8){st.talk++;if(items.length&&Math.random()<.5)p.items.push(drawT())}
+      }else if(p.hero.sim==='talk8'&&ms<=7){st.talk++;if(items.length&&Math.random()<.5)p.items.push(drawT())}
       else{
         st.fight++;
-        const eq=equip(p);let need=p.hero.sim==='run3'?3:5;
+        const eq=equip(p);let need=p.hero.sim==='run3'?3:p.hero.sim==='run4'?4:5;
         const bonus=eq.run;
         if(eq.veh&&eq.veh.id==='quad'){}
         st.run++;
         let r=p.noRun?-99:d6()+bonus;
         if(p.hero.sim==='reroll'&&r<need)r=d6()+bonus;
-        if(r>=need){st.runok++;if(p.hero.sim==='run3'&&items.length)p.items.push(drawT())}else bad(p,m);
+        if(r>=need){st.runok++;if((p.hero.sim==='run3'||(p.hero.sim==='run4'&&Math.random()<.5))&&items.length)p.items.push(drawT())}else bad(p,m);
       }
       if(m.type==='gegner'){p.malus=0;p.skipWeapons=false;p.noRun=false;p.noClothes=false}
       if(p.hero.sim==='keepitem'&&items.length&&Math.random()<.25)p.items.push(drawT());
-      if(p.level>=10)return{winner:p,turns:Math.ceil(turn/n)};
+      if(p.level>=(opts.winLevel||10))return{winner:p,turns:Math.ceil(turn/n)};
     }
   }
   return{winner:null,turns:Math.ceil(turn/n)};
   function win(p,m){
     p.level+=m.levels||1;p.wins++;
     for(let i=0;i<(m.loot||0);i++)if(items.length)p.items.push(drawT());
-    if(p.level>10)p.level=10;
+    if(p.level>(opts.winLevel||10))p.level=(opts.winLevel||10);
   }
 }
 function many(cards,opts){
