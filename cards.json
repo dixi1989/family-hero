@@ -1798,8 +1798,8 @@
    "type": "gegner",
    "name": "Die Ameisenstraße",
    "subtitle": "Sie klauen dein Picknick",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_ameisen.png",
    "qty": 1,
    "motif": "Lange Straße aus dicken bunten Comic-Ameisen, die Picknick-Sachen (Brot, Wurst, Kuchenstück) davontragen, Picknickdecke mit Korb, Menschen springen erschrocken auf, Wiese und Sonne im Hintergrund",
    "power": 5,
@@ -1810,7 +1810,8 @@
    "sim": "loseitem",
    "tag": "insekt",
    "no": 37,
-   "person": false
+   "person": false,
+   "art": "art/g_ameisen.jpg"
   },
   {
    "id": "g_knoten",
