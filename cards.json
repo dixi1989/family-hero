@@ -1780,8 +1780,8 @@
    "type": "gegner",
    "name": "Der Friseur mit Schere",
    "subtitle": "Nur die Spitzen, versprochen",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_friseur.png",
    "qty": 1,
    "motif": "Grinsender Friseur mit riesiger Schere und Kamm, am Boden Haarberge, ein erschrockenes Kind im Umhang auf dem Friseurstuhl mit schiefem Pony, Spiegel und Föhn, Haare fliegen durch die Luft",
    "power": 6,
@@ -1790,7 +1790,8 @@
    "bad": "Zu kurz abgeschnitten: Dein Kopf-Gegenstand ist weg.",
    "set": "FH1",
    "sim": "loseitem",
-   "no": 36
+   "no": 36,
+   "art": "art/g_friseur.jpg"
   },
   {
    "id": "g_ameisen",
