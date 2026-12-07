@@ -1368,17 +1368,18 @@
    "type": "waffe",
    "name": "Handpistole",
    "subtitle": "Pew, pew!",
-   "status": "idee",
+   "status": "fertig",
    "qty": 2,
    "motif": "Kleine Spielzeug-Pistole mit Soundeffekt-Wellen, bunte Lichtblitze",
-   "image": null,
+   "image": "cards/w_pew.png",
    "bonus": 2,
    "hands": 1,
    "ability": "Pew-Pew: Beim Ausspielen laut „Pew pew“ rufen!",
    "icon": "pistole",
    "idea": "i139",
    "no": 39,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/w_pew.jpg"
   },
   {
    "id": "w_banane",
