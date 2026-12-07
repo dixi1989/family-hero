@@ -1479,10 +1479,10 @@
    "type": "klamotte",
    "name": "Zu große Winterstiefel",
    "subtitle": "Papas Größe",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Riesige gefütterte Winterstiefel mit Schneematsch, viel zu groß",
-   "image": null,
+   "image": "cards/kl_winterstiefel.png",
    "bonus": 3,
    "slot": "schuhe",
    "run": -2,
@@ -1490,7 +1490,8 @@
    "icon": "schuh",
    "idea": "i145",
    "no": 49,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/kl_winterstiefel.jpg"
   },
   {
    "id": "kl_sandalen",
