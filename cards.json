@@ -1069,13 +1069,14 @@
    "subtitle": "Mia san mia!",
    "ability": "Du jubelst so laut, dass alle zuhören: Eine Runde aussetzen.",
    "motif": "Aufgeregter Opa im rot-weißen Fußball-Trikot mit Fan-Schal und Mütze springt jubelnd vom Sofa auf, Arme in der Luft, Bierkrug schwappt über, Fernseher mit Fußballspiel im Hintergrund, Chips und Konfetti fliegen, der Rest der Familie hält sich die Ohren zu",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_21132.png",
    "qty": 1,
    "idea": "i6",
    "no": 72,
    "set": "FH1",
-   "sim": "skip"
+   "sim": "skip",
+   "art": "art/f_21132.jpg"
   },
   {
    "id": "g_49181",
