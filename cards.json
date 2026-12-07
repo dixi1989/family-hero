@@ -5,13 +5,13 @@
   "heroPrompt": "Nutze das angehängte Foto für Gesicht und Frisur, freundlich und gut erkennbar.",
   "targets": {
    "held": 10,
-   "gegner": 41,
-   "waffe": 20,
-   "klamotte": 22,
-   "fahrzeug": 9,
-   "falle": 19,
-   "klasse": 14,
-   "sonder": 35
+   "gegner": 15,
+   "waffe": 14,
+   "klamotte": 10,
+   "fahrzeug": 6,
+   "falle": 10,
+   "klasse": 4,
+   "sonder": 6
   },
   "extras": [
    {
@@ -1062,6 +1062,49 @@
    "set": "FH1"
   },
   {
+   "id": "f_71401",
+   "type": "falle",
+   "name": "Furz im Auto",
+   "subtitle": "",
+   "ability": "",
+   "motif": "Papa pupst viel: Falle oder Waffe 'Stinkwolke', trifft alle am Tisch",
+   "status": "fertig",
+   "image": "cards/f_71401.png",
+   "qty": 1,
+   "idea": "i5",
+   "no": 92,
+   "set": "FH1",
+   "art": "art/f_71401.jpg"
+  },
+  {
+   "id": "f_21132",
+   "type": "falle",
+   "name": "Opas Bayern-Fieber",
+   "subtitle": "",
+   "ability": "",
+   "motif": "Opas Bayern-Fieber: Gegner oder Falle 'Der gegnerische Fanblock'",
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "idea": "i6",
+   "no": 93,
+   "set": "FH1"
+  },
+  {
+   "id": "g_49181",
+   "type": "gegner",
+   "name": "Sonnenbrand",
+   "subtitle": "",
+   "ability": "",
+   "motif": "Fiese Sonne die ihre Strahlen auf rote Menschen scheinen lässt",
+   "status": "idee",
+   "image": null,
+   "qty": 1,
+   "idea": "i11",
+   "no": 94,
+   "set": "FH1"
+  },
+  {
    "id": "g_staubsauger",
    "type": "gegner",
    "name": "Der Lego-Fresser",
@@ -1632,7 +1675,7 @@
    "text": "Omis Peace-Zeichen am Mund als Sonderkarte: Wer es auf einem Foto nachmacht, zieht eine Karte",
    "from": "Papa",
    "kind": "karte",
-   "status": "neu",
+   "status": "verworfen",
    "date": "2026-12-06"
   },
   {
@@ -1640,16 +1683,18 @@
    "text": "Papa pupst viel: Falle oder Waffe 'Stinkwolke', trifft alle am Tisch",
    "from": "Papa",
    "kind": "karte",
-   "status": "neu",
-   "date": "2026-12-06"
+   "status": "karte",
+   "date": "2026-12-06",
+   "cardId": "f_71401"
   },
   {
    "id": "i6",
    "text": "Opas Bayern-Fieber: Gegner oder Falle 'Der gegnerische Fanblock'",
    "from": "Papa",
    "kind": "karte",
-   "status": "neu",
-   "date": "2026-12-06"
+   "status": "karte",
+   "date": "2026-12-06",
+   "cardId": "f_21132"
   },
   {
    "id": "i7",
@@ -1664,9 +1709,8 @@
    "text": "Josha zockt gern: Karte 'Nur noch ein Level!' (Zug aussetzen, dafür +2 im nächsten Kampf)",
    "from": "Papa",
    "kind": "karte",
-   "status": "karte",
-   "date": "2026-12-06",
-   "cardId": "f_nurlevel"
+   "status": "neu",
+   "date": "2026-12-06"
   },
   {
    "id": "i9",
@@ -1689,8 +1733,9 @@
    "text": "Urlaub im Süden: Karte 'Südurlaub' (angelegt) und eventuell Gegner 'Sonnenbrand'",
    "from": "Papa",
    "kind": "karte",
-   "status": "neu",
-   "date": "2026-12-06"
+   "status": "karte",
+   "date": "2026-12-06",
+   "cardId": "g_49181"
   },
   {
    "id": "i101",
@@ -1853,7 +1898,7 @@
   },
   {
    "id": "i119",
-   "text": "Ausrüstungs-Plätze: 2 Hände (Waffen), 1 Schuhkarte (Füße), 1 Kopf (Kopfsachen), maximal 1 Fahrzeug pro Held.",
+   "text": "Ausrüstungs-Plätze: 2 Hände (Waffen), 2 Füße (Schuhe), 1 Kopf (Kopfsachen), maximal 1 Fahrzeug pro Held.",
    "from": "Markus",
    "kind": "regel",
    "status": "entschieden",
