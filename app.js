@@ -1,8 +1,9 @@
 const TYPES={held:'Helden',gegner:'Gegner',waffe:'Waffen',klamotte:'Klamotten',fahrzeug:'Fahrzeuge',falle:'Fallen',klasse:'Klassen',sonder:'Sonderkarten'};
-const KEY='familyHeroesData';let D,saved,tab='uebersicht',filt={type:'',status:'',set:''};
+const KEY='familyHeroesData';let D,saved,tab='uebersicht',filt={type:'',status:'',set:'',q:''},lastTab=null;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function load(){
   saved=await (await fetch('cards.json?'+Date.now())).json();saved.ideas=saved.ideas||[];
+  if(TABS[location.hash.slice(1)])tab=location.hash.slice(1);
   const l=localStorage.getItem(KEY);D=l?JSON.parse(l):JSON.parse(JSON.stringify(saved));D.ideas=D.ideas||JSON.parse(JSON.stringify(saved.ideas));
   // Alte lokale Stände mit neuen Repo-Daten auffüllen (neue Felder, neue Karten/Ideen, Meta)
   const cl=o=>JSON.parse(JSON.stringify(o));
@@ -21,13 +22,19 @@ $('#btnReset').onclick=()=>{if(confirm('Lokale Änderungen verwerfen?')){localSt
 const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',balance:'Balance-Test',extras:'Logo & Rückseiten','3d':'🧊 3D-Ansicht',druck:'Druck & Export'};
 function norm(){let mx=Math.max(0,...(D.cards||[]).map(c=>c.no||0));(D.cards||[]).forEach(c=>{if(c.icon&&window.ICONS&&!ICONS[c.icon]&&EMOJI2ICON[c.icon])c.icon=EMOJI2ICON[c.icon];if(!c.no)c.no=++mx;if(!c.set)c.set='FH1'});const m={};(D.cards||[]).forEach(c=>{m[c.id]=c;if((c.art||c.image)&&c.status!=='fertig')c.status='fertig'});(D.ideas||[]).forEach(i=>{if(i.cardId&&m[i.cardId]&&m[i.cardId].status==='fertig'&&i.status!=='karte')i.status='karte'})}
 function render(){norm();
+  const same=lastTab===tab,y=scrollY,draft=same&&$('#itext')?[$('#itext').value,$('#ikind').value]:null;
+  if(location.hash.slice(1)!==tab)history[lastTab===null?'replaceState':'pushState'](null,'','#'+tab);
+  lastTab=tab;
   $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
   $('#view').innerHTML=VIEWS[tab]();updDirty();(AFTER[tab]||(()=>{}))();hydrate();
+  document.body.classList.toggle('kids',kidsMode&&tab==='ideen');
+  if(draft&&draft[0]){$('#itext').value=draft[0];$('#ikind').value=draft[1]}
+  uxAfter(same,y);
 }
 const byType=t=>D.cards.filter(c=>c.type===t);
 const count=(t,s)=>byType(t).filter(c=>!s||c.status===s).reduce((n,c)=>n+(c.qty||1),0);
 const pending={};const imgSrc=c=>c.image?(pending[c.image]||c.image):'';
-function tile(c){return `<div class="tile" style="--c:${COL[c.type]||'#281909'}" onclick="edit('${c.id}')">${c.art?`<img data-card="${c.id}" data-sc=".4" alt="">`:c.image?`<img src="${esc(imgSrc(c))}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
+function tile(c){return `<div class="tile" data-id="${c.id}" data-q="${esc([c.name,c.subtitle,c.ability,c.bad,c.motif].filter(Boolean).join(' ').toLowerCase())}" style="--c:${COL[c.type]||'#281909'}" onclick="edit('${c.id}')">${c.art?`<img data-card="${c.id}" data-sc=".4" alt="">`:c.image?`<img src="${esc(imgSrc(c))}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
 function meta(c){const p=[];if(c.power!=null)p.push('Stärke '+c.power);if(c.bonus!=null&&c.type!=='gegner')p.push('Bonus +'+c.bonus);if(c.run)p.push('Weglaufen '+(c.run>0?'+':'')+c.run);return p.join(' · ')}
 const PERSON={held:1,gegner:1,falle:1};
 const hasPerson=c=>c.person!==undefined?c.person:!!PERSON[c.type];
@@ -47,11 +54,12 @@ uebersicht(){
 karten(){
   const list=D.cards.filter(c=>(!filt.type||c.type===filt.type)&&(!filt.status||c.status===filt.status)&&(!filt.set||(c.set||'FH1')===filt.set));
   const sets=[...new Set(D.cards.map(c=>c.set||'FH1'))];
-  return `<div class="row"><select style="width:auto" onchange="filt.type=this.value;render()"><option value="">Alle Typen</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${filt.type===k?'selected':''}>${v}</option>`).join('')}</select>
-  <select style="width:auto" onchange="filt.status=this.value;render()"><option value="">Alle</option><option ${filt.status==='fertig'?'selected':''}>fertig</option><option ${filt.status==='idee'?'selected':''}>idee</option></select>${sets.length>1?`<select style="width:auto" onchange="filt.set=this.value;render()"><option value="">Alle Sets</option>${sets.map(k=>`<option ${filt.set===k?'selected':''}>${k}</option>`).join('')}</select>`:''}<span>${list.length} Karten</span></div>
-  <div class="row"><b>Kartennummer</b> <label style="margin:0">Gesamtzahl <input type="number" style="width:5rem" placeholder="${D.cards.length}" value="${D.meta.total||''}" onchange="D.meta.total=this.value?+this.value:undefined;if(!this.value)delete D.meta.total;dirty();render()"></label> <button onclick="renum()">Neu durchnummerieren</button> <small>(leer = Anzahl aller Karten)</small></div>
+  return `<div class="row filters"><input type="search" id="q" placeholder="🔍 Karte suchen" aria-label="Karte suchen" value="${esc(filt.q)}" oninput="filt.q=this.value;search()"><select style="width:auto" onchange="filt.type=this.value;render()"><option value="">Alle Typen</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${filt.type===k?'selected':''}>${v}</option>`).join('')}</select>
+  <select style="width:auto" onchange="filt.status=this.value;render()"><option value="">Alle</option><option ${filt.status==='fertig'?'selected':''}>fertig</option><option ${filt.status==='idee'?'selected':''}>idee</option></select>${sets.length>1?`<select style="width:auto" onchange="filt.set=this.value;render()"><option value="">Alle Sets</option>${sets.map(k=>`<option ${filt.set===k?'selected':''}>${k}</option>`).join('')}</select>`:''}<span id="qcount">${list.length} Karten</span></div>
+  <div class="grid" id="cardgrid">${list.map(tile).join('')}</div><p id="qnone" hidden>Keine Karte gefunden.</p>
   <h3>Logo &amp; Rückseiten</h3><div class="grid">${(D.meta.extras||[]).map(e=>`<div class="tile" style="--c:#281909" onclick="tab='extras';render()">${e.image?`<img src="${esc(pending[e.image]||e.image)}" alt="">`:`<div class="ph">noch kein Bild</div>`}<span class="badge ${e.image?'fertig':'idee'}">${e.image?'fertig':'idee'}</span><b>${esc(e.name)}</b><span>${esc(e.hint||'')}</span></div>`).join('')}</div>
-  <h3>Karten</h3><div class="grid">${list.map(tile).join('')}</div>
+  <details style="margin-top:1rem"><summary><b>Kartennummern</b></summary>
+  <div class="row"><b>Kartennummer</b> <label style="margin:0">Gesamtzahl <input type="number" style="width:5rem" placeholder="${D.cards.length}" value="${D.meta.total||''}" onchange="D.meta.total=this.value?+this.value:undefined;if(!this.value)delete D.meta.total;dirty();render()"></label> <button onclick="renum()">Neu durchnummerieren</button> <small>(leer = Anzahl aller Karten)</small></div></details>
   <details style="margin-top:1rem"><summary><b>Sammel-Prompts &amp; Stil-Prompts</b></summary>${VIEWS.prompts()}</details>`},
 neu(){return `<h2>Neue Kartenidee</h2>`+form({type:filt.type||'waffe',status:'idee',qty:1},true)},
 prompts(){
@@ -106,7 +114,6 @@ const WHO=['Papa','Mama','Josha','Marlon','Leonie','Omi','Opa','Tante','Onkel'];
 const KINDS={karte:'Kartenidee',regel:'Regel',quatsch:'Quatsch',notiz:'Notiz',aufgabe:'Aufgabe'};
 VIEWS.ideen=()=>{
   const L=D.ideas||[];const show=L.filter(i=>ideaFilter==='alle'||(ideaFilter==='offen'?i.status==='neu':i.status===ideaFilter));
-  document.body.classList.toggle('kids',kidsMode);
   return `<h2>Ideenwerkstatt</h2><div class="box"><label>Neue Idee (darf auch Quatsch sein)</label><textarea id="itext" placeholder="Was fällt dir ein?"></textarea>
    <div>Von: ${WHO.map(w=>`<span class="chip ${w===who?'on':''}" onclick="who='${w}';localStorage.setItem('fhWho',who);render()">${w}</span>`).join('')}</div>
    <div class="row"><select id="ikind" style="width:auto">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}" ${k==='karte'?'selected':''}>${v}</option>`).join('')}</select><button class="pri" onclick="addIdea()">Idee festhalten</button>
@@ -124,7 +131,7 @@ window.mkCard=id=>{const i=D.ideas.find(x=>x.id===id);const t=$('#itype').value,
 
 window.renum=()=>{if(!confirm('Alle Karten neu durchnummerieren (Reihenfolge: Typ, dann Liste)? Die Nummern auf den Karten ändern sich dabei.'))return;const o=Object.keys(TYPES);[...D.cards].sort((a,b)=>o.indexOf(a.type)-o.indexOf(b.type)).forEach((c,i)=>c.no=i+1);dirty();render()};
 window.cp=t=>{navigator.clipboard.writeText(t).then(()=>toast('Kopiert'))};
-function toast(m){const d=document.createElement('div');d.textContent=m;d.style='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:.5rem 1rem;border-radius:8px;z-index:99';document.body.append(d);setTimeout(()=>d.remove(),1200)}
+function toast(m){const d=document.createElement('div');d.textContent=m;d.style='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:.5rem 1rem;border-radius:8px;z-index:99';d.setAttribute('role','status');($('#dlg').open?$('#dlg'):document.body).append(d);setTimeout(()=>d.remove(),1200)}
 function csv(){return 'Name;Typ;Anzahl;Datei\n'+D.cards.filter(c=>c.image).map(c=>[c.name,TYPES[c.type],c.qty||1,c.image.split('/').pop()].join(';')).join('\n')}
 async function zip(){
   if(!window.JSZip)return alert('ZIP-Bibliothek konnte nicht geladen werden.');
@@ -289,8 +296,9 @@ window.pUp=id=>{const c=D.cards.find(x=>x.id===id),t=$('#pfull');if(t)t.value=pr
 let snap=null;
 const cardChanged=()=>{if(!snap)return false;const c=D.cards.find(x=>x.id===snap.id);return !c||JSON.stringify(c)!==snap.card||(c.art&&pending[c.art])!==snap.pend};
 window.finish=id=>{if(!cardChanged()){snap=null;$('#dlg').close();return}
-  $('#dlg').innerHTML=`<h3>Änderungen speichern?</h3><p>Du hast diese Karte geändert. Soll das jetzt fest im Repo gespeichert werden?</p><div class="row"><button class="pri" onclick="finSave('${id}')">💾 Speichern</button><button onclick="finDiscard('${id}')">Verwerfen</button><button onclick="edit('${id}')">Weiter bearbeiten</button></div>`};
+  $('#dlg').innerHTML=`<div class="confirm"></div><h3>Änderungen speichern?</h3><p>Du hast diese Karte geändert. Soll das jetzt fest im Repo gespeichert werden?</p><div class="row"><button class="pri" onclick="finSave('${id}')">💾 Speichern</button><button onclick="finLater()">Später speichern</button><button onclick="finDiscard('${id}')">Verwerfen</button><button onclick="edit('${id}')">Weiter bearbeiten</button></div>`};
 window.finSave=async id=>{const ok=await saveRepo();if(ok===null){snap=null;return}if(ok){snap=null;$('#dlg').close()}else edit(id)};
+window.finLater=()=>{snap=null;$('#dlg').close()};
 window.finDiscard=id=>{const i=D.cards.findIndex(x=>x.id===id);if(i>=0&&snap){const old=JSON.parse(snap.card);if(old.art&&pending[old.art]!==snap.pend){if(snap.pend)pending[old.art]=snap.pend;else delete pending[old.art]}D.cards[i]=old}snap=null;dirty();$('#dlg').close();render()};
 window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';if(!snap||snap.id!==id||!$('#dlg').open)snap={id,card:JSON.stringify(c),pend:c.art&&pending[c.art]};
   const inp=(k,l,t='number')=>`<label>${l}<input type="${t}" value="${esc(c[k]??'')}" oninput="qe('${id}','${k}',this.value,${t==='number'})"></label>`;
@@ -309,7 +317,7 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';if(!sna
   <details><summary>Mehr</summary><label>Set (Edition, steht unten links auf der Karte)<input value="${esc(c.set||'FH1')}" maxlength="8" onchange="qe('${id}','set',this.value.trim()||'FH1')"></label>${c.type==='klamotte'?`<label>Ausrüstungsplatz<select onchange="qe('${id}','slot',this.value)">${[['kopf','Kopf'],['schuhe','Füße (Schuhwerk)'],['koerper','Körper (Pulli, Hose)']].map(([k,v])=>`<option value="${k}" ${(c.slot||'koerper')===k?'selected':''}>${v}</option>`).join('')}</select></label>`:''}<label>Typ<select onchange="qe('${id}','type',this.value);edit('${id}')">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v}</option>`).join('')}</select></label>
   <label>Status<select onchange="qe('${id}','status',this.value)"><option ${c.status==='idee'?'selected':''}>idee</option><option ${c.status==='fertig'?'selected':''}>fertig</option></select></label>
   <button type="button" onclick="delCard('${id}')">Karte löschen</button></details>
-  <div class="row"><button class="pri" onclick="finish('${id}')">Fertig</button></div></div></div>`;
+  </div></div><div class="dlgfoot"><button class="pri" onclick="finish('${id}')">Fertig</button></div>`;
   $('#dlg').showModal();hydrate()};
 $('#dlg').addEventListener('cancel',e=>{if(snap&&cardChanged()){e.preventDefault();finish(snap.id)}else snap=null});
 $('#dlg').addEventListener('close',()=>{if(tab==='karten'||tab==='druck'||tab==='uebersicht')render()});
