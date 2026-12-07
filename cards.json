@@ -1836,8 +1836,8 @@
    "type": "gegner",
    "name": "Der Stau im Urlaub",
    "subtitle": "Sind wir bald da?",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_stau.png",
    "qty": 1,
    "motif": "Endlose Autoschlange auf der Autobahn in der Hitze, hupende Autos mit genervten Familien, riesiges Stau-Monster aus Blech mit Gesicht, Koffer auf dem Dach, Hitzeflimmern, Wegweiser mit \"Strand 200 km\"",
    "power": 11,
@@ -1847,7 +1847,8 @@
    "set": "FH1",
    "sim": "skipitem",
    "no": 39,
-   "person": false
+   "person": false,
+   "art": "art/g_stau.jpg"
   },
   {
    "id": "s_taschengeld",
