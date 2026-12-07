@@ -1673,8 +1673,8 @@
    "type": "gegner",
    "name": "Der Zahnarzt-Bohrer",
    "subtitle": "Nur ein kleines bisschen piksen",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_bohrer.png",
    "qty": 1,
    "motif": "Riesiger grinsender Zahnarzt-Bohrer mit Mundschutz-Maske und Kittel, surrende Bohrerspitze, Funken, Zahnarztstuhl mit Lampe im Hintergrund, ein erschrockenes Kind mit offenem Mund, Zahn-Poster an der Wand",
    "power": 8,
@@ -1683,7 +1683,8 @@
    "bad": "Er bohrt dir die beste Waffe weg: Du verlierst einen Gegenstand.",
    "set": "FH1",
    "sim": "loseitem",
-   "no": 30
+   "no": 30,
+   "art": "art/g_bohrer.jpg"
   },
   {
    "id": "g_waschmaschine",
