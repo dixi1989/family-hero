@@ -1140,10 +1140,10 @@
    "type": "gegner",
    "name": "Der Legostein",
    "subtitle": "Er wartet auf deine Füße",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Riesiger fieser Legostein auf dem Boden, grinsendes Gesicht, versteckt im Teppich, nackter Fuß nähert sich",
-   "image": null,
+   "image": "cards/g_legostein.png",
    "power": 3,
    "bad": "Wer kein Schuhwerk trägt, hat im nächsten Kampf -5.",
    "loot": 1,
@@ -1152,7 +1152,8 @@
    "tag": "lego",
    "idea": "i126",
    "no": 21,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/g_legostein.jpg"
   },
   {
    "id": "g_hund",
