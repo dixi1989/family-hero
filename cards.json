@@ -1818,8 +1818,8 @@
    "type": "gegner",
    "name": "Der Schnürsenkel-Knoten",
    "subtitle": "Dreifach verknotet",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_knoten.png",
    "qty": 1,
    "motif": "Fieser Schnürsenkel-Knoten mit Gesicht und spitzen Zähnen, der sich um einen Sneaker wickelt, ein Kind stolpert mit rudernden Armen, aufgewirbelte Staubwolke, Flur oder Haustür im Hintergrund",
    "power": 3,
@@ -1828,7 +1828,8 @@
    "bad": "Du stolperst: Weglaufen geht nicht.",
    "set": "FH1",
    "sim": "norun",
-   "no": 38
+   "no": 38,
+   "art": "art/g_knoten.jpg"
   },
   {
    "id": "g_stau",
