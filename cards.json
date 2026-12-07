@@ -1237,10 +1237,10 @@
    "type": "gegner",
    "name": "Die Schlafräuber-Moskitos",
    "subtitle": "Bssssss im Ohr",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Riesige Moskitos mit Mini-Sirenen um ein Bett herum, müder Schläfer mit Kissen über dem Kopf",
-   "image": null,
+   "image": "cards/g_moskitos.png",
    "power": 4,
    "bad": "Du hast kaum geschlafen: Eine Runde aussetzen.",
    "loot": 1,
@@ -1249,7 +1249,8 @@
    "tag": "insekt",
    "idea": "i131",
    "no": 26,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/g_moskitos.jpg"
   },
   {
    "id": "g_schulklo",
