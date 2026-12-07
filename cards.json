@@ -5,13 +5,13 @@
   "heroPrompt": "Nutze das angehängte Foto für Gesicht und Frisur, freundlich und gut erkennbar.",
   "targets": {
    "held": 10,
-   "gegner": 15,
-   "waffe": 14,
-   "klamotte": 10,
-   "fahrzeug": 6,
-   "falle": 10,
-   "klasse": 4,
-   "sonder": 6
+   "gegner": 41,
+   "waffe": 20,
+   "klamotte": 22,
+   "fahrzeug": 9,
+   "falle": 19,
+   "klasse": 14,
+   "sonder": 35
   },
   "extras": [
    {
@@ -53,7 +53,8 @@
   "objectPrompt": "WICHTIG: Das angehängte Bild ist nur eine Stilvorlage mit mehreren Beispiel-Objekten. Übernimm daraus ausschließlich den Zeichenstil (dicke schwarze Konturen, flache Farben, Pergament-Hintergrund). Zeichne NUR das unten beschriebene Objekt, ein einziges Mal. KEINEN Helden, keine Person, keine Figur, keine Hände und keine Gegenstände aus der Vorlage. Kein Text.",
   "personPrompt": "WICHTIG: Das angehängte Bild ist nur eine Stilvorlage. Übernimm daraus ausschließlich den Zeichenstil. Zeichne genau EINE Figur passend zum unten beschriebenen Motiv als Ganzkörper-Karikatur. Nicht die Person aus der Vorlage und keine Gegenstände aus der Vorlage.",
   "promptVersion": 2,
-  "defaultSet": "FH1"
+  "defaultSet": "FH1",
+  "targetsVersion": 1
  },
  "cards": [
   {
@@ -1080,29 +1081,34 @@
    "id": "f_21132",
    "type": "falle",
    "name": "Opas Bayern-Fieber",
-   "subtitle": "",
-   "ability": "",
-   "motif": "Opas Bayern-Fieber: Gegner oder Falle 'Der gegnerische Fanblock'",
+   "subtitle": "Mia san mia!",
+   "ability": "Du jubelst so laut, dass alle zuhören: Eine Runde aussetzen.",
+   "motif": "Aufgeregter Opa im rot-weißen Fußball-Trikot mit Fan-Schal und Mütze springt jubelnd vom Sofa auf, Arme in der Luft, Bierkrug schwappt über, Fernseher mit Fußballspiel im Hintergrund, Chips und Konfetti fliegen, der Rest der Familie hält sich die Ohren zu",
    "status": "idee",
    "image": null,
    "qty": 1,
    "idea": "i6",
    "no": 93,
-   "set": "FH1"
+   "set": "FH1",
+   "sim": "skip"
   },
   {
    "id": "g_49181",
    "type": "gegner",
    "name": "Sonnenbrand",
-   "subtitle": "",
-   "ability": "",
-   "motif": "Fiese Sonne die ihre Strahlen auf rote Menschen scheinen lässt",
+   "subtitle": "Aua, nicht anfassen!",
+   "motif": "Grinsende fiese Comic-Sonne mit Sonnenbrille und glühenden Laser-Strahlen, die auf einen krebsroten Urlauber im Liegestuhl zielen, Dampf steigt von seiner roten Haut, kaputte Sonnencreme-Tube im Sand, Strandschirm in der Ecke",
    "status": "idee",
    "image": null,
    "qty": 1,
    "idea": "i11",
    "no": 94,
-   "set": "FH1"
+   "set": "FH1",
+   "power": 6,
+   "loot": 1,
+   "levels": 1,
+   "bad": "Du bist knallrot: Im nächsten Kampf -2.",
+   "sim": "malus2n"
   },
   {
    "id": "g_staubsauger",

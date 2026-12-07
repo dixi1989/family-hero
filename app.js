@@ -10,6 +10,7 @@ async function load(){
   else if(l){ // alter lokaler Stand ohne Vergleichsbasis: neue Felder, Karten und Ideen ergänzen
     for(const k in saved.meta)if(D.meta[k]===undefined)D.meta[k]=clone(saved.meta[k]);
     if((saved.meta.promptVersion||0)>(D.meta.promptVersion||0)){['objectPrompt','personPrompt','promptVersion'].forEach(k=>D.meta[k]=saved.meta[k])}
+    if((saved.meta.targetsVersion||0)>(D.meta.targetsVersion||0)){['targets','targetsVersion'].forEach(k=>D.meta[k]=saved.meta[k])}
     for(const sc of saved.cards){const lc=D.cards.find(x=>x.id===sc.id);if(!lc)D.cards.push(clone(sc));else for(const k in sc)if(lc[k]===undefined&&!(k==='image'&&lc.image===null))lc[k]=clone(sc[k])}
     for(const se of (saved.meta.extras||[]))if(!(D.meta.extras||[]).find(x=>x.id===se.id))(D.meta.extras=D.meta.extras||[]).push(clone(se));
     for(const si of saved.ideas)if(!D.ideas.find(x=>x.id===si.id))D.ideas.push(clone(si));
