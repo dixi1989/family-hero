@@ -1762,8 +1762,8 @@
    "type": "gegner",
    "name": "Der Gewitter-Donner",
    "subtitle": "Blitz und Bumm",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_gewitter.png",
    "qty": 1,
    "motif": "Dunkle Gewitterwolke mit wütendem Gesicht, Blitze wie Zacken-Arme, Donner-Schallwellen, Regen fällt auf einen Garten mit Planschbecken und Liegestühlen, Kinder rennen kreischend ins Haus, Wind weht Handtücher davon",
    "power": 9,
@@ -1772,7 +1772,8 @@
    "bad": "Du lässt vor Schreck eine Handkarte fallen: Du verlierst einen Gegenstand.",
    "set": "FH1",
    "sim": "loseitem",
-   "no": 35
+   "no": 35,
+   "art": "art/g_gewitter.jpg"
   },
   {
    "id": "g_friseur",
