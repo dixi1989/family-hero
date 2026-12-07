@@ -1691,8 +1691,8 @@
    "type": "gegner",
    "name": "Die Socken-Waschmaschine",
    "subtitle": "Wo sind die Socken hin?",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_waschmaschine.png",
    "qty": 1,
    "motif": "Große gierige Waschmaschine mit Gesicht und offener Trommel wie ein Maul, aus dem Schaum und einzelne bunte Socken fliegen, Wäscheberg davor, Waschpulver-Wolken, Kinderzimmer-Hintergrund",
    "power": 5,
@@ -1701,7 +1701,8 @@
    "bad": "Sie verschluckt dein Schuhwerk: Du verlierst dein Schuhwerk.",
    "set": "FH1",
    "sim": "loseitem",
-   "no": 31
+   "no": 31,
+   "art": "art/g_waschmaschine.jpg"
   },
   {
    "id": "g_wlan",
