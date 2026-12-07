@@ -1627,15 +1627,16 @@
    "name": "Bestie",
    "subtitle": "Beste Freundin oder bester Freund",
    "ability": "BESTE-FREUNDE-POWER: Hilfst du jemandem oder hilft dir jemand, bekommt ihr beide +1.",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/bestie.png",
    "qty": 1,
    "motif": "Beste Freundin oder bester Freund als freundlicher Held mit Freundschaftsarmband, Daumen hoch und Herz-Anstecker, lacht in die Kamera",
    "sim": "fight1",
    "color": "#3d3d8f",
    "idea": "i153",
    "no": 10,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/bestie.jpg"
   },
   {
    "id": "f_nurlevel",
