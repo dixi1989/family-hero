@@ -1744,8 +1744,8 @@
    "type": "gegner",
    "name": "Der Brennnessel-Busch",
    "subtitle": "Ohne Hose ein Fehler",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_brennnessel.png",
    "qty": 1,
    "motif": "Grimmiger grüner Brennnessel-Busch mit Gesicht und spitzen Blättern wie Fingern, rote Quaddeln-Pünktchen auf der Umgebung, ein Kind in kurzer Hose am Gartenzaun hält sich das Bein, Gartenhintergrund",
    "power": 4,
@@ -1754,7 +1754,8 @@
    "bad": "Er brennt dich: Im nächsten Kampf -2, außer du trägst eine Hose.",
    "set": "FH1",
    "sim": "malus2n",
-   "no": 34
+   "no": 34,
+   "art": "art/g_brennnessel.jpg"
   },
   {
    "id": "g_gewitter",
