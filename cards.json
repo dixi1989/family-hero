@@ -2053,12 +2053,13 @@
    "subtitle": "Klasse",
    "ability": "+2 beim Weglaufen, aber -1 im Kampf gegen Schul-Gegner.",
    "motif": "Entspannter Held mit Sonnenbrille, Schwimmreifen und Eis, Strand und Sonne im Hintergrund, Flip-Flops, Palme, sorgloses Lächeln",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/k_ferien.png",
    "qty": 2,
    "set": "FH1",
    "person": true,
-   "no": 96
+   "no": 96,
+   "art": "art/k_ferien.jpg"
   },
   {
    "id": "f_matsch",
@@ -2067,13 +2068,14 @@
    "subtitle": "Wer war das?",
    "ability": "Deine Klamotten-Boni zählen nicht, bis du eine neue Klamotte spielst.",
    "motif": "Große braune Fußspuren über den ganzen Teppich und die Wand, ein Kind mit komplett verschmutzten Klamotten und Gummistiefeln, Mama im Hintergrund mit Händen im Gesicht",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_matsch.png",
    "qty": 1,
    "set": "FH1",
    "sim": "skip",
    "person": true,
-   "no": 85
+   "no": 85,
+   "art": "art/f_matsch.jpg"
   },
   {
    "id": "f_verschlafen",
