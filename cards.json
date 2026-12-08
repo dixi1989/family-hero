@@ -2084,13 +2084,14 @@
    "subtitle": "Noch 5 Minuten …",
    "ability": "Du musst die ganze Runde warten.",
    "motif": "Held tief schlafend im Bett mit Schnarch-Zzz, Wecker liegt am Boden, Sonne scheint hell durchs Fenster, Schlafmaske, Sabberfleck am Kissen",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_verschlafen.png",
    "qty": 1,
    "set": "FH1",
    "sim": "skip",
    "person": true,
-   "no": 86
+   "no": 86,
+   "art": "art/f_verschlafen.jpg"
   },
   {
    "id": "f_standpauke",
