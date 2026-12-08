@@ -1993,12 +1993,13 @@
    "subtitle": "Gemeinsam sind wir stark",
    "ability": "Einmalig: Alle Mitspieler geben dir +1 im nächsten Kampf.",
    "motif": "Gruppe lachender Comic-Familienmitglieder (Groß und Klein) stapelt sich zu einer Pyramide, alle halten die Daumen hoch, Herzen und Sterne, Zuhause als Hintergrund",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_zusammenhalt.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 122
+   "no": 122,
+   "art": "art/s_zusammenhalt.jpg"
   },
   {
    "id": "k_bastel",
@@ -2007,12 +2008,13 @@
    "subtitle": "Klasse",
    "ability": "+3 im Kampf mit Klebe-, Tape- oder Bastelwaffe, sonst -1.",
    "motif": "Held mit Heißklebepistole, Schere und Bastelkram, Papierschnipsel und Glitzer fliegen, wilde Haare, stolzer Blick, auf dem Tisch ein halbfertiges Bastelprojekt",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/k_bastel.png",
    "qty": 2,
    "set": "FH1",
    "person": true,
-   "no": 93
+   "no": 93,
+   "art": "art/k_bastel.jpg"
   },
   {
    "id": "k_schlau",
