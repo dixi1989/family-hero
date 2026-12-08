@@ -2100,13 +2100,14 @@
    "subtitle": "Du weißt, was du getan hast",
    "ability": "Du verlierst ein Level, außer du würfelst 4 oder mehr.",
    "motif": "Wütender Elternteil mit erhobenem Zeigefinger und riesigem Sprechblasen-Gewitter, ein kleinlauter Held mit eingezogenem Kopf, Blitze und Ausrufezeichen",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_standpauke.png",
    "qty": 1,
    "set": "FH1",
    "sim": "level1",
    "person": true,
-   "no": 87
+   "no": 87,
+   "art": "art/f_standpauke.jpg"
   },
   {
    "id": "f_fernbedienung",
