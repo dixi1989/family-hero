@@ -1888,12 +1888,13 @@
    "subtitle": "Psst, nichts verraten",
    "ability": "Einmalig: Ein Gegner mit Stärke 6 oder weniger lässt dich in Ruhe.",
    "motif": "Hand reicht ein riesiges buntes Lutscher-Bonbon an ein kleines freundlich wirkendes Monster, das sofort lächelt und den Rückwärtsgang einlegt, Glitzer und Zucker-Sterne",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_bonbon.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 115
+   "no": 115,
+   "art": "art/s_bonbon.jpg"
   },
   {
    "id": "s_wunschzettel",
