@@ -1858,12 +1858,13 @@
    "subtitle": "Endlich Kohle!",
    "ability": "Einmalig: Zieh sofort 2 Karten.",
    "motif": "Strahlendes Kind hält ein Sparschwein-Schwein in die Höhe, aus dem Münzen und Scheine regnen, Glitzer, Hände greifen nach dem Geld, bunter Hintergrund",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_taschengeld.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 113
+   "no": 113,
+   "art": "art/s_taschengeld.jpg"
   },
   {
    "id": "s_mamajanein",
