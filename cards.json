@@ -1903,12 +1903,13 @@
    "subtitle": "Ich wünsche mir …",
    "ability": "Einmalig: Such dir eine Karte aus dem Ablagestapel aus und nimm sie auf die Hand.",
    "motif": "Langer Wunschzettel mit Kritzeleien und Herzchen, der aus dem Briefkasten ragt, funkelnde Sterne und eine kleine Wolke mit Wünschen darüber",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_wunschzettel.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 116
+   "no": 116,
+   "art": "art/s_wunschzettel.jpg"
   },
   {
    "id": "s_pflaster",
