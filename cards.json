@@ -2116,13 +2116,14 @@
    "subtitle": "Gib her! Nein, du!",
    "ability": "Tausche eine zufällige Handkarte mit einem Mitspieler.",
    "motif": "Zwei streitende Kinder ziehen an einer riesigen Fernbedienung, Funken fliegen, Sofakissen rutschen weg, der Fernseher zeigt Rauschen",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_fernbedienung.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
    "person": true,
-   "no": 88
+   "no": 88,
+   "art": "art/f_fernbedienung.jpg"
   },
   {
    "id": "f_hose",
@@ -2131,13 +2132,14 @@
    "subtitle": "Ratsch!",
    "ability": "Du verlierst deine Hosen-Karte.",
    "motif": "Held beugt sich nach vorn, die Hose reißt mit lautem RATSCH-Effekt am Hintern, bunte Unterhose blitzt hervor, Umstehende halten sich Augen und Mund zu, Pausenhof im Hintergrund",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/f_hose.png",
    "qty": 1,
    "set": "FH1",
    "sim": "loseitem",
    "person": true,
-   "no": 89
+   "no": 89,
+   "art": "art/f_hose.jpg"
   }
  ],
  "ideas": [
