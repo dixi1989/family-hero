@@ -36,6 +36,7 @@ function bad(p,m,deck){
   else if(e==='malus2')p.skipWeapons=true;
   else if(e==='loseitem'){if(p.hero.sim==='keepitem'&&Math.random()<.5)return;p.items.splice(Math.floor(Math.random()*p.items.length),1)}
   else if(e==='lose1lvl'){if(p.level>1)p.level--}
+  else if(e==='losevehicle'){const i=p.items.findIndex(x=>x.type==='fahrzeug');if(i>=0)p.items.splice(i,1)}
   else if(e==='lose2lvl'){p.level=Math.max(1,p.level-2)}
   else if(e==='loseclothes'){const i=p.items.findIndex(x=>x.type==='klamotte');if(i>=0)p.items.splice(i,1)}
   else if(e==='lose1lvl4'){if(d6()<4&&p.level>1)p.level--}
