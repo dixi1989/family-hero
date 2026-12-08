@@ -1978,12 +1978,13 @@
    "subtitle": "Guck mal da!",
    "ability": "Einmalig: Ein Mitspieler deiner Wahl muss den Gegner statt dir bekämpfen.",
    "motif": "Kind zeigt mit ausgestrecktem Finger in die Ferne, das Monster dreht den Kopf neugierig, im Hintergrund ein Mitspieler-Held mit großen Augen, Fragezeichen und Ausrufezeichen",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_ablenkung.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 121
+   "no": 121,
+   "art": "art/s_ablenkung.jpg"
   },
   {
    "id": "s_zusammenhalt",
