@@ -1948,12 +1948,13 @@
    "subtitle": "Alles wieder gut",
    "ability": "Einmalig: Wirf eine Fluchkarte ab, die gegen dich liegt.",
    "motif": "Lächelnde Omi mit Brille spitzt den Mund, rosa Herzen und Zauberfunken fliegen zu einem Kind mit Beule an der Stirn, Wärme-Licht, Omi-Strickjacke",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_omikuss.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 119
+   "no": 119,
+   "art": "art/s_omikuss.jpg"
   },
   {
    "id": "s_heimlichsuess",
