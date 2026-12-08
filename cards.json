@@ -1918,12 +1918,13 @@
    "subtitle": "Heile, heile Segen",
    "ability": "Einmalig: Ein Malus-Effekt gegen dich wird sofort aufgehoben.",
    "motif": "Großes buntes Dino-Pflaster mit lachendem Dino-Gesicht auf einem Knie, kleine Sternchen und Herzen, ein Kind zeigt stolz seinen Verband",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_pflaster.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 117
+   "no": 117,
+   "art": "art/s_pflaster.jpg"
   },
   {
    "id": "s_wuerfelglueck",
