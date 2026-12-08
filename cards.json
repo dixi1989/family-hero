@@ -1933,12 +1933,13 @@
    "subtitle": "Einmal geht noch",
    "ability": "Einmalig: Würfle einmal neu, auch bei einem Gegner-Effekt.",
    "motif": "Riesiger glitzernder Würfel mit einem lachenden Glücksgesicht schwebt in der Luft, Funken und Kleeblätter drumherum, Hände greifen danach",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_wuerfelglueck.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 118
+   "no": 118,
+   "art": "art/s_wuerfelglueck.jpg"
   },
   {
    "id": "s_omikuss",
