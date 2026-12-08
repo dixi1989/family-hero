@@ -1873,12 +1873,13 @@
    "subtitle": "Ausnahmsweise!",
    "ability": "Einmalig: Ein Gegner gilt als besiegt, aber ohne Beute und ohne Level.",
    "motif": "Freundliche Mama mit Daumen hoch und Heiligenschein, aus dem Himmel fallen Konfetti und ein großes „JA“ aus Buchstaben, ein überraschtes Kind mit offenem Mund",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_mamajanein.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 114
+   "no": 114,
+   "art": "art/s_mamajanein.jpg"
   },
   {
    "id": "s_bonbon",
