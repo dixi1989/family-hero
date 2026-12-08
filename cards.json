@@ -2023,12 +2023,13 @@
    "subtitle": "Klasse",
    "ability": "Einmal pro Kampf: Schau eine Karte vom Stapel an, bevor du sie ziehst.",
    "motif": "Held mit riesiger Brille und dickem Buch, Glühbirne über dem Kopf, schwebende Zahlen und Formeln, Bücherregal im Hintergrund, selbstbewusstes Grinsen",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/k_schlau.png",
    "qty": 2,
    "set": "FH1",
    "person": true,
-   "no": 94
+   "no": 94,
+   "art": "art/k_schlau.jpg"
   },
   {
    "id": "k_chaos",
@@ -2037,12 +2038,13 @@
    "subtitle": "Klasse",
    "ability": "Wenn du einen Fluch kassierst, gilt er auch für einen Mitspieler deiner Wahl.",
    "motif": "Held im Wirbelsturm aus Spielzeug, Kissen und Papierfliegern, zerzauste Haare, breites freches Grinsen, Unordnung im Kinderzimmer, Staubwolken",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/k_chaos.png",
    "qty": 2,
    "set": "FH1",
    "person": true,
-   "no": 95
+   "no": 95,
+   "art": "art/k_chaos.jpg"
   },
   {
    "id": "k_ferien",
