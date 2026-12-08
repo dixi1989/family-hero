@@ -1963,12 +1963,13 @@
    "subtitle": "Mhh, nur ein Stück",
    "ability": "Einmalig: +3 im Kampf, aber du darfst danach nicht mehr flüchten.",
    "motif": "Kind mit Schokolade im Gesicht und prallen Backen im dunklen Vorratsschrank, Taschenlampe, Süßigkeiten-Papiere am Boden, Hände voller Süßes",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/s_heimlichsuess.png",
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 120
+   "no": 120,
+   "art": "art/s_heimlichsuess.jpg"
   },
   {
    "id": "s_ablenkung",
