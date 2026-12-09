@@ -2237,8 +2237,8 @@
    "type": "gegner",
    "name": "Der Hausmeister mit Schlüsselbund",
    "subtitle": "Der Zutritt ist verboten!",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_hausmeister.png",
    "qty": 1,
    "motif": "Grimmiger Comic-Hausmeister mit Latzhose, Schnurrbart und riesigem klirrendem Schlüsselbund, der mit erhobenem Zeigefinger vor einer verschlossenen Schultür steht, Eimer und Besen, Kinder spähen aus der Ferne",
    "power": 7,
@@ -2247,7 +2247,8 @@
    "bad": "Er sperrt dich aus: Eine Runde aussetzen.",
    "set": "FH1",
    "sim": "skip",
-   "no": 45
+   "no": 45,
+   "art": "art/g_hausmeister.jpg"
   },
   {
    "id": "g_huepfburg",
