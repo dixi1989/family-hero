@@ -2146,8 +2146,8 @@
    "type": "gegner",
    "name": "Die Spinne im Badezimmer",
    "subtitle": "Kreisch! Hol Papa!",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_spinne.png",
    "qty": 1,
    "motif": "Riesige haarige Comic-Spinne mit acht Beinen und großen glänzenden Augen, die frech aus dem Abfluss der Badewanne klettert, Fliesen, Zahnbürsten fallen um, ein erschrockenes Kind im Handtuch springt auf den Klodeckel",
    "power": 4,
@@ -2157,15 +2157,16 @@
    "set": "FH1",
    "sim": "loseitem",
    "tag": "insekt",
-   "no": 40
+   "no": 40,
+   "art": "art/g_spinne.jpg"
   },
   {
    "id": "g_reifen",
    "type": "gegner",
    "name": "Der platte Fahrradreifen",
    "subtitle": "Pfffft …",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_reifen.png",
    "qty": 1,
    "motif": "Wütendes plattes Fahrrad-Rad mit Gesicht, aus dem pfeifend Luft entweicht, Flickzeug und Schraubenzieher fliegen, ein Kind mit Helm schiebt traurig sein Rad, Gehweg und Bäume im Hintergrund",
    "power": 4,
@@ -2174,7 +2175,8 @@
    "bad": "Es zischt: Du verlierst dein Fahrzeug.",
    "set": "FH1",
    "sim": "losevehicle",
-   "no": 41
+   "no": 41,
+   "art": "art/g_reifen.jpg"
   },
   {
    "id": "g_einkaufswagen",
