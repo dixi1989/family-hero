@@ -2201,8 +2201,8 @@
    "type": "gegner",
    "name": "Der Wäscheberg",
    "subtitle": "Wer räumt das weg?",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_waescheberg.png",
    "qty": 1,
    "motif": "Riesiger wackelnder Wäscheberg mit Socken und Hosen als Gliedmaßen, ein Fußgelenk-Strumpf als Arm, Wäscheklammern als Zähne, im Kinderzimmer mit Wäschekorb und Bügelbrett, ein Kind verschwindet halb darin",
    "power": 6,
@@ -2211,7 +2211,8 @@
    "bad": "Du versinkst im Berg: Du verlierst deine Körper-Klamotte.",
    "set": "FH1",
    "sim": "losepants",
-   "no": 43
+   "no": 43,
+   "art": "art/g_waescheberg.jpg"
   },
   {
    "id": "g_schultasche",
