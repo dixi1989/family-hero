@@ -2183,8 +2183,8 @@
    "type": "gegner",
    "name": "Der Einkaufswagen mit schiefem Rad",
    "subtitle": "Der will immer nach links",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_einkaufswagen.png",
    "qty": 1,
    "motif": "Außer Kontrolle geratener Einkaufswagen mit schiefem Vorderrad, voll beladen mit Klopapier, Obst und Nudeln, der frech grinsend durch einen Supermarkt-Gang schießt, Kunden springen zur Seite, Regale kippen",
    "power": 5,
@@ -2193,7 +2193,8 @@
    "bad": "Er rempelt dich um: Im nächsten Kampf -2.",
    "set": "FH1",
    "sim": "malus2n",
-   "no": 42
+   "no": 42,
+   "art": "art/g_einkaufswagen.jpg"
   },
   {
    "id": "g_waescheberg",
