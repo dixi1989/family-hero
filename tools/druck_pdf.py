@@ -14,11 +14,14 @@ TAC=2.5
 srgb=ImageCms.createProfile('sRGB');cmyk=ImageCms.getOpenProfile(ICC)
 tf=ImageCms.buildTransform(srgb,cmyk,'RGB','CMYK',renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC,flags=ImageCms.Flags.BLACKPOINTCOMPENSATION)
 tmp=os.path.join(ROOT,'.druck_tmp');os.makedirs(tmp,exist_ok=True)
-def prep(path,name):
+def prep(path,name,shrink=1.0):
     out=os.path.join(tmp,name+'.jpg')
     im=Image.open(path).convert('RGB');s=max(PXW/im.width,PXH/im.height)
     im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
     l=(im.width-PXW)//2;t=(im.height-PXH)//2;im=im.crop((l,t,l+PXW,t+PXH))
+    if shrink<1:  # Rueckseite: Zierrahmen liegt an der Schnittkante -> verkleinern, Rand in Randfarbe auffuellen
+        e=np.concatenate([np.asarray(im)[0],np.asarray(im)[-1],np.asarray(im)[:,0],np.asarray(im)[:,-1]]);bgc=tuple(int(v) for v in np.median(e,0))
+        sm=im.resize((round(PXW*shrink),round(PXH*shrink)),Image.LANCZOS);im=Image.new('RGB',(PXW,PXH),bgc);im.paste(sm,((PXW-sm.width)//2,(PXH-sm.height)//2))
     c=np.asarray(ImageCms.applyTransform(im,tf)).astype(np.float32)/255
     k=c[...,3];cmy=c[...,:3];tot=cmy.sum(-1)+k;over=tot>TAC
     f=np.where(over,np.clip((TAC-k)/np.maximum(cmy.sum(-1),1e-6),0,1),1)
@@ -38,14 +41,14 @@ args=[a for a in sys.argv[1:] if not a.startswith('--')]
 outp=args[0] if args else os.path.join(ROOT,'Family_Heroes_Druck.pdf')
 cv=canvas.Canvas(outp+'.tmp',pagesize=(PW,PH),pageCompression=1)
 cache={};maxtac=0;pages=0
-def get(path,name):
+def get(path,name,shrink=1.0):
     global maxtac
     if name not in cache:
-        cache[name],m=prep(path,name);maxtac=max(maxtac,m)
+        cache[name],m=prep(path,name,shrink);maxtac=max(maxtac,m)
     return cache[name]
 for c in cards:
     f=get(os.path.join(ROOT,'cards',c['id']+'.png'),'f_'+c['id'])
-    b=get(os.path.join(ROOT,'extras',BACK.get(c['type'],'rueck_schatz')+'.jpg'),BACK.get(c['type'],'rueck_schatz'))
+    b=get(os.path.join(ROOT,'extras',BACK.get(c['type'],'rueck_schatz')+'.jpg'),BACK.get(c['type'],'rueck_schatz'),0.9)
     for _ in range(c.get('qty',1)):
         for p in (f,b):
             cv.drawImage(p,0,0,PW,PH);cv.showPage();pages+=1
