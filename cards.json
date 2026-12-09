@@ -2255,8 +2255,8 @@
    "type": "gegner",
    "name": "Die Hüpfburg-Bestie",
    "subtitle": "Boing boing boing",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_huepfburg.png",
    "qty": 1,
    "motif": "Riesige aufgeblasene Hüpfburg als bunte Monster-Burg mit Zähnen, Türmchen als Hörnern, Kinder werden in hohem Bogen hinausgeschleudert, Luft zischt, Wiese und Gartenparty-Girlanden im Hintergrund",
    "power": 8,
@@ -2265,15 +2265,16 @@
    "bad": "Du fliegst im hohen Bogen raus: Du verlierst 1 Level.",
    "set": "FH1",
    "sim": "lose1lvl",
-   "no": 46
+   "no": 46,
+   "art": "art/g_huepfburg.jpg"
   },
   {
    "id": "g_kassenschlange",
    "type": "gegner",
    "name": "Die Kassenschlange",
    "subtitle": "Nur noch zwei Kunden vor uns",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_kassenschlange.png",
    "qty": 1,
    "motif": "Unendlich lange Schlange im Supermarkt, die sich durch die ganze Halle windet, genervte Kunden mit überladenen Wagen, eine Kassiererin mit Pieper, leere Nebenkasse mit rotem Absperrband, Uhr zeigt endlose Wartezeit",
    "power": 9,
@@ -2283,15 +2284,16 @@
    "set": "FH1",
    "sim": "skipitem",
    "person": false,
-   "no": 47
+   "no": 47,
+   "art": "art/g_kassenschlange.jpg"
   },
   {
    "id": "g_elternabend",
    "type": "gegner",
    "name": "Der Elternabend",
    "subtitle": "Ein paar Dinge, die wir besprechen müssen",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_elternabend.png",
    "qty": 1,
    "motif": "Kleine Schulbänke, an denen strenge Eltern mit verschränkten Armen sitzen, die Lehrerin am Pult mit langer Liste, Mäppchen und Notizzettel, ein schwitzendes Kind in der ersten Reihe, Schultafel mit Ausrufezeichen",
    "power": 10,
@@ -2301,15 +2303,16 @@
    "set": "FH1",
    "sim": "loseitem",
    "person": false,
-   "no": 48
+   "no": 48,
+   "art": "art/g_elternabend.jpg"
   },
   {
    "id": "g_zeugnis",
    "type": "gegner",
    "name": "Der Zeugnistag",
    "subtitle": "Versetzung gefährdet?!",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_zeugnis.png",
    "qty": 1,
    "motif": "Riesiges bedrohliches Zeugnis-Blatt mit Siegel und roten Noten als Monster, Füller als Schwert, Zensuren-Zahlen sprühen wie Funken, Eltern im Hintergrund mit besorgten Gesichtern, Kind mit zittrigen Knien",
    "power": 12,
@@ -2318,15 +2321,16 @@
    "bad": "Das Zeugnis ist da: Du verlierst 2 Level.",
    "set": "FH1",
    "sim": "lose2lvl",
-   "no": 49
+   "no": 49,
+   "art": "art/g_zeugnis.jpg"
   },
   {
    "id": "g_schluckauf",
    "type": "gegner",
    "name": "Der Schluckauf",
    "subtitle": "Hicks! Hicks!",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_schluckauf.png",
    "qty": 1,
    "motif": "Kleiner frecher Schluckauf als rundes Comic-Wesen mit Hicks-Wolken und Luftblasen, das einen Helden durchschüttelt, dessen Haare und Kragen hüpfen, ein Glas Wasser im Hintergrund, Küche mit Frühstückstisch",
    "power": 3,
@@ -2335,15 +2339,16 @@
    "bad": "Du hickst dich um: Im nächsten Kampf -2.",
    "set": "FH1",
    "sim": "malus2n",
-   "no": 50
+   "no": 50,
+   "art": "art/g_schluckauf.jpg"
   },
   {
    "id": "g_verwandtschaft",
    "type": "gegner",
    "name": "Das Weihnachtsessen mit der ganzen Verwandtschaft",
    "subtitle": "Du bist aber groß geworden!",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_verwandtschaft.png",
    "qty": 1,
    "motif": "Riesiger Weihnachtstisch voller Braten, Klöße und Plätzchen, an dem lauter Verwandte (Tanten mit Kneif-Fingern, Onkel mit Bart, Oma mit Strickpulli) lachend auf ein erschrockenes Kind einreden, Lichterkette und Tannenbaum, Kerzen",
    "power": 13,
@@ -2353,7 +2358,8 @@
    "set": "FH1",
    "sim": "lose1lvl",
    "person": false,
-   "no": 51
+   "no": 51,
+   "art": "art/g_verwandtschaft.jpg"
   }
  ],
  "ideas": [
