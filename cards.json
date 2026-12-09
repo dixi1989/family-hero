@@ -2219,8 +2219,8 @@
    "type": "gegner",
    "name": "Die 20-kg-Schultasche",
    "subtitle": "Hat jemand Steine reingetan?",
-   "status": "idee",
-   "image": null,
+   "status": "fertig",
+   "image": "cards/g_schultasche.png",
    "qty": 1,
    "motif": "Gigantische prall gefüllte Schultasche mit Gesicht, Reißverschluss als gezacktes Maul, aus dem Bücher, Hefte, Federmäppchen und ein Apfel quellen, ein winziges Kind ist unter dem Riemen gebeugt, Schulhof im Hintergrund",
    "power": 7,
@@ -2229,7 +2229,8 @@
    "bad": "Du schleppst schwer: Im nächsten Kampf -3.",
    "set": "FH1",
    "sim": "malus3",
-   "no": 44
+   "no": 44,
+   "art": "art/g_schultasche.jpg"
   },
   {
    "id": "g_hausmeister",
