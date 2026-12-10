@@ -155,3 +155,5 @@ dialog{padding:0 1rem 1rem;overscroll-behavior:contain;max-height:92vh;max-heigh
 .state{font-size:.72rem;color:#fff;border-radius:8px;padding:0 .4rem;background:#8a5a00}.state.neu{background:var(--green)}.state.gelöscht{background:var(--red)}
 .diffrow{font-size:.85rem;margin-top:.3rem;overflow-wrap:anywhere}.diffrow small{display:block;opacity:.65}
 .diffrow del{background:#ffdada}.diffrow ins{background:#d6f5cf;text-decoration:none}
+
+.grp{margin:0 0 1.2rem}.grph{margin:.2rem 0 .6rem;padding-bottom:.25rem;border-bottom:3px solid}.grph small{font-weight:400;color:#6b5a48;font-size:.7em;margin-left:.4rem}

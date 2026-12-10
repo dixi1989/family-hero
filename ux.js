@@ -63,6 +63,7 @@ dlg.addEventListener('touchend',e=>{
 window.search=()=>{
   const q=filt.q.trim().toLowerCase();let n=0;
   document.querySelectorAll('#cardgrid .tile').forEach(t=>{t.hidden=!!q&&!t.dataset.q.includes(q);if(!t.hidden)n++});
+  document.querySelectorAll('#cardgrid .grp').forEach(g=>{g.hidden=!g.querySelector('.tile:not([hidden])')});
   if($('#qcount'))$('#qcount').textContent=n+' Karten';if($('#qnone'))$('#qnone').hidden=n>0;
 };
 
