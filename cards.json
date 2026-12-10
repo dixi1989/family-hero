@@ -2580,13 +2580,15 @@
    "name": "Tretroller",
    "subtitle": "Flott durch die Gegend",
    "ability": "+1 im Kampf, +1 beim Weglaufen.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Knallbunter Tretroller mit Klingel, Held tritt ab und winkt, flatternder Schal, Funken am Hinterrad, Gartenweg mit Blumenbeeten",
    "set": "FH1",
    "bonus": 1,
    "run": 1,
-   "no": 98
+   "no": 98,
+   "art": "art/v_roller.jpg",
+   "image": "cards/v_roller.png"
   },
   {
    "id": "v_bagger",
@@ -2594,13 +2596,15 @@
    "name": "Sandkasten-Bagger",
    "subtitle": "Baggert alles weg",
    "ability": "+2 im Kampf, aber -1 beim Weglaufen.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Gelber Spielzeug-Bagger mit Schaufel voller Sand, der Held wackelt hinterm Hebel, Sandfontäne und Förmchen fliegen, Sandkasten und Schaukel im Hintergrund",
    "set": "FH1",
    "bonus": 2,
    "run": -1,
-   "no": 99
+   "no": 99,
+   "art": "art/v_bagger.jpg",
+   "image": "cards/v_bagger.png"
   },
   {
    "id": "f_ichmuss",
