@@ -2467,13 +2467,15 @@
    "name": "Gummistiefel",
    "subtitle": "Pfützen? Immer rein!",
    "ability": "+2 im Kampf. Matsch in der Wohnung kann dich nicht treffen.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Zwei gelbe Gummistiefel mit Froschaugen, mitten in einer riesigen Pfütze, hoher Wasserspritzer, Regentropfen und Schlamm",
    "set": "FH1",
    "bonus": 2,
    "slot": "schuhe",
-   "no": 85
+   "no": 85,
+   "art": "art/kl_gummistiefel.jpg",
+   "image": "cards/kl_gummistiefel.png"
   },
   {
    "id": "kl_hasenohren",
@@ -2481,14 +2483,16 @@
    "name": "Hausschuhe mit Hasenohren",
    "subtitle": "Man hört sie nicht kommen",
    "ability": "+1 beim Weglaufen.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Flauschige Hausschuhe mit langen Hasenohren, ein Ohr hängt schlapp herunter, Flusen und Stern-Glitzer, Wohnzimmerteppich im Hintergrund",
    "set": "FH1",
    "bonus": 0,
    "slot": "schuhe",
    "run": 1,
-   "no": 86
+   "no": 86,
+   "art": "art/kl_hasenohren.jpg",
+   "image": "cards/kl_hasenohren.png"
   },
   {
    "id": "kl_dino",
