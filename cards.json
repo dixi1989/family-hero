@@ -2612,13 +2612,15 @@
    "name": "Ich muss ganz dringend!",
    "subtitle": "Ausgerechnet jetzt",
    "ability": "Mitten im Kampf: Du rennst aufs Klo und lässt eine Ausrüstungskarte liegen. Wirf eine ab.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Held rennt mit verkniffenem Gesicht und überkreuzten Beinen über den Flur, Schweißtropfen und Tempo-Linien, im Hintergrund eine Tür mit WC-Schild, die Ausrüstung fliegt davon",
    "set": "FH1",
    "sim": "loseitem",
    "person": true,
-   "no": 117
+   "no": 117,
+   "art": "art/f_ichmuss.jpg",
+   "image": "cards/f_ichmuss.png"
   },
   {
    "id": "f_akku",
@@ -2626,13 +2628,15 @@
    "name": "Akku leer",
    "subtitle": "Und das Ladekabel ist weg",
    "ability": "Im nächsten Kampf: -2.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Held starrt entsetzt auf ein dunkles Handy mit leerer Akku-Anzeige, ein trauriges Batterie-Symbol schwebt darüber, Steckdosen und Kabelsalat überall, Chaos im Wohnzimmer",
    "set": "FH1",
    "sim": "malus2n",
    "person": true,
-   "no": 118
+   "no": 118,
+   "art": "art/f_akku.jpg",
+   "image": "cards/f_akku.png"
   },
   {
    "id": "k_zocker",
