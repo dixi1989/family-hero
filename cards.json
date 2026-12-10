@@ -2500,13 +2500,15 @@
    "name": "Dino-Schlafanzug",
    "subtitle": "Grrr, ich bin müde",
    "ability": "+1 im Kampf. Verschlafen kann dir nichts anhaben.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Grüner Kuschel-Schlafanzug mit Dino-Rückenzacken und Schwanz, Gähnen-Wolke, Mond und Sterne, Kuscheltier daneben",
    "set": "FH1",
    "bonus": 1,
    "slot": "koerper",
-   "no": 87
+   "no": 87,
+   "art": "art/kl_dino.jpg",
+   "image": "cards/kl_dino.png"
   },
   {
    "id": "kl_pappe",
@@ -2514,13 +2516,15 @@
    "name": "Pappkarton-Rüstung",
    "subtitle": "Hält fast jeden Hieb aus",
    "ability": "+3 im Kampf. Verlierst du den Kampf, ist sie hin.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Selbstgebaute Ritterrüstung aus Pappkarton mit Klebeband und Edding-Nieten, ein Eselsohr hängt ab, Klebestreifen und Pappschnipsel fliegen, Bastelzimmer-Hintergrund",
    "set": "FH1",
    "bonus": 3,
    "slot": "koerper",
-   "no": 88
+   "no": 88,
+   "art": "art/kl_pappe.jpg",
+   "image": "cards/kl_pappe.png"
   },
   {
    "id": "kl_fluegel",
