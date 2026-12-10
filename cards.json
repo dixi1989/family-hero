@@ -220,7 +220,7 @@
    "color": "#a57823",
    "icon": "",
    "art": "art/uromi.png",
-   "no": 109,
+   "no": 129,
    "set": "FH1"
   },
   {
@@ -442,7 +442,7 @@
    "qty": 1,
    "motif": "Kapuzenpulli mit Klötzchen-Muster",
    "art": "art/pulli.jpg",
-   "no": 66,
+   "no": 68,
    "icon": "shirt",
    "slot": "koerper",
    "set": "FH1"
@@ -459,7 +459,7 @@
    "qty": 1,
    "motif": "Löchrige Jeans mit bunten Flicken",
    "art": "art/jeans.jpg",
-   "no": 67,
+   "no": 69,
    "icon": "hose",
    "slot": "koerper",
    "set": "FH1"
@@ -477,7 +477,7 @@
    "qty": 1,
    "motif": "Einsame Wollmütze, traurig, im Rampenlicht",
    "art": "art/muetze.jpg",
-   "no": 68,
+   "no": 70,
    "icon": "muetze",
    "slot": "kopf",
    "set": "FH1"
@@ -495,7 +495,7 @@
    "qty": 1,
    "motif": "Verbeulter, geflickter Kleinwagen mit mehrfarbigen Türen",
    "art": "art/kleinwagen.jpg",
-   "no": 79,
+   "no": 91,
    "icon": "auto",
    "set": "FH1"
   },
@@ -512,7 +512,7 @@
    "qty": 1,
    "motif": "Grün-gelber kleiner Geländewagen mit Ladefläche",
    "art": "art/gator.jpg",
-   "no": 80,
+   "no": 92,
    "icon": "auto",
    "set": "FH1"
   },
@@ -529,7 +529,7 @@
    "qty": 1,
    "motif": "Alter grüner Traktor",
    "art": "art/traktor.jpg",
-   "no": 81,
+   "no": 93,
    "icon": "traktor",
    "set": "FH1"
   },
@@ -546,7 +546,7 @@
    "qty": 1,
    "motif": "Viel zu schnelles Elektro-Quad mit Rauchwolken",
    "art": "art/quad.jpg",
-   "no": 82,
+   "no": 94,
    "icon": "motorrad",
    "set": "FH1"
   },
@@ -562,7 +562,7 @@
    "qty": 1,
    "motif": "Kind mit roten Punkten, Fieberthermometer, Taschentuchberg",
    "art": "art/f_hmf.jpg",
-   "no": 85,
+   "no": 100,
    "set": "FH1"
   },
   {
@@ -577,7 +577,7 @@
    "qty": 1,
    "motif": "Riesiger Berg Hausaufgabenhefte, schwankend",
    "art": "art/f_hausaufgaben.jpg",
-   "no": 86,
+   "no": 101,
    "icon": "warnung",
    "set": "FH1"
   },
@@ -593,7 +593,7 @@
    "qty": 1,
    "motif": "Müder Bürostuhl um Mitternacht, Kaffeetassenberg",
    "art": "art/f_ueberstunden.jpg",
-   "no": 87,
+   "no": 102,
    "set": "FH1"
   },
   {
@@ -608,7 +608,7 @@
    "qty": 1,
    "motif": "Verschlossene Kita-Tür mit Schild, Kinder fliegen heraus",
    "art": "art/f_paedtag.jpg",
-   "no": 88,
+   "no": 103,
    "set": "FH1"
   },
   {
@@ -622,7 +622,7 @@
    "qty": 1,
    "motif": "Zombie-Held mit Kaffeetasse und Augenringen",
    "art": "art/k_uebernaechtigt.jpg",
-   "no": 102,
+   "no": 119,
    "icon": "schlaf",
    "set": "FH1"
   },
@@ -637,7 +637,7 @@
    "qty": 1,
    "motif": "Held im Trainingsanzug mit Pokal, Stirnband",
    "art": "art/k_sportlich.jpg",
-   "no": 103,
+   "no": 120,
    "set": "FH1"
   },
   {
@@ -652,7 +652,7 @@
    "motif": "Satter Held mit Kugelbauch und Tellerstapel",
    "person": true,
    "art": "art/k_vollgefressen.jpg",
-   "no": 104,
+   "no": 121,
    "set": "FH1"
   },
   {
@@ -666,7 +666,7 @@
    "qty": 1,
    "motif": "Kopfhörer mit Musiknoten, Gegner schnarcht",
    "art": "art/s_hoerbuch.jpg",
-   "no": 110,
+   "no": 130,
    "icon": "kopfhoerer",
    "set": "FH1"
   },
@@ -681,7 +681,7 @@
    "qty": 1,
    "motif": "Strandliege, Sonnenschirm, Koffer, Palmen",
    "art": "art/s_suedurlaub.jpg",
-   "no": 111,
+   "no": 131,
    "set": "FH1"
   },
   {
@@ -695,7 +695,7 @@
    "qty": 1,
    "motif": "Aufblasbares Krokodil im Gartenpool, Wasserfontäne",
    "art": "art/s_pool.jpg",
-   "no": 112,
+   "no": 132,
    "icon": "welle",
    "set": "FH1"
   },
@@ -713,7 +713,7 @@
    "idea": "i101",
    "person": false,
    "art": "art/f_laugenstange.jpg",
-   "no": 89,
+   "no": 104,
    "icon": "warnung",
    "set": "FH1"
   },
@@ -730,7 +730,7 @@
    "motif": "Grüner, klebriger Popel am Pulloverärmel, der Fäden zieht, alle schauen angeekelt",
    "idea": "i102",
    "art": "art/f_popel.jpg",
-   "no": 90,
+   "no": 105,
    "set": "FH1"
   },
   {
@@ -746,7 +746,7 @@
    "motif": "Fußball fliegt gegen einen Helden, der sich mit schmerzverzerrtem Gesicht und Sternchen um den Kopf zusammenkrümmt, lustiger Cartoon, harmlos",
    "idea": "i103",
    "art": "art/f_ball.jpg",
-   "no": 91,
+   "no": 106,
    "icon": "ball",
    "set": "FH1"
   },
@@ -782,7 +782,7 @@
    "idea": "i105",
    "bonus": 2,
    "art": "art/s_kaubonbons.jpg",
-   "no": 113,
+   "no": 133,
    "icon": "bonbon",
    "set": "FH1"
   },
@@ -799,7 +799,7 @@
    "motif": "Kalte Colaflasche ohne Markenzeichen, Kohlensäureblasen sprudeln, Held jubelt und hat Superkräfte-Funken, Eltern im Hintergrund nicken widerwillig",
    "idea": "i106",
    "art": "art/s_cola.jpg",
-   "no": 114,
+   "no": 134,
    "icon": "getraenk",
    "set": "FH1"
   },
@@ -816,7 +816,7 @@
    "motif": "Kleine Kinderflasche mit braunem Saft ohne Markenzeichen, Strohhalm, Heiligenschein und ein 'zuckerfrei'-Herzchen, Held trinkt brav",
    "idea": "i107",
    "art": "art/s_kindercola.jpg",
-   "no": 115,
+   "no": 135,
    "icon": "getraenk",
    "set": "FH1"
   },
@@ -832,7 +832,7 @@
    "motif": "Straße mit rot-weißer Absperrung, Umleitungsschild und Baustellenlicht, ein Fahrzeug mit Held steht ratlos davor",
    "idea": "i108",
    "art": "art/f_strasse.jpg",
-   "no": 92,
+   "no": 107,
    "icon": "warnung",
    "set": "FH1"
   },
@@ -849,7 +849,7 @@
    "motif": "Blech mit dampfenden Pizzaschnecken, Käse zieht Fäden, ein Held strahlt und hat Superkraft-Funken um sich",
    "idea": "i109",
    "art": "art/s_pizzaschnecken.jpg",
-   "no": 116,
+   "no": 136,
    "icon": "pizza",
    "set": "FH1"
   },
@@ -866,7 +866,7 @@
    "motif": "Riesiger Brokkoli mit grimmigem Gesicht auf einem Teller, ein Held schaut angewidert und hält sich die Nase zu",
    "idea": "i110",
    "art": "art/s_brokkoli.jpg",
-   "no": 117,
+   "no": 137,
    "icon": "brokkoli",
    "set": "FH1"
   },
@@ -883,7 +883,7 @@
    "motif": "Riesige violette Aubergine mit fieser Grimasse auf einem Teller, ein Held schüttelt sich angewidert",
    "idea": "i111",
    "art": "art/s_aubergine.jpg",
-   "no": 118,
+   "no": 138,
    "icon": "aubergine",
    "set": "FH1"
   },
@@ -900,7 +900,7 @@
    "motif": "Ganzer Fisch mit Glubschaugen auf einem Teller, riecht grün, ein Held hält sich die Nase zu",
    "idea": "i111",
    "art": "art/s_fisch.jpg",
-   "no": 119,
+   "no": 139,
    "icon": "fisch",
    "set": "FH1"
   },
@@ -917,7 +917,7 @@
    "motif": "Riesiger Löffel mit giftgrüner, blubbernder Medizin, ein Held verzieht das ganze Gesicht",
    "idea": "i112",
    "art": "art/s_medikament.jpg",
-   "no": 120,
+   "no": 140,
    "icon": "pille",
    "set": "FH1"
   },
@@ -935,7 +935,7 @@
    "idea": "i113",
    "person": false,
    "art": "art/f_waesche.jpg",
-   "no": 93,
+   "no": 108,
    "icon": "haufen",
    "set": "FH1"
   },
@@ -952,7 +952,7 @@
    "motif": "Weiße Unterhose mit dicker brauner Bremsspur an einer Wäscheleine, Fliegen drumherum, Held hält sich die Nase zu",
    "idea": "i115",
    "art": "art/k_unterhose.jpg",
-   "no": 69,
+   "no": 71,
    "icon": "hose",
    "slot": "koerper",
    "set": "FH1"
@@ -971,7 +971,7 @@
    "motif": "Held cool auf einem Skateboard, Knie wackeln, Helm schief",
    "idea": "i117",
    "art": "art/v_skateboard.jpg",
-   "no": 83,
+   "no": 95,
    "icon": "skateboard",
    "set": "FH1"
   },
@@ -989,7 +989,7 @@
    "motif": "Held springt mit einem BMX-Rad über eine Rampe, Staub und Grinsen",
    "idea": "i117",
    "art": "art/v_bmx.jpg",
-   "no": 84,
+   "no": 96,
    "icon": "fahrrad",
    "set": "FH1"
   },
@@ -1005,7 +1005,7 @@
    "motif": "Held mit einem dritten Arm, der aus dem Rücken wächst und eine zusätzliche Waffe hält, Held guckt überrascht",
    "idea": "i120",
    "art": "art/s_dritte_hand.jpg",
-   "no": 121,
+   "no": 141,
    "set": "FH1"
   },
   {
@@ -1074,7 +1074,7 @@
    "image": "cards/f_21132.png",
    "qty": 1,
    "idea": "i6",
-   "no": 94,
+   "no": 109,
    "set": "FH1",
    "sim": "skip",
    "art": "art/f_21132.jpg"
@@ -1324,7 +1324,7 @@
    "sim": "norun",
    "icon": "wolke",
    "idea": "i135",
-   "no": 95,
+   "no": 110,
    "set": "FH1",
    "art": "art/f_pups.jpg"
   },
@@ -1340,7 +1340,7 @@
    "ability": "Einmalig: Wirf im Kampf eine Münze. Kopf: Das Monster tradet mit dir, der Kampf ist vorbei und du ziehst eine Schatzkarte. Zahl: Du tradest schlecht, lege eine Karte ab.",
    "icon": "muenze",
    "idea": "i136",
-   "no": 122,
+   "no": 142,
    "set": "FH1",
    "art": "art/s_tcg.jpg"
   },
@@ -1357,7 +1357,7 @@
    "bonus": 2,
    "icon": "apfel",
    "idea": "i137",
-   "no": 123,
+   "no": 143,
    "set": "FH1",
    "art": "art/s_obstsalat.jpg"
   },
@@ -1373,7 +1373,7 @@
    "ability": "Einmalig: Du bist gegen die nächste Falle immun. Würfle: Bei einer 1 hat der Chip dich verraten, zeige allen deine Handkarten.",
    "icon": "wuerfel",
    "idea": "i138",
-   "no": 124,
+   "no": 144,
    "set": "FH1",
    "art": "art/s_impfung.jpg"
   },
@@ -1484,7 +1484,7 @@
    "noGuard": true,
    "icon": "schuh",
    "idea": "i144",
-   "no": 70,
+   "no": 72,
    "set": "FH1",
    "art": "art/kl_fussnaegel.jpg"
   },
@@ -1503,7 +1503,7 @@
    "ability": "+3 im Kampf, aber -2 beim Weglaufen.",
    "icon": "schuh",
    "idea": "i145",
-   "no": 71,
+   "no": 73,
    "set": "FH1",
    "art": "art/kl_winterstiefel.jpg"
   },
@@ -1521,7 +1521,7 @@
    "ability": "Mode-Verbrechen: Wirf vor dem Kampf eine Münze. Kopf: +2 extra. Zahl: -1.",
    "icon": "muenze",
    "idea": "i146",
-   "no": 72,
+   "no": 74,
    "set": "FH1",
    "art": "art/kl_sandalen.jpg"
   },
@@ -1540,7 +1540,7 @@
    "ability": "+2 im Kampf, +1 beim Weglaufen.",
    "icon": "schuh",
    "idea": "i147",
-   "no": 73,
+   "no": 75,
    "set": "FH1",
    "art": "art/kl_sneaker.jpg"
   },
@@ -1559,7 +1559,7 @@
    "ability": "Superschnell, aber superpeinlich: +2 beim Weglaufen.",
    "icon": "hose",
    "idea": "i148",
-   "no": 74,
+   "no": 76,
    "set": "FH1",
    "art": "art/kl_speedo.jpg"
   },
@@ -1578,7 +1578,7 @@
    "ability": "+2 im Kampf, -1 beim Weglaufen.",
    "icon": "hose",
    "idea": "i149",
-   "no": 75,
+   "no": 77,
    "set": "FH1",
    "art": "art/kl_enge_jeans.jpg"
   },
@@ -1596,7 +1596,7 @@
    "ability": "Schreckgesicht: Würfle vor dem Kampf. Bei einer 6 flieht der Gegner, keine Beute.",
    "icon": "wuerfel",
    "idea": "i150",
-   "no": 76,
+   "no": 78,
    "set": "FH1",
    "art": "art/kl_halloween.jpg"
   },
@@ -1613,7 +1613,7 @@
    "slot": "kopf",
    "icon": "muetze",
    "idea": "i151",
-   "no": 77,
+   "no": 79,
    "set": "FH1",
    "art": "art/kl_cap.jpg"
   },
@@ -1631,7 +1631,7 @@
    "ability": "Einmal pro Spiel: Ignoriere eine Falle.",
    "icon": "helm",
    "idea": "i152",
-   "no": 78,
+   "no": 80,
    "set": "FH1",
    "art": "art/kl_fahrradhelm.jpg"
   },
@@ -1665,7 +1665,7 @@
    "icon": "controller",
    "motif": "Held auf dem Sofa mit Controller in der Hand, müde Augen, Bildschirm leuchtet, Uhr zeigt tief in der Nacht, Snacks und Getränke um ihn herum",
    "idea": "i8",
-   "no": 96,
+   "no": 111,
    "set": "FH1",
    "art": "art/f_nurlevel.jpg"
   },
@@ -1703,7 +1703,8 @@
    "set": "FH1",
    "sim": "loseshoe",
    "no": 31,
-   "art": "art/g_waschmaschine.jpg"
+   "art": "art/g_waschmaschine.jpg",
+   "tag": "haushalt"
   },
   {
    "id": "g_wlan",
@@ -1863,7 +1864,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 125,
+   "no": 145,
    "art": "art/s_taschengeld.jpg"
   },
   {
@@ -1878,7 +1879,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 126,
+   "no": 146,
    "art": "art/s_mamajanein.jpg"
   },
   {
@@ -1893,7 +1894,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 127,
+   "no": 147,
    "art": "art/s_bonbon.jpg"
   },
   {
@@ -1908,7 +1909,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 128,
+   "no": 148,
    "art": "art/s_wunschzettel.jpg"
   },
   {
@@ -1923,7 +1924,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 129,
+   "no": 149,
    "art": "art/s_pflaster.jpg"
   },
   {
@@ -1938,7 +1939,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 130,
+   "no": 150,
    "art": "art/s_wuerfelglueck.jpg"
   },
   {
@@ -1953,7 +1954,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 131,
+   "no": 151,
    "art": "art/s_omikuss.jpg"
   },
   {
@@ -1968,7 +1969,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 132,
+   "no": 152,
    "art": "art/s_heimlichsuess.jpg"
   },
   {
@@ -1983,7 +1984,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 133,
+   "no": 153,
    "art": "art/s_ablenkung.jpg"
   },
   {
@@ -1998,7 +1999,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 134,
+   "no": 154,
    "art": "art/s_zusammenhalt.jpg"
   },
   {
@@ -2013,7 +2014,7 @@
    "qty": 2,
    "set": "FH1",
    "person": true,
-   "no": 105,
+   "no": 122,
    "art": "art/k_bastel.jpg"
   },
   {
@@ -2028,7 +2029,7 @@
    "qty": 2,
    "set": "FH1",
    "person": true,
-   "no": 106,
+   "no": 123,
    "art": "art/k_schlau.jpg"
   },
   {
@@ -2043,7 +2044,7 @@
    "qty": 2,
    "set": "FH1",
    "person": true,
-   "no": 107,
+   "no": 124,
    "art": "art/k_chaos.jpg"
   },
   {
@@ -2058,7 +2059,7 @@
    "qty": 2,
    "set": "FH1",
    "person": true,
-   "no": 108,
+   "no": 125,
    "art": "art/k_ferien.jpg"
   },
   {
@@ -2074,7 +2075,7 @@
    "set": "FH1",
    "sim": "skip",
    "person": true,
-   "no": 97,
+   "no": 112,
    "art": "art/f_matsch.jpg"
   },
   {
@@ -2090,7 +2091,7 @@
    "set": "FH1",
    "sim": "skip",
    "person": true,
-   "no": 98,
+   "no": 113,
    "art": "art/f_verschlafen.jpg"
   },
   {
@@ -2106,7 +2107,7 @@
    "set": "FH1",
    "sim": "level1",
    "person": true,
-   "no": 99,
+   "no": 114,
    "art": "art/f_standpauke.jpg"
   },
   {
@@ -2122,7 +2123,7 @@
    "set": "FH1",
    "sim": "none",
    "person": true,
-   "no": 100,
+   "no": 115,
    "art": "art/f_fernbedienung.jpg"
   },
   {
@@ -2138,7 +2139,7 @@
    "set": "FH1",
    "sim": "loseitem",
    "person": true,
-   "no": 101,
+   "no": 116,
    "art": "art/f_hose.jpg"
   },
   {
@@ -2212,7 +2213,8 @@
    "set": "FH1",
    "sim": "losepants",
    "no": 43,
-   "art": "art/g_waescheberg.jpg"
+   "art": "art/g_waescheberg.jpg",
+   "tag": "haushalt"
   },
   {
    "id": "g_schultasche",
@@ -2360,41 +2362,301 @@
    "person": false,
    "no": 51,
    "art": "art/g_verwandtschaft.jpg"
+  },
+  {
+   "id": "w_kochloeffel",
+   "type": "waffe",
+   "name": "Omis Kochlöffel",
+   "subtitle": "Gefürchtet in jeder Küche",
+   "ability": "+3 im Kampf. Gegen Wäscheberg und Socken-Waschmaschine: +2 extra.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Riesiger alter Holzkochlöffel mit Soßenspritzern, wird wie ein Schwert hochgehalten, Dampfwolken und Funken drumherum, im Hintergrund eine Küche mit blubbernden Töpfen",
+   "set": "FH1",
+   "bonus": 3,
+   "hands": 1,
+   "vsTag": "haushalt",
+   "vsBonus": 2,
+   "no": 66
+  },
+  {
+   "id": "w_poolnudel",
+   "type": "waffe",
+   "name": "Poolnudel",
+   "subtitle": "Zweihändig und wackelig",
+   "ability": "+4 im Kampf. Würfelst du beim Weglaufen eine 1, ist sie weg.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Überlange knallbunte Poolnudel, die wie eine biegsame Riesenpeitsche durch die Luft schwingt, Wassertropfen und Wellen-Linien, im Hintergrund ein Garten-Pool mit Sonnenschein",
+   "set": "FH1",
+   "bonus": 4,
+   "hands": 2,
+   "no": 67
+  },
+  {
+   "id": "kl_schnorchel",
+   "type": "klamotte",
+   "name": "Schwimmbrille mit Schnorchel",
+   "subtitle": "Sieht man nichts, hört man nichts",
+   "ability": "+2 im Kampf.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Große Schwimmbrille mit Schnorchel, beschlagen, Wassertropfen und kleine Luftblasen, um sie herum Pool-Spritzer und Glitzer",
+   "set": "FH1",
+   "bonus": 2,
+   "slot": "kopf",
+   "no": 81
+  },
+  {
+   "id": "kl_alu",
+   "type": "klamotte",
+   "name": "Alufolien-Hut",
+   "subtitle": "Gegen komische Strahlen",
+   "ability": "+3 im Kampf. Gegen Akku leer bist du geschützt.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Zerknitterter, glänzender Hut aus Alufolie, spiegelt das Licht, kleine Blitze prallen daran ab, albern schief auf einem Küchenstuhl",
+   "set": "FH1",
+   "bonus": 3,
+   "slot": "kopf",
+   "no": 82
+  },
+  {
+   "id": "kl_kochmuetze",
+   "type": "klamotte",
+   "name": "Kochmütze",
+   "subtitle": "Heute gibt es Chaos",
+   "ability": "+2 im Kampf.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Hohe weiße Kochmütze mit Mehlstaub und einem Soßenfleck, Mehlwolke um sie herum, Schneebesen und Löffel als Deko",
+   "set": "FH1",
+   "bonus": 2,
+   "slot": "kopf",
+   "no": 83
+  },
+  {
+   "id": "kl_flipflops",
+   "type": "klamotte",
+   "name": "Flip-Flops",
+   "subtitle": "Platsch, platsch, platsch",
+   "ability": "+1 im Kampf.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Knallbunte Flip-Flops mit Sand und Wasserspritzern, ein Sandkorn-Regen, daneben ein kleiner Eimer und eine Muschel",
+   "set": "FH1",
+   "bonus": 1,
+   "slot": "schuhe",
+   "no": 84
+  },
+  {
+   "id": "kl_gummistiefel",
+   "type": "klamotte",
+   "name": "Gummistiefel",
+   "subtitle": "Pfützen? Immer rein!",
+   "ability": "+2 im Kampf. Matsch in der Wohnung kann dich nicht treffen.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Zwei gelbe Gummistiefel mit Froschaugen, mitten in einer riesigen Pfütze, hoher Wasserspritzer, Regentropfen und Schlamm",
+   "set": "FH1",
+   "bonus": 2,
+   "slot": "schuhe",
+   "no": 85
+  },
+  {
+   "id": "kl_hasenohren",
+   "type": "klamotte",
+   "name": "Hausschuhe mit Hasenohren",
+   "subtitle": "Man hört sie nicht kommen",
+   "ability": "+1 beim Weglaufen.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Flauschige Hausschuhe mit langen Hasenohren, ein Ohr hängt schlapp herunter, Flusen und Stern-Glitzer, Wohnzimmerteppich im Hintergrund",
+   "set": "FH1",
+   "bonus": 0,
+   "slot": "schuhe",
+   "run": 1,
+   "no": 86
+  },
+  {
+   "id": "kl_dino",
+   "type": "klamotte",
+   "name": "Dino-Schlafanzug",
+   "subtitle": "Grrr, ich bin müde",
+   "ability": "+1 im Kampf. Verschlafen kann dir nichts anhaben.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Grüner Kuschel-Schlafanzug mit Dino-Rückenzacken und Schwanz, Gähnen-Wolke, Mond und Sterne, Kuscheltier daneben",
+   "set": "FH1",
+   "bonus": 1,
+   "slot": "koerper",
+   "no": 87
+  },
+  {
+   "id": "kl_pappe",
+   "type": "klamotte",
+   "name": "Pappkarton-Rüstung",
+   "subtitle": "Hält fast jeden Hieb aus",
+   "ability": "+3 im Kampf. Verlierst du den Kampf, ist sie hin.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Selbstgebaute Ritterrüstung aus Pappkarton mit Klebeband und Edding-Nieten, ein Eselsohr hängt ab, Klebestreifen und Pappschnipsel fliegen, Bastelzimmer-Hintergrund",
+   "set": "FH1",
+   "bonus": 3,
+   "slot": "koerper",
+   "no": 88
+  },
+  {
+   "id": "kl_fluegel",
+   "type": "klamotte",
+   "name": "Schwimmflügel",
+   "subtitle": "Aufgepumpt und bereit",
+   "ability": "+2 im Kampf.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Zwei große orange Schwimmflügel, prall aufgepumpt und leicht quietschend, Wasserglitzer und Planschwellen, Pool-Rand im Hintergrund",
+   "set": "FH1",
+   "bonus": 2,
+   "slot": "koerper",
+   "no": 89
+  },
+  {
+   "id": "kl_schuerze",
+   "type": "klamotte",
+   "name": "Opas Gartenschürze",
+   "subtitle": "Taschen voller Werkzeug",
+   "ability": "+2 im Kampf.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Dicke grüne Gartenschürze mit vielen Taschen, aus denen Zange, Schere, Schrauben und eine Gießkanne ragen, Erde und Blätter drumherum",
+   "set": "FH1",
+   "bonus": 2,
+   "slot": "koerper",
+   "no": 90
+  },
+  {
+   "id": "v_bobbycar",
+   "type": "fahrzeug",
+   "name": "Bobbycar",
+   "subtitle": "Der Klassiker",
+   "ability": "+1 beim Weglaufen.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Rotes Bobbycar in voller Fahrt, Held mit viel zu großen Knien am winzigen Lenkrad, Tempo-Linien und Staubwölkchen, Gehweg im Hintergrund",
+   "set": "FH1",
+   "bonus": 0,
+   "run": 1,
+   "no": 97
+  },
+  {
+   "id": "v_roller",
+   "type": "fahrzeug",
+   "name": "Tretroller",
+   "subtitle": "Flott durch die Gegend",
+   "ability": "+1 im Kampf, +1 beim Weglaufen.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Knallbunter Tretroller mit Klingel, Held tritt ab und winkt, flatternder Schal, Funken am Hinterrad, Gartenweg mit Blumenbeeten",
+   "set": "FH1",
+   "bonus": 1,
+   "run": 1,
+   "no": 98
+  },
+  {
+   "id": "v_bagger",
+   "type": "fahrzeug",
+   "name": "Sandkasten-Bagger",
+   "subtitle": "Baggert alles weg",
+   "ability": "+2 im Kampf, aber -1 beim Weglaufen.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Gelber Spielzeug-Bagger mit Schaufel voller Sand, der Held wackelt hinterm Hebel, Sandfontäne und Förmchen fliegen, Sandkasten und Schaukel im Hintergrund",
+   "set": "FH1",
+   "bonus": 2,
+   "run": -1,
+   "no": 99
+  },
+  {
+   "id": "f_ichmuss",
+   "type": "falle",
+   "name": "Ich muss ganz dringend!",
+   "subtitle": "Ausgerechnet jetzt",
+   "ability": "Mitten im Kampf: Du rennst aufs Klo und lässt eine Ausrüstungskarte liegen. Wirf eine ab.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Held rennt mit verkniffenem Gesicht und überkreuzten Beinen über den Flur, Schweißtropfen und Tempo-Linien, im Hintergrund eine Tür mit WC-Schild, die Ausrüstung fliegt davon",
+   "set": "FH1",
+   "sim": "loseitem",
+   "person": true,
+   "no": 117
+  },
+  {
+   "id": "f_akku",
+   "type": "falle",
+   "name": "Akku leer",
+   "subtitle": "Und das Ladekabel ist weg",
+   "ability": "Im nächsten Kampf: -2.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Held starrt entsetzt auf ein dunkles Handy mit leerer Akku-Anzeige, ein trauriges Batterie-Symbol schwebt darüber, Steckdosen und Kabelsalat überall, Chaos im Wohnzimmer",
+   "set": "FH1",
+   "sim": "malus2n",
+   "person": true,
+   "no": 118
+  },
+  {
+   "id": "k_zocker",
+   "type": "klasse",
+   "name": "Zocker",
+   "subtitle": "Klasse",
+   "ability": "+1 im Kampf. Nur noch ein Level! kostet dich zusätzlich ein Level.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Held im Gaming-Sessel mit Headset und Controller, Pizzakartons und leeren Getränkedosen, Bildschirm-Glühen auf dem Gesicht, blinkende Lichter und Levelanzeigen schweben im Raum",
+   "set": "FH1",
+   "person": true,
+   "no": 126
+  },
+  {
+   "id": "k_turner",
+   "type": "klasse",
+   "name": "Turner",
+   "subtitle": "Klasse",
+   "ability": "Rolle vorwärts: Beim Weglaufen darfst du einmal neu würfeln.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Held im Turnanzug macht gerade einen Salto in der Luft, Turnmatte darunter, Ringe und Schwebebalken im Hintergrund, Sternchen und Schwung-Linien",
+   "set": "FH1",
+   "person": true,
+   "no": 127
+  },
+  {
+   "id": "k_fussballer",
+   "type": "klasse",
+   "name": "Fußballer",
+   "subtitle": "Klasse",
+   "ability": "Einmal pro Kampf: Elfmeter! Würfle, bei 5 oder 6 bekommst du +2.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Held im Trikot und Stollenschuhen schießt einen Ball mit Schweif aus Funken, jubelnde Mini-Fans am Spielfeldrand, Tor mit zappelndem Netz, Rasen fliegt",
+   "set": "FH1",
+   "person": true,
+   "no": 128
+  },
+  {
+   "id": "s_gebrauchtwagen",
+   "type": "sonder",
+   "name": "Gebrauchtwagen-Deal",
+   "subtitle": "Läuft wie geschmiert, versprochen",
+   "ability": "Tausche ein Fahrzeug mit einem Mitspieler deiner Wahl. Er darf nicht ablehnen.",
+   "status": "idee",
+   "qty": 2,
+   "motif": "Zwielichtiger Autoverkäufer mit breitem Grinsen und Klemmbrett, hinter ihm ein ramponiertes Auto mit Preisschild, Rauch aus der Motorhaube, Schild Sonderpreis!",
+   "set": "FH1",
+   "no": 155
   }
  ],
  "ideas": [
-  {
-   "id": "i1",
-   "text": "Brainstorming mit den Kids im Dialogmodus: Was soll alles ins Spiel? Auch Quatsch ist willkommen.",
-   "from": "Papa",
-   "kind": "aufgabe",
-   "status": "neu",
-   "date": "2026-12-06"
-  },
-  {
-   "id": "i2",
-   "text": "Kartenrückseiten gestalten: eine für Türkarten, eine für Schatzkarten",
-   "from": "Papa",
-   "kind": "aufgabe",
-   "status": "neu",
-   "date": "2026-12-06"
-  },
-  {
-   "id": "i3",
-   "text": "Regelblatt mit Kurzanleitung für Kinder ab 8 schreiben",
-   "from": "Papa",
-   "kind": "aufgabe",
-   "status": "neu",
-   "date": "2026-12-06"
-  },
-  {
-   "id": "i4",
-   "text": "Omis Peace-Zeichen am Mund als Sonderkarte: Wer es auf einem Foto nachmacht, zieht eine Karte",
-   "from": "Papa",
-   "kind": "karte",
-   "status": "verworfen",
-   "date": "2026-12-06"
-  },
   {
    "id": "i5",
    "text": "Papa pupst viel: Falle 'Pups im Auto' (ersetzt die Idee Stinkwolke)",
@@ -2412,38 +2674,6 @@
    "status": "karte",
    "date": "2026-12-06",
    "cardId": "f_21132"
-  },
-  {
-   "id": "i7",
-   "text": "Onkel hat ein Händchen für Autos mit fraglicher Vergangenheit: Sonderkarte 'Gebrauchtwagen-Deal'",
-   "from": "Papa",
-   "kind": "karte",
-   "status": "neu",
-   "date": "2026-12-06"
-  },
-  {
-   "id": "i8",
-   "text": "Josha zockt gern: Karte 'Nur noch ein Level!' (Zug aussetzen, dafür +2 im nächsten Kampf)",
-   "from": "Papa",
-   "kind": "karte",
-   "status": "neu",
-   "date": "2026-12-06"
-  },
-  {
-   "id": "i9",
-   "text": "Beide Jungs hören gern Hörbuch: Spezialkarte (Hörbuch ist schon als Karte angelegt)",
-   "from": "Papa",
-   "kind": "notiz",
-   "status": "neu",
-   "date": "2026-12-06"
-  },
-  {
-   "id": "i10",
-   "text": "Garten von Omi und Opa als Ort: Pool, Gator, Traktor, E-Quad. Vielleicht Ortskarten oder ein Spielplan",
-   "from": "Papa",
-   "kind": "regel",
-   "status": "neu",
-   "date": "2026-12-06"
   },
   {
    "id": "i11",
@@ -2572,14 +2802,6 @@
    "date": "2026-12-06"
   },
   {
-   "id": "i114",
-   "text": "Neuer Modus: Ereigniskarten (pro Runde eine, gilt für alle) statt viel Aussetzen. Entschieden: KEIN Familienquiz oder zu persönliche Aufgaben, damit das Spiel auch mit Leuten funktioniert, die die Familie nicht kennen. Fallen künftig eher Minus, Abgeben oder Tauschen.",
-   "from": "Markus",
-   "kind": "aufgabe",
-   "status": "entschieden",
-   "date": "2026-12-06"
-  },
-  {
    "id": "i115",
    "text": "Klamotte: Unterhose mit Bremsspur",
    "from": "Kinder",
@@ -2589,36 +2811,12 @@
    "date": "2026-12-06"
   },
   {
-   "id": "i116",
-   "text": "Spielregel-Prinzip: Das Spiel muss auch für Fremde funktionieren. Insider bleiben als Humor auf den Karten, aber keine Aufgaben oder Fragen, die Familienwissen brauchen.",
-   "from": "Markus",
-   "kind": "regel",
-   "status": "entschieden",
-   "date": "2026-12-06"
-  },
-  {
    "id": "i117",
    "text": "Skateboard und BMX als Fahrzeug/Ausrüstung",
    "from": "Markus",
    "kind": "karte",
    "status": "karte",
    "cardId": "v_skateboard",
-   "date": "2026-12-06"
-  },
-  {
-   "id": "i118",
-   "text": "Bilder-Prompts erst ganz am Ende, wenn das Brainstorming abgeschlossen ist",
-   "from": "Markus",
-   "kind": "aufgabe",
-   "status": "offen",
-   "date": "2026-12-06"
-  },
-  {
-   "id": "i119",
-   "text": "Ausrüstungs-Plätze: 2 Hände (Waffen), 2 Füße (Schuhe), 1 Kopf (Kopfsachen), maximal 1 Fahrzeug pro Held.",
-   "from": "Markus",
-   "kind": "regel",
-   "status": "entschieden",
    "date": "2026-12-06"
   },
   {
