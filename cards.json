@@ -2532,13 +2532,15 @@
    "name": "Schwimmflügel",
    "subtitle": "Aufgepumpt und bereit",
    "ability": "+2 im Kampf.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Zwei große orange Schwimmflügel, prall aufgepumpt und leicht quietschend, Wasserglitzer und Planschwellen, Pool-Rand im Hintergrund",
    "set": "FH1",
    "bonus": 2,
    "slot": "koerper",
-   "no": 89
+   "no": 89,
+   "art": "art/kl_fluegel.jpg",
+   "image": "cards/kl_fluegel.png"
   },
   {
    "id": "kl_schuerze",
@@ -2546,13 +2548,15 @@
    "name": "Opas Gartenschürze",
    "subtitle": "Taschen voller Werkzeug",
    "ability": "+2 im Kampf.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Dicke grüne Gartenschürze mit vielen Taschen, aus denen Zange, Schere, Schrauben und eine Gießkanne ragen, Erde und Blätter drumherum",
    "set": "FH1",
    "bonus": 2,
    "slot": "koerper",
-   "no": 90
+   "no": 90,
+   "art": "art/kl_schuerze.jpg",
+   "image": "cards/kl_schuerze.png"
   },
   {
    "id": "v_bobbycar",
@@ -2560,13 +2564,15 @@
    "name": "Bobbycar",
    "subtitle": "Der Klassiker",
    "ability": "+1 beim Weglaufen.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Rotes Bobbycar in voller Fahrt, Held mit viel zu großen Knien am winzigen Lenkrad, Tempo-Linien und Staubwölkchen, Gehweg im Hintergrund",
    "set": "FH1",
    "bonus": 0,
    "run": 1,
-   "no": 97
+   "no": 97,
+   "art": "art/v_bobbycar.jpg",
+   "image": "cards/v_bobbycar.png"
   },
   {
    "id": "v_roller",
