@@ -2644,12 +2644,14 @@
    "name": "Zocker",
    "subtitle": "Klasse",
    "ability": "+1 im Kampf. Nur noch ein Level! kostet dich zusätzlich ein Level.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Held im Gaming-Sessel mit Headset und Controller, Pizzakartons und leeren Getränkedosen, Bildschirm-Glühen auf dem Gesicht, blinkende Lichter und Levelanzeigen schweben im Raum",
    "set": "FH1",
    "person": true,
-   "no": 126
+   "no": 126,
+   "art": "art/k_zocker.jpg",
+   "image": "cards/k_zocker.png"
   },
   {
    "id": "k_turner",
@@ -2657,12 +2659,14 @@
    "name": "Turner",
    "subtitle": "Klasse",
    "ability": "Rolle vorwärts: Beim Weglaufen darfst du einmal neu würfeln.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Held im Turnanzug macht gerade einen Salto in der Luft, Turnmatte darunter, Ringe und Schwebebalken im Hintergrund, Sternchen und Schwung-Linien",
    "set": "FH1",
    "person": true,
-   "no": 127
+   "no": 127,
+   "art": "art/k_turner.jpg",
+   "image": "cards/k_turner.png"
   },
   {
    "id": "k_fussballer",
@@ -2670,12 +2674,14 @@
    "name": "Fußballer",
    "subtitle": "Klasse",
    "ability": "Einmal pro Kampf: Elfmeter! Würfle, bei 5 oder 6 bekommst du +2.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Held im Trikot und Stollenschuhen schießt einen Ball mit Schweif aus Funken, jubelnde Mini-Fans am Spielfeldrand, Tor mit zappelndem Netz, Rasen fliegt",
    "set": "FH1",
    "person": true,
-   "no": 128
+   "no": 128,
+   "art": "art/k_fussballer.jpg",
+   "image": "cards/k_fussballer.png"
   },
   {
    "id": "s_gebrauchtwagen",
