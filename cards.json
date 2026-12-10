@@ -2369,7 +2369,7 @@
    "name": "Omis Kochlöffel",
    "subtitle": "Gefürchtet in jeder Küche",
    "ability": "+3 im Kampf. Gegen Wäscheberg und Socken-Waschmaschine: +2 extra.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Riesiger alter Holzkochlöffel mit Soßenspritzern, wird wie ein Schwert hochgehalten, Dampfwolken und Funken drumherum, im Hintergrund eine Küche mit blubbernden Töpfen",
    "set": "FH1",
@@ -2377,7 +2377,9 @@
    "hands": 1,
    "vsTag": "haushalt",
    "vsBonus": 2,
-   "no": 66
+   "no": 66,
+   "art": "art/w_kochloeffel.jpg",
+   "image": "cards/w_kochloeffel.png"
   },
   {
    "id": "w_poolnudel",
@@ -2385,13 +2387,15 @@
    "name": "Poolnudel",
    "subtitle": "Zweihändig und wackelig",
    "ability": "+4 im Kampf. Würfelst du beim Weglaufen eine 1, ist sie weg.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Überlange knallbunte Poolnudel, die wie eine biegsame Riesenpeitsche durch die Luft schwingt, Wassertropfen und Wellen-Linien, im Hintergrund ein Garten-Pool mit Sonnenschein",
    "set": "FH1",
    "bonus": 4,
    "hands": 2,
-   "no": 67
+   "no": 67,
+   "art": "art/w_poolnudel.jpg",
+   "image": "cards/w_poolnudel.png"
   },
   {
    "id": "kl_schnorchel",
