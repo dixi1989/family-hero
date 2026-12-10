@@ -2689,11 +2689,13 @@
    "name": "Gebrauchtwagen-Deal",
    "subtitle": "Läuft wie geschmiert, versprochen",
    "ability": "Tausche ein Fahrzeug mit einem Mitspieler deiner Wahl. Er darf nicht ablehnen.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 2,
    "motif": "Zwielichtiger Autoverkäufer mit breitem Grinsen und Klemmbrett, hinter ihm ein ramponiertes Auto mit Preisschild, Rauch aus der Motorhaube, Schild Sonderpreis!",
    "set": "FH1",
-   "no": 155
+   "no": 155,
+   "art": "art/s_gebrauchtwagen.jpg",
+   "image": "cards/s_gebrauchtwagen.png"
   }
  ],
  "ideas": [
