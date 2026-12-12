@@ -158,3 +158,32 @@ dialog{padding:0 1rem 1rem;overscroll-behavior:contain;max-height:92vh;max-heigh
 
 .grp{margin:0 0 1.2rem}.grph{margin:.2rem 0 .6rem;padding-bottom:.25rem;border-bottom:3px solid}.grph small{font-weight:400;color:#6b5a48;font-size:.7em;margin-left:.4rem}
 .dlwrap{position:relative;height:0}.dlwrap .dl{position:absolute;right:6px;bottom:6px;width:40px;height:40px;padding:0;border-radius:50%;background:#fff4dc;color:#281909;border:3px solid #281909;font-size:1.1rem;line-height:1;cursor:pointer}
+
+/* ---- Ölgemälde-Look ---- */
+@font-face{font-family:'IM Fell English SC';src:url(fonts/im-fell-english-sc-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:500;src:url(fonts/eb-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:700;src:url(fonts/eb-garamond-latin-700-normal.woff2) format('woff2')}
+:root{--ink:#0B0A09;--red:#8B261D;--gold:#B89246;--paper:#d9c295;--card:#e3cfa3;--noise:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.02%20.09%27%20numOctaves%3D%274%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20.9%200%200%200%20-.25%27/%3E%3C/filter%3E%3Crect%20width%3D%27240%27%20height%3D%27240%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E")}
+body{font-family:'EB Garamond',Georgia,serif;font-weight:500;font-size:18px;color:#1c1208;background:var(--noise),radial-gradient(ellipse at 50% -10%,#4a2a18,#0B0A09 65%) #0B0A09;background-attachment:fixed}
+h1,h2,h3,nav button,.badge,.tile b,.kindtag,button.pri,.noback{font-family:'IM Fell English SC',Georgia,serif!important;font-weight:400}
+header{background:var(--noise),linear-gradient(#8B261D,#3d0f0b);border-bottom:4px solid var(--gold);box-shadow:0 2px 0 var(--ink),0 8px 18px #000a}
+h1{color:#e6c87e;-webkit-text-stroke:0;text-shadow:0 -1px 0 #fff3cc,0 2px 0 #5d4720,0 4px 6px #000}
+h1 small{font-family:'EB Garamond';color:#ead8ac;text-shadow:none;opacity:.85}
+nav button,#lnkAnl,#lnkBox,#btnConn{background:var(--noise),linear-gradient(#3a2a1c,#1a120b)!important;color:#e6c87e!important;border:2px solid var(--gold)!important;border-radius:6px!important;font-family:'IM Fell English SC',serif!important;font-weight:400;box-shadow:inset 0 1px 0 #fff3,0 2px 5px #0009}
+nav button.on{background:linear-gradient(#f0d794,#B89246 55%,#80622a)!important;color:var(--ink)!important;box-shadow:0 0 12px #e6c87e88}
+main{background:var(--noise),radial-gradient(ellipse at 45% 0,#eddcb2,#c9ab74 85%) #d9c295;border:3px solid var(--gold);border-radius:10px;box-shadow:0 0 0 4px var(--ink),0 0 0 6px #6f5526,inset 0 0 60px #5a37108c,0 14px 34px #000c}
+h2{color:var(--red);border-bottom:2px solid var(--gold);text-shadow:0 1px 0 #fff6da}
+h3{color:#3d0f0b}
+.box,dialog,.dlgbar,.dlgfoot{background:var(--noise),#e3cfa3}
+.box,dialog{border:2px solid #6f5526;border-radius:8px;box-shadow:inset 0 0 30px #5a371066,0 3px 8px #0006}
+input,select,textarea{background:#f1e4c2;border:1px solid #6f5526;border-radius:4px;color:#1c1208}
+button,.btn,.chip{background:linear-gradient(#f3e6c4,#c9ab74);border:2px solid #4a3818;border-radius:6px;color:#1c1208;box-shadow:inset 0 1px 0 #fff8,0 2px 3px #0005}
+button.pri,.chip.on{background:var(--noise),linear-gradient(#a8372a,#5e1811)!important;border:2px solid var(--gold);color:#f3e0ae}
+.tile{background:var(--noise),#1a120b;border:2px solid var(--gold);border-radius:8px;box-shadow:0 0 0 2px var(--ink),0 6px 14px #0008}
+.tile b{background:var(--noise),linear-gradient(#8B261D,#4a120d);color:#f1d890;-webkit-text-stroke:0;text-shadow:0 2px 2px #000;border-top:2px solid var(--gold)}
+.tile span:not(.badge){color:#ead8ac}
+.grph{border-bottom:2px solid var(--gold)!important}
+.badge{border:1px solid var(--gold);border-radius:4px}
+.dlwrap .dl{background:linear-gradient(#f0d794,#80622a)!important;border:2px solid var(--ink)!important;color:var(--ink)}
+.ph{background:var(--noise),#8a6f45}
+.tile span.badge{color:#fff}

@@ -281,50 +281,7 @@ const decodeImg=async b=>{try{return await createImageBitmap(b)}catch(e1){
    try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});return im}catch(e3){throw new Error('Format nicht lesbar (z.B. HEIC/Live-Foto). Bitte in Gemini als PNG oder JPG herunterladen oder per Screenshot speichern.')}}}};
 const artCache={};
 function artBmp(c){const src=pending[c.art]||c.art;if(!artCache[src])artCache[src]=fetch(pending[c.art]?src:src+'?v='+(window.__v||(window.__v=Date.now()))).then(r=>r.blob()).then(decodeImg);return artCache[src]}
-function draw(c,img,sc=1){
-  const W=822,H=1122,INK='#281909',col=c.color||COL[c.type]||'#444',gg=c.type==='gegner';
-  const sm=document.createElement('canvas');const k0=200/img.width;sm.width=200;sm.height=Math.round(img.height*k0);const sx=sm.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0,sm.width,sm.height);
-  const px=sx.getImageData(0,0,sm.width,sm.height).data;const at=(x,y)=>{const i=(y*sm.width+x)*4;return[px[i],px[i+1],px[i+2]]};
-  const bg=(()=>{const L=[];for(let i=0;i<sm.width;i++){L.push(at(i,0),at(i,sm.height-1))}for(let j=0;j<sm.height;j++){L.push(at(0,j),at(sm.width-1,j))}return[0,1,2].map(ch=>{const v=L.map(p=>p[ch]).sort((a,b)=>a-b);return v[v.length>>1]})})();let x0=1e9,y0=1e9,x1=0,y1=0;
-  for(let y=0;y<sm.height;y++)for(let x=0;x<sm.width;x++){const p=at(x,y);if(Math.abs(p[0]-bg[0])+Math.abs(p[1]-bg[1])+Math.abs(p[2]-bg[2])>70&&x>4&&y>4&&x<sm.width-4&&y<sm.height-4){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}}
-  const pad=10;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(sm.width,x1+pad);y1=Math.min(sm.height,y1+pad);
-  const cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);const x=cv.getContext('2d');x.scale(sc,sc);
-  x.fillStyle=gg?'#2d1e23':col;x.fillRect(0,0,W,H);
-  // Druck: Schnittkante liegt ca. 36 px innen, Sicherheitsabstand 3 mm = 36 px. Gesamtes Layout um 7 % verkleinert, damit Rahmen und Text >= 3 mm von der Schnittkante liegen.
-  x.save();x.translate(W/2,H/2);x.scale(.93,.93);x.translate(-W/2,-H/2);
-  rr(x,50,50,W-50,H-50,30,gg?'#d6b496':'#f4d6a0',INK,6);
-  rr(x,78,74,W-78,196,20,col,INK,5);
-  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=3;x.lineJoin='round';
-  const nm=(c.name||'').toUpperCase();let s=62;do{x.font=s+'px Anton';s-=2}while(x.measureText(nm).width>620&&s>20);
-  x.strokeText(nm,W/2,122);x.fillText(nm,W/2,122);
-  x.font='26px "Comic Relief"';x.fillText(c.subtitle||'',W/2,172);
-  const wy1=gg?808:858;
-  x.fillStyle=`rgb(${bg})`;x.fillRect(78,208,W-156,wy1-208);
-  const sw=(x1-x0)/k0,sh=(y1-y0)/k0,k=Math.min((W-176)/sw,(wy1-228)/sh),dw=sw*k,dh=sh*k;
-  const oc=document.createElement('canvas');oc.width=Math.ceil(dw);oc.height=Math.ceil(dh);const ox=oc.getContext('2d');
-  ox.drawImage(img,x0/k0,y0/k0,sw,sh,0,0,dw,dh);ox.globalCompositeOperation='destination-out';
-  const F=24;[[0,0,F,0],[dw,0,dw-F,0],[0,0,0,F],[0,dh,0,dh-F]].forEach(([a,b,c2,d])=>{const g=ox.createLinearGradient(a,b,c2,d);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,dw,dh)});
-  x.drawImage(oc,(W-dw)/2,208+(wy1-208-dh)/2);
-  x.strokeStyle=INK;x.lineWidth=4;x.strokeRect(78,208,W-156,wy1-208);
-  const badge=(t,l,cx)=>{x.beginPath();x.arc(cx,279,65,0,7);x.fillStyle=col;x.fill();x.strokeStyle=INK;x.lineWidth=6;x.stroke();x.fillStyle='#fff';x.font='62px Anton';x.fillText(t,cx,262);x.font='22px Anton';x.fillText(l,cx,312)};
-  if(gg){if(c.power!=null)badge(String(c.power),'STÄRKE',149)}
-  else if(c.bonus)badge(fmt(c.bonus),'BONUS',149);
-  else if(c.run>0&&c.run<50)badge(fmt(c.run),'FLUCHT',149);
-  const ic=iconOf(c);
-  if(ic){x.beginPath();x.arc(W-149,279,65,0,7);x.fillStyle='#fff4dc';x.fill();x.strokeStyle=INK;x.lineWidth=6;x.stroke();
-    if(ICOIMG[ic])x.drawImage(ICOIMG[ic],W-149-40,279-40,80,80);else{x.fillStyle=INK;x.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillText(ic,W-149,282)}}
-  const by=gg?822:872;rr(x,78,by,W-78,1048,20,'#fff4dc',INK,4);
-  x.fillStyle=col;x.font='34px Anton';
-  if(gg){x.fillText('SCHLIMME SACHE',W/2,853);x.fillStyle=INK;x.font='28px "Comic Relief"';wrap(x,c.bad||'',620).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,901+i*36));
-    x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.moveTo(120,975);x.lineTo(W-120,975);x.stroke();x.fillStyle=INK;x.font='32px Anton';x.fillText(`BEUTE: ${c.loot} KARTE${c.loot>1?'N':''}  •  ${c.levels||1} LEVEL`,W/2,1012)}
-  else{const t=c.ability||(c.type==='waffe'?`${c.hands===2?'ZWEIHÄNDIG':c.hands===1?'EINHÄNDIG':'ZUBEHÖR'}: ${fmt(c.bonus||0)} im Kampf.`:c.type==='klamotte'?`RÜSTUNG: ${fmt(c.bonus||0)} im Kampf.`:'');const i=t.indexOf(':');const head=i>0&&i<28?t.slice(0,i).toUpperCase():'';const body=i>0&&i<28?t.slice(i+1).trim():t;
-    let y=908;if(head){x.fillText(head,W/2,y);y=952}else y=930;x.fillStyle=INK;x.font='26px "Comic Relief"';wrap(x,body,620).slice(0,3).forEach((l,j)=>x.fillText(l,W/2,y+j*32))}
-  x.fillStyle='#000';x.textAlign='left';x.textBaseline='middle';x.font='17px Anton';x.fillText((c.set||'FH1')+' ★',88,1061);
-  if(c.no){x.textAlign='right';x.fillText(c.no+'/'+cardTotal(),W-88,1061)}
-  x.restore();
-  return cv;
-}
-async function renderBlob(c,sc=1){await iconLoad(c);await Promise.all(['64px Anton','28px "Comic Relief"'].map(f=>document.fonts.load(f)));const cv=draw(c,await artBmp(c),sc);return new Promise(r=>cv.toBlob(r,'image/png'))}
+// draw() und renderBlob() stehen in look.js
 const ucache={};
 async function renderUrl(c,sc){const key=JSON.stringify([c,sc,pending[c.art],cardTotal()]);if(!ucache[key])ucache[key]=URL.createObjectURL(await renderBlob(c,sc));return ucache[key]}
 function hydrate(){document.querySelectorAll('img[data-card]').forEach(async im=>{const c=D.cards.find(x=>x.id===im.dataset.card);if(!c||!c.art)return;try{im.src=await renderUrl(c,+im.dataset.sc||.5)}catch(e){console.error(e)}})}
