@@ -17,7 +17,7 @@ CLEAR=0.2                    # Spiel je Seite zwischen Hals und Deckel
 LID_WALL=None                # ergibt sich aus den Maßen
 PLATE=2.0                    # Deckelplatte
 LOGO_T=0.8                   # Tiefe des Logo-Einsatzes (4 Schichten bei 0,2)
-LOGO_H=80.0                  # Logo-Höhe auf dem Deckel
+LOGO_W=67.0                  # Breite des Schriftzugs auf dem Deckel
 R_OUT=4.0
 NOTCH_R=15.0                 # Fingermulde in der Stirnwand
 PAL=[(30,22,15),(250,244,225),(200,35,40),(40,110,190)]  # Schwarz, Weiß, Rot, Blau
@@ -76,34 +76,12 @@ while z<BH-1e-6:
 base_mesh=cat(base)
 # ---------- Deckel (Druckausrichtung: Oberseite unten, z=0) ----------
 # Logo vorbereiten
-# Logo aus logo.png laden, Hintergrund (Pergament) entfernen, auf 400 px Breite verkleinern
-_im=cv2.cvtColor(cv2.imread(ROOT+'/logo.png',cv2.IMREAD_UNCHANGED)[:,:,:3],cv2.COLOR_BGR2RGB)
-_h,_w=_im.shape[:2];sm=cv2.resize(_im,(400,int(_h*400/_w)),interpolation=cv2.INTER_AREA)
-_lab=cv2.cvtColor(sm,cv2.COLOR_RGB2LAB).astype(float)
-_bg=np.median(np.concatenate([_lab[0],_lab[-1],_lab[:,0],_lab[:,-1]]),axis=0)
-_n,_l=cv2.connectedComponents((np.linalg.norm(_lab-_bg,axis=2)<22).astype(np.uint8),connectivity=4)
-_b=set(np.unique(np.concatenate([_l[0],_l[-1],_l[:,0],_l[:,-1]])))-{0}
-fg=cv2.morphologyEx((~np.isin(_l,list(_b))).astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
-_cs,_=cv2.findContours(fg,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);_m=np.zeros_like(fg);cv2.drawContours(_m,_cs,-1,1,-1);fg=_m
-lab=cv2.cvtColor(sm,cv2.COLOR_RGB2LAB).astype(float)
-pl=cv2.cvtColor(np.array(PAL,np.uint8).reshape(1,-1,3),cv2.COLOR_RGB2LAB).astype(float)[0]
-d=np.linalg.norm(lab[:,:,None,:]-pl[None,None],axis=3)
-# weichgezeichnete Zuordnung entfernt Pixelrauschen
-sc=np.stack([cv2.GaussianBlur((-d[:,:,i]).astype(np.float32),(0,0),1.3) for i in range(4)],axis=2)
-lb=sc.argmax(2)
-fgm=cv2.GaussianBlur(fg.astype(np.float32),(0,0),1.0)>0.5
-_core=cv2.morphologyEx(fgm.astype(np.uint8),cv2.MORPH_OPEN,np.ones((9,9),np.uint8))   # dünne Brücken zu Fremdkörpern trennen
-_n,_cc,_st,_=cv2.connectedComponentsWithStats(_core,connectivity=8)
-_big=1+np.argmax(_st[1:,4]);fgm=cv2.dilate((_cc==_big).astype(np.uint8),np.ones((5,5),np.uint8)).astype(bool)&fgm   # Fremdkörper (Wasserzeichen-Reste) entfernen
-fgm[534:558,0:16]=False   # kleiner Rest des KI-Funkelzeichens links unten am Buchstaben H entfernen
-# kleine Flächen (<0.6 mm²) entfernen
-H0,W0=lb.shape;pxmm=LOGO_H/H0;minpx=int(0.6/(pxmm*pxmm))
-for i in range(1,4):
-    m=((lb==i)&fgm).astype(np.uint8)
-    n,cc,st,_=cv2.connectedComponentsWithStats(m,connectivity=8)
-    for k in range(1,n):
-        if st[k,4]<minpx:lb[cc==k]=0
-# schwarze Fläche im Logo: auch kleine Löcher in Farbregionen (Splitter) bleiben schwarz, ok
+# Nur der Schriftzug: schriftzug.png ist bereits in die Filamentfarben Weiß, Rot, Blau aufgeteilt
+_im=cv2.cvtColor(cv2.imread(HERE+'/schriftzug.png',cv2.IMREAD_UNCHANGED),cv2.COLOR_BGRA2RGBA)
+_h,_w=_im.shape[:2];sm=cv2.resize(_im,(800,int(_h*800/_w)),interpolation=cv2.INTER_NEAREST)
+fgm=sm[:,:,3]>127
+lb=np.linalg.norm(sm[:,:,None,:3].astype(float)-np.array(PAL,float)[None,None],axis=3).argmin(2)
+H0,W0=lb.shape;pxmm=LOGO_W/W0
 polys={}
 UP=3
 for i in range(1,4):
@@ -132,6 +110,12 @@ for i in range(1,4):
         if not p.is_valid:p=p.buffer(0)
         if p.area>0.3:out.append(p)
     polys[i]=unary_union(out) if out else None
+# Farbflächen dürfen sich nicht überlappen (Rot vor Weiß vor Blau)
+_done=None
+for i in (2,1,3):
+    if polys[i] is None:continue
+    if _done is not None:polys[i]=polys[i].difference(_done)
+    _done=polys[i] if _done is None else unary_union([_done,polys[i]])
 colored=unary_union([p for p in polys.values() if p is not None])
 lid=[]
 plate_low=outer.difference(colored)
@@ -199,7 +183,7 @@ def draw(p,color):
         a.fill([x for x,y in g.exterior.coords],[-y for x,y in g.exterior.coords],color=color,lw=0)
         for h in g.interiors:a.fill([x for x,y in h.coords],[-y for x,y in h.coords],color='#'+'%02x%02x%02x'%PAL[0],lw=0)
 draw(outer,'#'+'%02x%02x%02x'%PAL[0])
-for i in (1,2,3):draw(polys.get(i),'#'+'%02x%02x%02x'%PAL[i])
+for i in (3,1,2):draw(polys.get(i),'#'+'%02x%02x%02x'%PAL[i])
 a.set_xlim(-OW/2-2,OW/2+2);a.set_ylim(-OH/2-2,OH/2+2);a.axis('off')
 b=ax[1];b.set_title('Querschnitt (Maße in mm)');b.set_aspect('equal');b.axis('off')
 h=BH+PLATE+LID_DEPTH-NECK_H

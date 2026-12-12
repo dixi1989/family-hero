@@ -27,7 +27,7 @@ small{opacity:.75}
 <a class="b" href="3d-box/Family_Heroes_Kartenbox_STL.zip" download>⬇ Alle STL (ZIP)</a>
 </div>
 <div class="dl" id="single"></div>
-<small>Deckel wird verkehrt herum gedruckt (Logo auf dem Druckbett). Ohne Stützen, 0,2 mm Schichthöhe.</small>
+<small>Deckel wird verkehrt herum gedruckt (Schriftzug auf dem Druckbett). Ohne Stützen, 0,2 mm Schichthöhe.</small>
 </section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
@@ -47,7 +47,7 @@ addEventListener('resize',size);size();
 const root=new THREE.Group();sc.add(root);
 const base=new THREE.Group(),lid=new THREE.Group();root.add(base,lid);
 const L=new STLLoader();
-await Promise.all(P.map(([n,c,g])=>new Promise(ok=>L.load('3d-box/stl/'+n+'.stl',geo=>{
+await Promise.all(P.map(([n,c,g])=>new Promise(ok=>L.load('3d-box/stl/'+n+'.stl?v=2',geo=>{
  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:0,flatShading:false}));
  (g=='base'?base:lid).add(m);ok();}))));
 const bb=g=>new THREE.Box3().setFromObject(g);
