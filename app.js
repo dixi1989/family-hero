@@ -86,7 +86,7 @@ karten(){
   return `<div class="row filters"><input type="search" id="q" placeholder="🔍 Karte suchen" aria-label="Karte suchen" value="${esc(filt.q)}" oninput="filt.q=this.value;search()"><select style="width:auto" onchange="filt.type=this.value;render()"><option value="">Alle Typen</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${filt.type===k?'selected':''}>${v}</option>`).join('')}</select>
   <select style="width:auto" onchange="filt.status=this.value;render()"><option value="">Alle</option><option ${filt.status==='fertig'?'selected':''}>fertig</option><option ${filt.status==='idee'?'selected':''}>idee</option></select>${sets.length>1?`<select style="width:auto" onchange="filt.set=this.value;render()"><option value="">Alle Sets</option>${sets.map(k=>`<option ${filt.set===k?'selected':''}>${k}</option>`).join('')}</select>`:''}<button onclick="fillDefaults()">Lücken mit Defaults füllen</button><span id="qcount">${list.length} Karten</span></div>
   <div id="cardgrid">${Object.entries(TYPES).filter(([k])=>list.some(c=>c.type===k)).map(([k,v])=>{const l=list.filter(c=>c.type===k).sort((x,y)=>(x.no||0)-(y.no||0));return `<section class="grp"><h3 class="grph" style="border-color:${COL[k]||'#281909'}">${v} <small>${l.length} Karten${l.some(c=>c.status==='idee')?`, ${l.filter(c=>c.status==='idee').length} warten auf Bild`:''}</small></h3><div class="grid">${l.map(tile).join('')}</div></section>`}).join('')}</div><p id="qnone" hidden>Keine Karte gefunden.</p>
-  <h3>Logo &amp; Rückseiten</h3><div class="grid">${(D.meta.extras||[]).map(e=>`<div class="tile" style="--c:#281909" onclick="tab='extras';render()">${e.image?`<img src="${esc(pending[e.image]||e.image)}" alt="">`:`<div class="ph">noch kein Bild</div>`}<span class="badge ${e.image?'fertig':'idee'}">${e.image?'fertig':'idee'}</span><b>${esc(e.name)}</b><span>${esc(e.hint||'')}</span></div>`).join('')}</div>
+  <h3>Logo &amp; Rückseiten</h3><div class="grid">${(D.meta.extras||[]).map(e=>`<div class="tile" style="--c:#281909" onclick="tab='extras';render()">${e.image?`<img src="${esc(pending[e.image]||e.image)}" alt="">`:`<div class="ph">noch kein Bild</div>`}${e.image?`<div class="dlwrap"><button type="button" class="dl" title="Herunterladen" aria-label="${esc(e.name)} herunterladen" onclick="event.stopPropagation();dlExtra('${e.id}')">⬇</button></div>`:''}<span class="badge ${e.image?'fertig':'idee'}">${e.image?'fertig':'idee'}</span><b>${esc(e.name)}</b><span>${esc(e.hint||'')}</span></div>`).join('')}</div>
   <details style="margin-top:1rem"><summary><b>Kartennummern</b></summary>
   <div class="row"><b>Kartennummer</b> <label style="margin:0">Gesamtzahl <input type="number" style="width:5rem" placeholder="${D.cards.length}" value="${D.meta.total||''}" onchange="D.meta.total=this.value?+this.value:undefined;if(!this.value)delete D.meta.total;dirty();render()"></label> <button onclick="renum()">Neu durchnummerieren</button> <small>(leer = Anzahl aller Karten)</small></div></details>
   <details style="margin-top:1rem"><summary><b>Sammel-Prompts &amp; Stil-Prompts</b></summary>${VIEWS.prompts()}</details>`},
@@ -113,7 +113,7 @@ druck(){
 };
 VIEWS.extras=()=>`<h2>Logo &amp; Kartenrückseiten</h2><p>Prompt kopieren oder direkt zu Gemini springen, Bild erzeugen, hier hochladen. Prompts lassen sich ändern. Die Rückseiten kommen in die ZIP unter „rueckseiten“.</p>`+(D.meta.extras||[]).map((e,i)=>`<div class="box" style="margin:.7rem 0"><div class="row"><div style="flex:0 0 150px">${e.image?`<img src="${esc(pending[e.image]||e.image)}" style="width:150px;border:3px solid var(--ink);border-radius:8px">`:`<div class="ph" style="width:150px;display:flex;align-items:center;justify-content:center;text-align:center">noch kein Bild</div>`}</div>
  <div style="flex:1;min-width:240px"><b>${esc(e.name)}</b><br><small>${esc(e.hint||'')}</small><textarea style="min-height:150px" onchange="D.meta.extras[${i}].prompt=this.value;dirty()">${esc(e.prompt)}</textarea>
- <div class="row"><button onclick="cp(D.meta.extras[${i}].prompt)">Prompt kopieren</button><button class="pri" onclick="gem(D.meta.extras[${i}].prompt)">→ Gemini</button></div>
+ <div class="row"><button onclick="cp(D.meta.extras[${i}].prompt)">Prompt kopieren</button><button class="pri" onclick="gem(D.meta.extras[${i}].prompt)">→ Gemini</button>${e.image?`<button type="button" onclick="dlExtra('${e.id}')">⬇ Herunterladen</button>`:''}</div>
  <label>Bild hochladen</label><input type="file" accept="image/*" onchange="upExtra(${i},this.files[0])"></div></div></div>`).join('');
 window.upExtra=async(i,file)=>{if(!file)return;const e=D.meta.extras[i];const bmp=await createImageBitmap(file);const k=Math.min(1,1400/bmp.width);const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const path='extras/'+e.id+'.jpg';pending[path]=URL.createObjectURL(blob);e.image=path;dirty();render();toast('Bild gesetzt, noch ins Repo speichern')};
@@ -162,14 +162,19 @@ window.renum=()=>{if(!confirm('Alle Karten neu durchnummerieren (Reihenfolge: Ty
 window.cp=t=>{navigator.clipboard.writeText(t).then(()=>toast('Kopiert'))};
 function toast(m){const d=document.createElement('div');d.textContent=m;d.style='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:.5rem 1rem;border-radius:8px;z-index:99';d.setAttribute('role','status');($('#dlg').open?$('#dlg'):document.body).append(d);setTimeout(()=>d.remove(),1200)}
 function csv(){return 'Name;Typ;Anzahl;Datei\n'+D.cards.filter(c=>c.image).map(c=>[c.name,TYPES[c.type],c.qty||1,c.image.split('/').pop()].join(';')).join('\n')}
+async function extraBlob(e){
+  const src=await (await fetch(pending[e.image]||e.image)).blob();const bm=await createImageBitmap(src);
+  const logo=e.id==='logo',cv=document.createElement('canvas');cv.width=logo?bm.width:822;cv.height=logo?bm.height:1122;
+  const k=Math.max(cv.width/bm.width,cv.height/bm.height);cv.getContext('2d').drawImage(bm,(cv.width-bm.width*k)/2,(cv.height-bm.height*k)/2,bm.width*k,bm.height*k);
+  return new Promise(r=>cv.toBlob(r,'image/png'))}
+window.dlExtra=async id=>{const e=(D.meta.extras||[]).find(x=>x.id===id);if(!e)return;
+  try{download((e.name||e.id).replace(/[\\/:*?"<>|]+/g,'').trim()+'.png',await extraBlob(e),'image/png')}
+  catch(err){alert('Download fehlgeschlagen: '+err.message)}};
 async function zip(){
   if(!window.JSZip)return alert('ZIP-Bibliothek konnte nicht geladen werden.');
   const z=new JSZip();z.file('kartenliste.csv',csv());
   for(const c of D.cards.filter(c=>c.image)){const b=c.art?await renderBlob(c,1):await (await fetch(imgSrc(c))).blob();z.file(c.type+'/'+c.id+'.png',b)}
-  for(const e of (D.meta.extras||[]).filter(e=>e.image)){const src=pending[e.image]||e.image;const bm=await createImageBitmap(await (await fetch(src)).blob());
-    if(e.id==='logo'){z.file('rueckseiten/logo.png',await (await fetch(src)).blob());continue}
-    const cv=document.createElement('canvas');cv.width=822;cv.height=1122;const k=Math.max(822/bm.width,1122/bm.height);cv.getContext('2d').drawImage(bm,(822-bm.width*k)/2,(1122-bm.height*k)/2,bm.width*k,bm.height*k);
-    z.file('rueckseiten/'+e.id+'.png',await new Promise(r=>cv.toBlob(r,'image/png')))}
+  for(const e of (D.meta.extras||[]).filter(e=>e.image))z.file('rueckseiten/'+e.id+'.png',await extraBlob(e));
   const b=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='family_heroes_druck.zip';a.click()}
 function f(label,name,v,type='text'){return `<label>${label}</label><input name="${name}" type="${type}" value="${esc(v??'')}">`}
 function form(c,isNew){
