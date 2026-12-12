@@ -43,7 +43,7 @@ function render(){norm();
 const byType=t=>D.cards.filter(c=>c.type===t);
 const count=(t,s)=>byType(t).filter(c=>!s||c.status===s).reduce((n,c)=>n+(c.qty||1),0);
 const pending={};const imgSrc=c=>c.image?(pending[c.image]||c.image):'';
-function tile(c){return `<div class="tile" data-id="${c.id}" data-q="${esc([c.name,c.subtitle,c.ability,c.bad,c.motif].filter(Boolean).join(' ').toLowerCase())}" style="--c:${COL[c.type]||'#281909'}" onclick="edit('${c.id}')">${c.art?`<img data-card="${c.id}" data-sc=".4" alt="">`:c.image?`<img src="${esc(imgSrc(c))}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
+function tile(c){return `<div class="tile" data-id="${c.id}" data-q="${esc([c.name,c.subtitle,c.ability,c.bad,c.motif].filter(Boolean).join(' ').toLowerCase())}" style="--c:${COL[c.type]||'#281909'}" onclick="edit('${c.id}')">${c.art?`<img data-card="${c.id}" data-sc=".4" alt="">`:c.image?`<img src="${esc(imgSrc(c))}" alt="">`:`<div class="ph">${esc(c.name)}<br>${c.bonus!=null?'+'+c.bonus:''}</div>`}${c.art||c.image?`<div class="dlwrap"><button type="button" class="dl" title="Karte herunterladen" aria-label="${esc(c.name)} herunterladen" onclick="event.stopPropagation();dlCard('${c.id}')">⬇</button></div>`:''}<span class="badge ${c.status}">${c.status}</span><b>${esc(c.name)}</b><span>${esc(c.subtitle||'')}</span></div>`}
 function meta(c){const p=[];if(c.power!=null)p.push('Stärke '+c.power);if(c.bonus!=null&&c.type!=='gegner')p.push('Bonus +'+c.bonus);if(c.run)p.push('Weglaufen '+(c.run>0?'+':'')+c.run);return p.join(' · ')}
 const PERSON={held:1,gegner:1,falle:1};
 const hasPerson=c=>c.person!==undefined?c.person:!!PERSON[c.type];
@@ -323,6 +323,12 @@ async function renderBlob(c,sc=1){await iconLoad(c);await Promise.all(['64px Ant
 const ucache={};
 async function renderUrl(c,sc){const key=JSON.stringify([c,sc,pending[c.art],cardTotal()]);if(!ucache[key])ucache[key]=URL.createObjectURL(await renderBlob(c,sc));return ucache[key]}
 function hydrate(){document.querySelectorAll('img[data-card]').forEach(async im=>{const c=D.cards.find(x=>x.id===im.dataset.card);if(!c||!c.art)return;try{im.src=await renderUrl(c,+im.dataset.sc||.5)}catch(e){console.error(e)}})}
+window.dlCard=async id=>{
+  const c=D.cards.find(x=>x.id===id);if(!c)return;
+  try{const b=c.art?await renderBlob(c,1):await (await fetch(imgSrc(c))).blob();
+    download((c.name||c.id).replace(/[\\/:*?"<>|]+/g,'').trim()+'.png',b,'image/png')}
+  catch(e){alert('Download fehlgeschlagen: '+e.message)}
+};
 window.upImg=async(id,file)=>{
   if(!file)return;const c=D.cards.find(x=>x.id===id);
   try{const bmp=await decodeImg(file);const bw=bmp.width||bmp.naturalWidth,bh=bmp.height||bmp.naturalHeight;const k=Math.min(1,1000/bw);const cv=document.createElement('canvas');cv.width=Math.round(bw*k);cv.height=Math.round(bh*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
@@ -340,7 +346,7 @@ window.finish=()=>$('#dlg').close();
 window.undoCard=id=>{revert('cards',id);dirty();render();if(D.cards.some(c=>c.id===id))edit(id);else $('#dlg').close()};
 window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';snap={id};
   const inp=(k,l,t='number')=>`<label>${l}<input type="${t}" value="${esc(c[k]??'')}" oninput="qe('${id}','${k}',this.value,${t==='number'})"></label>`;
-  $('#dlg').innerHTML=`<div class="qedit"><div class="qprev"><img id="prev" ${c.art?`data-card="${id}" data-sc=".6"`:`src="${esc(imgSrc(c))}"`} alt=""><small>${c.art?'Vorschau aktualisiert sich beim Tippen':'Fertiges Bild, Text nicht änderbar. Neues Bild hochladen, dann geht es live.'}</small></div>
+  $('#dlg').innerHTML=`<div class="qedit"><div class="qprev"><img id="prev" ${c.art?`data-card="${id}" data-sc=".6"`:`src="${esc(imgSrc(c))}"`} alt=""><small>${c.art?'Vorschau aktualisiert sich beim Tippen':'Fertiges Bild, Text nicht änderbar. Neues Bild hochladen, dann geht es live.'}</small>${c.art||c.image?`<button type="button" onclick="dlCard('${id}')">⬇ Karte herunterladen</button>`:''}</div>
   <div class="qform"><h3>${esc(c.name)}</h3>${inp('name','Name','text')}${inp('subtitle','Untertitel','text')}
   <div class="two">${gg?inp('power','Stärke')+inp('loot','Beute-Karten')+inp('levels','Level'):inp('bonus','Bonus')+inp('run','Flucht')}${inp('qty','Anzahl im Deck')}${inp('no','Kartennr. (x/'+cardTotal()+')')}</div>
   <label>${gg?'Schlimme Sache':'Effekt (Titel vor dem Doppelpunkt wird fett)'}<textarea oninput="qe('${id}','${gg?'bad':'ability'}',this.value)">${esc((gg?c.bad:c.ability)||'')}</textarea></label>
