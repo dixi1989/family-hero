@@ -2846,12 +2846,14 @@
    "name": "Wandertag",
    "subtitle": "Gut zu Fuß",
    "ability": "Weglaufen klappt schon ab 4.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Wanderrucksack mit Wanderstock und einem hölzernen Wegweiser",
    "sim": "none",
    "no": 165,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/e_wandertag.jpg",
+   "image": "cards/e_wandertag.png"
   },
   {
    "id": "e_barfuss",
@@ -2859,12 +2861,14 @@
    "name": "Barfußtag",
    "subtitle": "Schuhe aus!",
    "ability": "Schuhkarten zählen nicht.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Ein Haufen abgestellter Schuhe im Gras",
    "sim": "none",
    "no": 166,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/e_barfuss.jpg",
+   "image": "cards/e_barfuss.png"
   },
   {
    "id": "e_fest",
@@ -2872,12 +2876,14 @@
    "name": "Familienfest",
    "subtitle": "Alle sind da",
    "ability": "Wer im Kampf hilft, zieht sofort 1 Schatzkarte.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Lange gedeckte Festtafel mit Girlanden und leckerem Essen, ohne Personen",
    "sim": "none",
    "no": 167,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/e_fest.jpg",
+   "image": "cards/e_fest.png"
   }
  ],
  "ideas": [
