@@ -21,18 +21,16 @@ Ihr seid die Helden einer Familie und zieht durch den Alltag. Ihr kämpft gegen 
 
 ## Das braucht ihr
 
-- Heldenkarten, jede mit eigener Fähigkeit (Rückseite grün)
-- Türkarten: Gegner, Fallen und Klassen (Rückseite rot)
-- Schatzkarten: Waffen, Klamotten, Fahrzeuge und Sonderkarten (Rückseite blau)
-- Ereigniskarten (optional, für Fortgeschrittene): ein eigener Stapel (Rückseite lila)
-- 4 Merkkarten mit dem Zugablauf, eine pro Spieler
-- 1 Würfel und etwas, um eure Level zu zählen (Zettel, Münzen oder Stift)
+- Die Karten aus der Schachtel
+- 1 Würfel (normaler Spielwürfel)
+- Zum Level-Zählen: am besten 1 W10-Würfel pro Spieler (die 0 steht für Level 10), sonst Zettel und Stift
 
 ## Vorbereitung
 
-- Jeder sucht sich einen Helden aus und legt ihn offen vor sich hin.
+- Helden (Rückseite grün): Jeder sucht sich einen aus, oder ihr verteilt sie zufällig. Den Helden legt ihr offen vor euch hin.
 - Alle starten auf Level 1.
-- Türkarten und Schatzkarten getrennt mischen und als zwei Stapel hinlegen. Spielt ihr mit Ereignissen, bilden sie einen dritten Stapel.
+- Türkarten (Rückseite rot: Gegner, Fallen, Klassen) und Schatzkarten (Rückseite blau: Waffen, Klamotten, Fahrzeuge, Sonderkarten) getrennt mischen und als zwei Stapel hinlegen.
+- Spielt ihr mit Ereigniskarten (Rückseite lila, optional), bilden sie einen dritten Stapel.
 - Jeder zieht 2 Schatzkarten auf die Hand. Zu dritt zieht jeder 3, damit das Spiel schneller in Fahrt kommt. Zu zweit: siehe „Zweispielerversion“.
 - Der Jüngste fängt an, dann geht es im Uhrzeigersinn.
 
