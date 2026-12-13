@@ -1599,7 +1599,8 @@
    "idea": "i148",
    "no": 76,
    "set": "FH1",
-   "art": "art/kl_speedo.jpg"
+   "art": "art/kl_speedo.jpg",
+   "oil": true
   },
   {
    "id": "kl_enge_jeans",
@@ -1618,7 +1619,8 @@
    "idea": "i149",
    "no": 77,
    "set": "FH1",
-   "art": "art/kl_enge_jeans.jpg"
+   "art": "art/kl_enge_jeans.jpg",
+   "oil": true
   },
   {
    "id": "kl_halloween",
@@ -1636,7 +1638,8 @@
    "idea": "i150",
    "no": 78,
    "set": "FH1",
-   "art": "art/kl_halloween.jpg"
+   "art": "art/kl_halloween.jpg",
+   "oil": true
   },
   {
    "id": "kl_cap",
@@ -1653,7 +1656,8 @@
    "idea": "i151",
    "no": 79,
    "set": "FH1",
-   "art": "art/kl_cap.jpg"
+   "art": "art/kl_cap.jpg",
+   "oil": true
   },
   {
    "id": "kl_fahrradhelm",
@@ -1671,7 +1675,8 @@
    "idea": "i152",
    "no": 80,
    "set": "FH1",
-   "art": "art/kl_fahrradhelm.jpg"
+   "art": "art/kl_fahrradhelm.jpg",
+   "oil": true
   },
   {
    "id": "bestie",
