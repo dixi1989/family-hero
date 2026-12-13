@@ -225,9 +225,9 @@ Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen
 - [112] Matsch in der Wohnung | Untertitel: Wer war das? | Deine Klamotten und ihre Effekte zählen nicht, bis du eine neue Klamotte auslegst. | Bild: https://dixi1989.github.io/family-hero/cards/f_matsch.png
 - [113] Verschlafen | Untertitel: Noch 5 Minuten … | Zu spät dran: Beim nächsten Sieg ziehst du 1 Schatzkarte weniger. | Bild: https://dixi1989.github.io/family-hero/cards/f_verschlafen.png
 - [114] Schimpf-Standpauke | Untertitel: Du weißt, was du getan hast | Du verlierst ein Level, außer du würfelst 4 oder mehr. | Bild: https://dixi1989.github.io/family-hero/cards/f_standpauke.png
-- [115] Streit um die Fernbedienung | Untertitel: Gib her! Nein, du! | Tausche eine zufällige Handkarte mit einem Mitspieler, der Handkarten hat. | Bild: https://dixi1989.github.io/family-hero/cards/f_fernbedienung.png
+- [115] Streit um die Fernbedienung | Untertitel: Gib her! Nein, du! | Hast du Handkarten, tausche eine zufällige mit einem Mitspieler, der auch welche hat. Sonst passiert nichts. | Bild: https://dixi1989.github.io/family-hero/cards/f_fernbedienung.png
 - [116] Hosenboden gerissen | Untertitel: Ratsch! | Du verlierst deine Hosen-Karte. | Bild: https://dixi1989.github.io/family-hero/cards/f_hose.png
-- [117] Ich muss ganz dringend! | Untertitel: Ausgerechnet jetzt | Am besten mitten im Kampf spielen: Der Kämpfer muss aufs Klo und legt einen Gegenstand seiner Wahl ab. | Bild: https://dixi1989.github.io/family-hero/cards/f_ichmuss.png
+- [117] Ich muss ganz dringend! | Untertitel: Ausgerechnet jetzt | Am besten mitten im Kampf spielen: Der Kämpfer muss aufs Klo und legt einen Gegenstand seiner Wahl ab, falls er einen hat. | Bild: https://dixi1989.github.io/family-hero/cards/f_ichmuss.png
 - [118] Akku leer | Untertitel: Und das Ladekabel ist weg | Im nächsten Kampf: -2. | Bild: https://dixi1989.github.io/family-hero/cards/f_akku.png
 
 ## Klassen (Türkarten): 10 verschiedene, 14 im Deck
@@ -297,8 +297,8 @@ Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen
 - [99] Sandkasten-Bagger | Untertitel: Baggert alles weg | Bonus +2 | Weglaufen -1 | +2 im Kampf, aber -1 beim Weglaufen. | Bild: https://dixi1989.github.io/family-hero/cards/v_bagger.png
 
 ## Sonderkarten (Schatzkarten): 26 verschiedene, 34 im Deck
-- [129] Hörbuch | Untertitel: Ruhe, bitte | Ein Gegner schläft ein: Kampf sofort vorbei. Keine Beute, keine Schlimme Sache. | Bild: https://dixi1989.github.io/family-hero/cards/s_hoerbuch.png
-- [130] Südseeurlaub | Untertitel: Sonne, Meer, Pause | Einmalig: Verlasse einen Kampf sofort, ohne Folgen und ohne Beute. | Bild: https://dixi1989.github.io/family-hero/cards/s_suedurlaub.png
+- [129] Hörbuch | Untertitel: Ruhe, bitte | Der Gegner schläft ein: Kampf sofort vorbei. Kein Level, keine Beute, keine Schlimme Sache. | Bild: https://dixi1989.github.io/family-hero/cards/s_hoerbuch.png
+- [130] Südseeurlaub | Untertitel: Sonne, Meer, Pause | Einmalig: Verlasse einen Kampf sofort. Kein Level, keine Beute, keine Schlimme Sache. | Bild: https://dixi1989.github.io/family-hero/cards/s_suedurlaub.png
 - [131] Pool im Garten | Untertitel: Alle rein! | Alle hüpfen rein: Bei allen Spielern enden alle Fallenwirkungen, auch für den nächsten Kampf. | Bild: https://dixi1989.github.io/family-hero/cards/s_pool.png
 - [132] Kaubonbons | Untertitel: Idee der Kinder | Bonus +2 | 2x im Deck | Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +2. | Bild: https://dixi1989.github.io/family-hero/cards/s_kaubonbons.png
 - [133] Cola trinken dürfen | Untertitel: Idee der Kinder | Bonus +3 | Einmalig: Spiele sie im Kampf auf dich oder einen Mitstreiter. Der bekommt +3. | Bild: https://dixi1989.github.io/family-hero/cards/s_cola.png
@@ -309,7 +309,7 @@ Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen
 - [138] Fisch | Untertitel: Idee der Kinder | Bonus -2 | Einmalig: Spiele ihn einem Spieler im Kampf auf den Teller. Der hat -2. | Bild: https://dixi1989.github.io/family-hero/cards/s_fisch.png
 - [139] Bitteres Medikament | Untertitel: Idee der Kinder | Bonus -3 | Einmalig: Spiele es einem Spieler im Kampf auf den Löffel. Der hat -3. | Bild: https://dixi1989.github.io/family-hero/cards/s_medikament.png
 - [140] Die dritte Hand | Untertitel: Erweiterung | 2x im Deck | Du darfst einen Platz doppelt belegen: eine dritte Waffe oder eine zweite Kopfsache. Nur eine pro Held. | Bild: https://dixi1989.github.io/family-hero/cards/s_dritte_hand.png
-- [141] TCG-Spielkarten | Untertitel: Auch Monster wollen traden | Einmalig im Kampf eine Münze werfen. Kopf: Kampf vorbei, keine Schlimme Sache, du ziehst eine Schatzkarte. Zahl: Wirf eine Handkarte ab. | Bild: https://dixi1989.github.io/family-hero/cards/s_tcg.png
+- [141] TCG-Spielkarten | Untertitel: Auch Monster wollen traden | Einmalig im Kampf eine Münze werfen. Kopf: Kampf vorbei, kein Level, keine Schlimme Sache, aber 1 Schatzkarte. Zahl: Wirf eine Handkarte ab. | Bild: https://dixi1989.github.io/family-hero/cards/s_tcg.png
 - [142] Obstsalat | Untertitel: Sooo gesund | Bonus +2 | 2x im Deck | Einmalig: Spiele ihn im Kampf auf dich oder einen Mitstreiter. Der bekommt +2. | Bild: https://dixi1989.github.io/family-hero/cards/s_obstsalat.png
 - [143] Impfung | Untertitel: Jetzt auch mit Mikrochips | Einmalig: Die nächste Falle wirkt nicht bei dir. Würfle: Bei einer 1 zeigst du zusätzlich allen deine Handkarten. | Bild: https://dixi1989.github.io/family-hero/cards/s_impfung.png
 - [144] Taschengeld-Tag | Untertitel: Endlich Kohle! | Einmalig: Zieh sofort 2 Schatzkarten. | Bild: https://dixi1989.github.io/family-hero/cards/s_taschengeld.png
@@ -320,7 +320,7 @@ Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen
 - [149] Würfel-Glück | Untertitel: Einmal geht noch | Einmalig: Wiederhole einen eigenen Würfelwurf. Das neue Ergebnis gilt. | Bild: https://dixi1989.github.io/family-hero/cards/s_wuerfelglueck.png
 - [150] Zauber-Kuss von Omi | Untertitel: Alles wieder gut | Einmalig: Eine Falle, die dich trifft, wirkt nicht. | Bild: https://dixi1989.github.io/family-hero/cards/s_omikuss.png
 - [151] Heimlich Süßes | Untertitel: Mhh, nur ein Stück | Einmalig: +3 im Kampf, aber in diesem Kampf darfst du nicht weglaufen. | Bild: https://dixi1989.github.io/family-hero/cards/s_heimlichsuess.png
-- [152] Ablenkungsmanöver | Untertitel: Guck mal da! | Einmalig: Ein Mitspieler deiner Wahl übernimmt den Kampf ganz, mit Beute, Weglaufen und Schlimmer Sache. | Bild: https://dixi1989.github.io/family-hero/cards/s_ablenkung.png
+- [152] Ablenkungsmanöver | Untertitel: Guck mal da! | Einmalig: Ein Mitspieler deiner Wahl wird zum Kämpfer. Er bekommt Level und Beute oder die Schlimme Sache. | Bild: https://dixi1989.github.io/family-hero/cards/s_ablenkung.png
 - [153] Familien-Zusammenhalt | Untertitel: Gemeinsam sind wir stark | Einmalig, in deinem Kampf: Jeder Mitspieler gibt dir +1. | Bild: https://dixi1989.github.io/family-hero/cards/s_zusammenhalt.png
 - [154] Gebrauchtwagen-Deal | Untertitel: Läuft wie geschmiert, versprochen | 2x im Deck | Nur wenn du und ein Mitspieler ein Fahrzeug habt: Tauscht sie. Er muss tauschen. | Bild: https://dixi1989.github.io/family-hero/cards/s_gebrauchtwagen.png
 
