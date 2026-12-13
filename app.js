@@ -106,11 +106,13 @@ balance(){return `<h2>Balance-Test</h2><p>Simuliert Partien mit vereinfachten Re
  <div class="row"><label>Spieler <select id="sp" style="width:auto">${[2,3,4,5,6].map(n=>`<option ${n===4?'selected':''}>${n}</option>`).join('')}</select></label><label>Partien <select id="sg" style="width:auto"><option>1000</option><option selected>3000</option><option>10000</option></select></label><label><input type="checkbox" id="si" checked style="width:auto"> Karten mit Status „idee“ mitsimulieren</label><button class="pri" onclick="runSim()">Simulation starten</button></div><div id="simout"></div>`},
 druck(){
   const done=D.cards.filter(c=>c.image);const tot=done.reduce((n,c)=>n+(c.qty||1),0);
-  return `<h2>Druck &amp; Export</h2><p>${done.length} Karten mit Bild, zusammen ${tot} Exemplare. Format Poker 63 x 88 mm, Bilder 822 x 1122 px (300 dpi). Beim Druckdienst (z. B. makeplayingcards.com) Deckgröße ab 18 Karten, jede Karte einzeln hochladbar.</p>
-  <div class="row"><button class="pri" onclick="zip()">ZIP mit Karten + Liste herunterladen</button><button onclick="window.print()">Druckvorschau (A4, 3 x 3)</button><button onclick="download('kartenliste.csv',csv(),'text/csv')">Kartenliste als CSV</button></div>
-  <p><small>Kartenrückseite fehlt noch: eine gemeinsame Rückseite für Türkarten und eine für Schatzkarten ist geplant.</small></p>
-  <table><tr><th>Karte</th><th>Typ</th><th>Anzahl</th></tr>${done.map(c=>`<tr><td>${esc(c.name)}</td><td>${TYPES[c.type]}</td><td>${c.qty||1}</td></tr>`).join('')}</table>
-  <div class="print">${done.flatMap(c=>Array(c.qty||1).fill(c.art?`<img data-card="${c.id}" data-sc=".8">`:`<img src="${esc(imgSrc(c))}">`)).join('')}</div>`}
+  return `<h2>Druck &amp; Export</h2><p>${done.length} Karten mit Bild, zusammen ${tot} Exemplare, dazu ${MERK.n} Merkkarten. Format Poker 63 x 88 mm, Bilder 822 x 1122 px (300 dpi).</p>
+  <div class="row"><button class="pri" onclick="zip()">ZIP mit Karten, Merkkarten, Rückseiten und Anleitung</button><button onclick="window.print()">Druckvorschau Karten (A4, 3 x 3)</button><button onclick="download('kartenliste.csv',csv(),'text/csv')">Kartenliste als CSV</button></div>
+  <h3>📖 Anleitung (A4)</h3><div class="box"><p style="margin:.2rem 0">3 Seiten A4, farbig. Im Druckdialog „Hintergrundgrafiken“ einschalten.</p><div class="row"><button class="pri" onclick="window.open('anleitung.html?druck=1','_blank')">Anleitung drucken</button><a href="anleitung.pdf" download="Family Heroes Anleitung.pdf"><button type="button">⬇ Anleitung als PDF</button></a></div></div>
+  <h3>🃏 Merkkarte (${MERK.n}×, Vorder- und Rückseite)</h3><div class="box"><div class="row" style="gap:.6rem">${MERK.files.map(([f,n])=>`<figure style="margin:0;text-align:center;width:110px"><img src="${f}" style="width:110px;border-radius:6px;cursor:zoom-in" onclick="zoomImg(this.src,'${n}')"><figcaption><small>${n}</small></figcaption></figure>`).join('')}</div><p style="margin:.4rem 0 0"><small>Beim Druckdienst als doppelseitige Karte mit Anzahl ${MERK.n} anlegen.</small></p></div>
+  <p><small>Die Rückseiten liegen in der ZIP unter „rueckseiten“, die Merkkarte unter „merkkarte“.</small></p>
+  <table><tr><th>Karte</th><th>Typ</th><th>Anzahl</th></tr>${done.map(c=>`<tr><td>${esc(c.name)}</td><td>${TYPES[c.type]}</td><td>${c.qty||1}</td></tr>`).join('')}<tr><td>Merkkarte</td><td>Merkkarte (doppelseitig)</td><td>${MERK.n}</td></tr></table>
+  <div class="print">${done.flatMap(c=>Array(c.qty||1).fill(c.art?`<img data-card="${c.id}" data-sc=".8">`:`<img src="${esc(imgSrc(c))}">`)).join('')}${MERK.files.flatMap(([f])=>Array(MERK.n).fill(`<img src="${f}">`)).join('')}</div>`}
 };
 VIEWS.extras=()=>`<h2>Logo &amp; Kartenrückseiten</h2><p>Prompt kopieren oder direkt zu Gemini springen, Bild erzeugen, hier hochladen. Prompts lassen sich ändern. Die Rückseiten kommen in die ZIP unter „rueckseiten“.</p>`+(D.meta.extras||[]).map((e,i)=>`<div class="box" style="margin:.7rem 0"><div class="row"><div style="flex:0 0 150px">${e.image?`<img src="${esc(pending[e.image]||e.image)}" style="width:150px;border:3px solid var(--ink);border-radius:8px">`:`<div class="ph" style="width:150px;display:flex;align-items:center;justify-content:center;text-align:center">noch kein Bild</div>`}</div>
  <div style="flex:1;min-width:240px"><b>${esc(e.name)}</b><br><small>${esc(e.hint||'')}</small><textarea style="min-height:150px" onchange="D.meta.extras[${i}].prompt=this.value;dirty()">${esc(e.prompt)}</textarea>
@@ -118,6 +120,7 @@ VIEWS.extras=()=>`<h2>Logo &amp; Kartenrückseiten</h2><p>Prompt kopieren oder d
  <label>Bild hochladen</label><input type="file" accept="image/*" onchange="upExtra(${i},this.files[0])"></div></div></div>`).join('');
 window.upExtra=async(i,file)=>{if(!file)return;const e=D.meta.extras[i];const bmp=await createImageBitmap(file);const k=Math.min(1,1400/bmp.width);const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const path='extras/'+e.id+'.jpg';pending[path]=URL.createObjectURL(blob);e.image=path;dirty();render();toast('Bild gesetzt, noch ins Repo speichern')};
+const MERK={n:4,files:[['merkkarte/vorderseite.png','Vorderseite'],['merkkarte/rueckseite.png','Rückseite']]};
 const BACK={gegner:'rueck_tuer',falle:'rueck_tuer',klasse:'rueck_tuer',held:'rueck_held',waffe:'rueck_schatz',klamotte:'rueck_schatz',fahrzeug:'rueck_schatz',sonder:'rueck_schatz',ereignis:'rueck_ereignis'};
 let v3={id:null,rx:-8,ry:-25,auto:false};
 const list3=()=>D.cards.filter(c=>c.art||c.image);
@@ -162,7 +165,7 @@ window.mkCard=id=>{const i=D.ideas.find(x=>x.id===id);const t=$('#itype').value,
 window.renum=()=>{if(!confirm('Alle Karten neu durchnummerieren (Reihenfolge: Typ, dann Liste)? Die Nummern auf den Karten ändern sich dabei.'))return;const o=Object.keys(TYPES);[...D.cards].sort((a,b)=>o.indexOf(a.type)-o.indexOf(b.type)).forEach((c,i)=>c.no=i+1);dirty();render()};
 window.cp=t=>{navigator.clipboard.writeText(t).then(()=>toast('Kopiert'))};
 function toast(m){const d=document.createElement('div');d.textContent=m;d.style='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:.5rem 1rem;border-radius:8px;z-index:99';d.setAttribute('role','status');($('#dlg').open?$('#dlg'):document.body).append(d);setTimeout(()=>d.remove(),1200)}
-function csv(){return 'Name;Typ;Anzahl;Datei\n'+D.cards.filter(c=>c.image).map(c=>[c.name,TYPES[c.type],c.qty||1,c.image.split('/').pop()].join(';')).join('\n')}
+function csv(){return 'Name;Typ;Anzahl;Datei\n'+D.cards.filter(c=>c.image).map(c=>[c.name,TYPES[c.type],c.qty||1,c.image.split('/').pop()].join(';')).join('\n')+'\nMerkkarte Vorderseite;Merkkarte;'+MERK.n+';merkkarte/vorderseite.png\nMerkkarte Rückseite;Merkkarte (Rückseite);'+MERK.n+';merkkarte/rueckseite.png'}
 async function extraBlob(e){
   const src=await (await fetch(pending[e.image]||e.image)).blob();const bm=await createImageBitmap(src);
   const logo=e.id==='logo',cv=document.createElement('canvas');cv.width=logo?bm.width:822;cv.height=logo?bm.height:1122;
@@ -176,6 +179,8 @@ async function zip(){
   const z=new JSZip();z.file('kartenliste.csv',csv());
   for(const c of D.cards.filter(c=>c.image)){const b=c.art?await renderBlob(c,1):await (await fetch(imgSrc(c))).blob();z.file(c.type+'/'+c.id+'.png',b)}
   for(const e of (D.meta.extras||[]).filter(e=>e.image))z.file('rueckseiten/'+e.id+'.png',await extraBlob(e));
+  for(const [f] of MERK.files)z.file(f,await (await fetch(f+'?'+Date.now())).blob());
+  try{const r=await fetch('anleitung.pdf?'+Date.now());if(r.ok)z.file('Family Heroes Anleitung.pdf',await r.blob())}catch(e){}
   const b=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='family_heroes_druck.zip';a.click()}
 function f(label,name,v,type='text'){return `<label>${label}</label><input name="${name}" type="${type}" value="${esc(v??'')}">`}
 function form(c,isNew){

@@ -21,10 +21,11 @@ Ihr seid die Helden einer Familie und zieht durch den Alltag. Ihr kämpft gegen 
 
 ## Das braucht ihr
 
-- Heldenkarten (blau, grün, rot … jede mit eigener Fähigkeit)
+- Heldenkarten, jede mit eigener Fähigkeit (Rückseite grün)
 - Türkarten: Gegner, Fallen und Klassen (Rückseite rot)
 - Schatzkarten: Waffen, Klamotten, Fahrzeuge und Sonderkarten (Rückseite blau)
-- Ereigniskarten (optional, für Fortgeschrittene): ein eigener Stapel
+- Ereigniskarten (optional, für Fortgeschrittene): ein eigener Stapel (Rückseite lila)
+- 4 Merkkarten mit dem Zugablauf, eine pro Spieler
 - 1 Würfel und etwas, um eure Level zu zählen (Zettel, Münzen oder Stift)
 
 ## Vorbereitung
@@ -129,7 +130,7 @@ Deine Stärke = dein Level + alle Kampf-Boni deiner ausgelegten Karten (Waffen m
 
 ## Weglaufen
 
-Bist du nicht stärker als der Gegner, musst du weglaufen. Würfle und zähle deine Flucht-Boni und -Mali dazu (Fahrzeug, Klamotten, Klasse). Bei 5 oder mehr entkommst du. Eine gewürfelte 6 klappt immer. Klappt es nicht, passiert die Schlimme Sache von der Gegnerkarte. Darfst du laut einer Karte nicht weglaufen, trifft sie dich sofort. Wer weggelaufen ist, bekommt weder Level noch Beute.
+Bist du nicht stärker als der Gegner, musst du weglaufen. Würfle und zähle deine Flucht-Boni und -Mali dazu (Fahrzeug, Klamotten, Klasse). Bei 5 oder mehr entkommst du. Eine gewürfelte 6 klappt immer. Klappt es nicht, passiert die Schlimme Sache von der Gegnerkarte. Darfst du laut einer Karte nicht weglaufen, trifft sie dich sofort.
 
 ## Begriffe und Sonderfälle
 
@@ -150,7 +151,7 @@ Ziel: Wer zuerst Level 7 erreicht, gewinnt. Das letzte Level gibt es auch hier n
 
 ## Für Fortgeschrittene: Ereignisse
 
-Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen. Ohne sie ist das Spiel vollständig. Zu Beginn jeder Runde deckt der Startspieler die oberste Ereigniskarte auf. Sie gilt für alle, bis in der nächsten Runde eine neue kommt. Ist der Stapel leer, wird er neu gemischt. Widerspricht ein Ereignis einer anderen Karte, gilt das Ereignis. Ein Gegner hat nie weniger als Stärke 1, und eine gewürfelte 6 klappt beim Weglaufen immer.
+Optional, wenn ihr das Grundspiel gut kennt: Zu Beginn jeder Runde deckt der Startspieler eine Ereigniskarte auf. Sie gilt für alle bis zur nächsten Runde. Ein Ereignis geht anderen Karten vor. Gegner haben nie weniger als Stärke 1, und eine gewürfelte 6 klappt beim Weglaufen immer.
 
 # Karten
 
