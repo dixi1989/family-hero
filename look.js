@@ -51,10 +51,15 @@ function draw(c,img,sc=1){
   x.save();x.beginPath();x.rect(76,208,W-152,wy1-208);x.clip();
   x.fillStyle=`rgb(${bg})`;x.fillRect(76,208,W-152,wy1-208);
   const sw=(x1-x0)/k0,sh=(y1-y0)/k0,k=Math.min((W-176)/sw,(wy1-228)/sh),dw=sw*k,dh=sh*k;
+  if(c.oil){ // gemaltes Bild füllt das ganze Bildfeld, ohne Tönung
+    const fw=W-152,fh=wy1-208,kk=Math.max(fw/img.width,fh/img.height),iw=img.width*kk,ih=img.height*kk;
+    x.drawImage(img,76+(fw-iw)/2,208+(fh-ih)*.35,iw,ih);vignette(x,76,208,fw,fh,.35,.55);
+  }else{
   x.drawImage(img,x0/k0,y0/k0,sw,sh,(W-dw)/2,208+(wy1-208-dh)/2,dw,dh);
-  x.globalCompositeOperation='multiply';x.fillStyle='#d8b98c';x.fillRect(76,208,W-152,wy1-208);x.globalCompositeOperation='soft-light';
+  x.globalCompositeOperation='multiply';x.fillStyle='#d8b98c';x.fillRect(76,208,W-152,wy1-208);
   x.globalCompositeOperation='source-over';
-  vignette(x,76,208,W-152,wy1-208,.6,.45);x.restore();
+  vignette(x,76,208,W-152,wy1-208,.6,.45);}
+  x.restore();
   metal(x,R,76,208,W-76,wy1,6,9);
   const badge=(t,l,cx)=>{const g=x.createRadialGradient(cx-22,255,6,cx,279,68);g.addColorStop(0,'#b5402f');g.addColorStop(.6,PAL.rot);g.addColorStop(1,'#2c0a06');
     x.fillStyle=g;x.beginPath();x.arc(cx,279,64,0,7);x.fill();metal(x,R,cx-64,215,cx+64,343,64,9);x.font=TF(56);emboss(x,t,cx,268,56);x.font=TF(19);x.fillStyle='#f1dfae';x.fillText(l,cx,312)};
