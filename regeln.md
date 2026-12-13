@@ -18,5 +18,5 @@ Nachbar 4 | Erzieherin 6 | Online-Verkäufer 8 | Lehrer 12 (gegen Kinder +3) | F
 - Slot-Erweiterer ("dritte Hand") erlaubt einen Platz doppelt zu belegen (eine pro Held).
 
 ## Runde und Zugende
-- Ereigniskarten: eigener Stapel, der Startspieler deckt pro Runde eine auf, sie gilt für alle.
+- Ereigniskarten (optional, für Fortgeschrittene): eigener Stapel, der Startspieler deckt pro Runde eine auf, sie gilt für alle.
 - Am Zugende höchstens 5 Handkarten, Überzählige an das niedrigste Level.

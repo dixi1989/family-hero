@@ -34,10 +34,10 @@ footer{text-align:center;font-size:.9rem;margin-top:1.5rem}
 #anhang{margin-top:2rem;border-top:3px solid var(--ink);padding-top:.6rem}#anhang summary{cursor:pointer;font-family:'Alegreya SC',serif;font-size:1.3rem;color:var(--red)}
 
 .druck{font:800 1.05rem 'Alegreya SC',serif;background:var(--red);color:#fff;border:2px solid #B89246;border-radius:20px;padding:.4rem 1.2rem;cursor:pointer}
-@page{size:A4;margin:12mm 14mm}
+@page{size:A4;margin:0}
 @media print{
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{font-size:10.2pt;line-height:1.32;background:#fff}.wrap{max-width:none;padding:0}.page{background:#fff;border:0;border-radius:0;padding:0}
+html,body{background:#e3cf9f}:root{--card:#f3e6c6}body{font-size:10.2pt;line-height:1.32}.wrap{max-width:none;padding:0}.page{background:#e3cf9f;border:0;border-radius:0;padding:11mm 14mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .noprint,.back,#anhang{display:none!important}
 header{display:flex;align-items:center;justify-content:center;gap:8mm;flex-wrap:wrap;padding-bottom:2mm;margin-bottom:2mm}header img{width:25mm}header p{margin:0}
 h1{font-size:18pt;margin:1mm 0}h2{font-size:13pt;margin:3mm 0 1.5mm;break-after:avoid}h3{font-size:11.5pt;margin:2mm 0 1mm;break-after:avoid}
@@ -62,15 +62,15 @@ footer{display:none}#beispiel{break-inside:avoid}
 <p>Ihr seid die Helden einer Familie und zieht durch den Alltag. Ihr kämpft gegen Nachbarn, Lehrer und das Finanzamt, sammelt Waffen, Klamotten und Fahrzeuge und werdet dabei immer stärker. <b>Wer zuerst Level 10 erreicht, gewinnt.</b> Das letzte Level gibt es nur durch einen Sieg im Kampf.</p>
 
 <h2>Das braucht ihr</h2>
-<ul><li><b>Heldenkarten</b> (blau, grün, rot … jede mit eigener Fähigkeit)</li><li><b>Türkarten</b>: Gegner, Fallen und Klassen (Rückseite rot)</li><li><b>Schatzkarten</b>: Waffen, Klamotten, Fahrzeuge und Sonderkarten (Rückseite blau)</li><li><b>Ereigniskarten</b>: ein eigener Stapel, eine Karte pro Runde</li><li>1 Würfel und etwas, um das Level zu zählen (Zettel, Münzen oder Stift)</li></ul>
+<ul><li><b>Heldenkarten</b> (blau, grün, rot … jede mit eigener Fähigkeit)</li><li><b>Türkarten</b>: Gegner, Fallen und Klassen (Rückseite rot)</li><li><b>Schatzkarten</b>: Waffen, Klamotten, Fahrzeuge und Sonderkarten (Rückseite blau)</li><li><b>Ereigniskarten</b> (optional, für Fortgeschrittene): ein eigener Stapel</li><li>1 Würfel und etwas, um das Level zu zählen (Zettel, Münzen oder Stift)</li></ul>
 
 <h2>Vorbereitung</h2>
-<ol><li>Jeder sucht sich einen Helden aus und legt ihn offen vor sich hin.</li><li>Alle starten auf <b>Level 1</b>.</li><li>Türkarten und Schatzkarten getrennt mischen und als zwei Stapel hinlegen. Die Ereigniskarten bilden einen dritten Stapel.</li><li>Jeder zieht <b>2 Schatzkarten</b> auf die Hand. <b>Zu dritt zieht jeder 3</b>, damit das Spiel schneller in Fahrt kommt.</li><li>Der Jüngste fängt an, dann geht es im Uhrzeigersinn.</li></ol>
+<ol><li>Jeder sucht sich einen Helden aus und legt ihn offen vor sich hin.</li><li>Alle starten auf <b>Level 1</b>.</li><li>Türkarten und Schatzkarten getrennt mischen und als zwei Stapel hinlegen. Spielt ihr mit Ereignissen, bilden sie einen dritten Stapel.</li><li>Jeder zieht <b>2 Schatzkarten</b> auf die Hand. <b>Zu dritt zieht jeder 3</b>, damit das Spiel schneller in Fahrt kommt.</li><li>Der Jüngste fängt an, dann geht es im Uhrzeigersinn.</li></ol>
 
 <h2>Die Kartenarten</h2>
 <div class="backs"><figure><img src="extras/rueck_held.jpg" alt=""><figcaption>Helden</figcaption></figure><figure><img src="extras/rueck_tuer.jpg" alt=""><figcaption>Türkarten</figcaption></figure><figure><img src="extras/rueck_schatz.jpg" alt=""><figcaption>Schatzkarten</figcaption></figure></div>
 <h3>Helden</h3><div class="kat" style="--k:#1f3550"><b>Held</b><span>Deine Figur mit eigener Fähigkeit. Liegt das ganze Spiel vor dir.</span></div><h3>Türkarten</h3><div class="kat" style="--k:#8B261D"><b>Gegner</b><span>Besiegen oder weglaufen.</span></div><div class="kat" style="--k:#6e3d10"><b>Falle</b><span>Trifft dich sofort.</span></div><div class="kat" style="--k:#1d4444"><b>Klasse</b><span>Gibt dir eine besondere Eigenschaft. Höchstens eine.</span></div><h3>Schatzkarten</h3><div class="kat" style="--k:#4a3220"><b>Waffe</b><span>Braucht eine oder zwei Hände.</span></div><div class="kat" style="--k:#432a45"><b>Klamotten</b><span>Für Kopf, Körper oder Füße.</span></div><div class="kat" style="--k:#27432b"><b>Fahrzeug</b><span>Hilft meist beim Weglaufen. Höchstens eins.</span></div><div class="kat" style="--k:#6b5220"><b>Sonderkarte</b><span>Meist einmalig, danach ablegen.</span></div>
-<h3>Ereignisse</h3><div class="kat" style="--k:#3d4a52"><b>Ereignis</b><span>Gilt für alle, eine Runde lang.</span></div>
+<h3>Ereignisse (optional)</h3><div class="kat" style="--k:#3d4a52"><b>Ereignis</b><span>Gilt für alle, eine Runde lang.</span></div>
 <h2>Zeichen auf den Karten</h2>
 <div class="icos"><div class="ico"><i class="wert">4</i><span><b class="k">Stärke</b><br>Nur auf Gegnern: so stark ist er.</span></div><div class="ico"><i class="wert">+2</i><span><b class="k">Bonus</b><br>Zählt zu deiner Stärke dazu.</span></div><div class="ico"><i class="wert">+2</i><span><b class="k">Flucht</b><br>Hilft dir beim Weglaufen.</span></div><div class="ico"><i><img data-ico="hand1" alt=""></i><span><b class="k">Einhändig</b><br>Belegt eine Hand.</span></div><div class="ico"><i><img data-ico="hand2" alt=""></i><span><b class="k">Zweihändig</b><br>Belegt beide Hände.</span></div><div class="ico"><i><img data-ico="helm" alt=""></i><span><b class="k">Kopf</b><br>Helm, Mütze oder Cap.</span></div><div class="ico"><i><img data-ico="shirt" alt=""></i><span><b class="k">Körper</b><br>Pulli, Shirt oder Rüstung.</span></div><div class="ico"><i><img data-ico="hose" alt=""></i><span><b class="k">Hose</b><br>Zählt zum Körper.</span></div><div class="ico"><i><img data-ico="schuh" alt=""></i><span><b class="k">Füße</b><br>Schuhe aller Art.</span></div></div>
 <p>Unten links steht die Edition (<b>FH1 ★</b>), unten rechts die Kartennummer.</p>
@@ -91,9 +91,6 @@ footer{display:none}#beispiel{break-inside:avoid}
 <h2>Beispiel: So stark ist dein Held</h2>
 <div id="beispiel"></div>
 
-<h2>Ereignisse</h2>
-<p>Zu Beginn jeder Runde deckt der Startspieler die oberste Ereigniskarte auf. Sie gilt <b>für alle</b>, bis in der nächsten Runde eine neue kommt. Ist der Stapel leer, wird er neu gemischt.</p>
-
 <h2>So läuft dein Zug</h2>
 <ol><li><b>Tür aufdecken.</b> Zieh die oberste Türkarte und zeig sie allen.</li>
 <li><b>Gegner?</b> Dann gibt es sofort einen <b>Kampf</b>.</li>
@@ -112,6 +109,10 @@ footer{display:none}#beispiel{break-inside:avoid}
 
 <h2>Weglaufen</h2>
 <p>Siehst du keine Chance, kannst du fliehen. <b>Würfle: Ab 5 entkommst du.</b> Ein Fahrzeug mit Flucht-Bonus (+) hilft dir dabei. Klappt es nicht, passiert die <b>Schlimme Sache</b> von der Gegnerkarte. Wer geflohen ist, bekommt weder Level noch Beute.</p>
+
+<h2>Für Fortgeschrittene: Ereignisse</h2>
+<p><b>Optional:</b> Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen. Ohne sie ist das Spiel vollständig.</p>
+<p>Zu Beginn jeder Runde deckt der Startspieler die oberste Ereigniskarte auf. Sie gilt <b>für alle</b>, bis in der nächsten Runde eine neue kommt. Ist der Stapel leer, wird er neu gemischt.</p>
 
 <!-- ANHANG Kartenliste: Anfang -->
 <details id="anhang"><summary>Anhang: Alle Karten im Detail</summary>
