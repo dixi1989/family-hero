@@ -861,7 +861,8 @@
    "art": "art/f_strasse.jpg",
    "no": 107,
    "icon": "warnung",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "s_pizzaschnecken",
@@ -964,7 +965,9 @@
    "no": 108,
    "icon": "haufen",
    "set": "FH1",
-   "ability": "Ab in die Wäsche: Leg eine Klamotte ab."
+   "ability": "Ab in die Wäsche: Leg eine Klamotte ab.",
+   "oilHint": "ohne mensch drauf",
+   "oil": true
   },
   {
    "id": "k_unterhose",
@@ -1112,7 +1115,8 @@
    "no": 109,
    "set": "FH1",
    "sim": "none",
-   "art": "art/f_21132.jpg"
+   "art": "art/f_21132.jpg",
+   "oil": true
   },
   {
    "id": "g_49181",
@@ -1373,7 +1377,8 @@
    "idea": "i135",
    "no": 110,
    "set": "FH1",
-   "art": "art/f_pups.jpg"
+   "art": "art/f_pups.jpg",
+   "oil": true
   },
   {
    "id": "s_tcg",
@@ -1729,7 +1734,8 @@
    "idea": "i8",
    "no": 111,
    "set": "FH1",
-   "art": "art/f_nurlevel.jpg"
+   "art": "art/f_nurlevel.jpg",
+   "oil": true
   },
   {
    "id": "g_bohrer",
