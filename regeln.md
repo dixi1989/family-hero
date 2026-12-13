@@ -1,7 +1,7 @@
 # Grundregeln (Entwurf)
 
 - Alle starten auf Level 1. Wer zuerst Level 10 erreicht, gewinnt. Level 10 gibt es nur durch einen Kampf.
-- Dein Zug: Tür-Karte aufdecken. Gegner heißt Kampf, Falle trifft dich sofort. Ohne Gegner darfst du einen aus der Hand spielen oder eine Karte ziehen.
+- Dein Zug: Tür-Karte aufdecken. Gegner heißt Kampf, Falle trifft dich sofort. Ohne Kampf darfst du einen Gegner aus der Hand spielen oder eine Türkarte verdeckt auf die Hand ziehen.
 - Kampf: Level + Waffen + Klamotten muss höher sein als der Gegner. Sieg bringt Level und Beute.
 - Ein Mitspieler darf helfen (Lohn aushandeln), andere dürfen oder den Gegner stärker machen.
 - Weglaufen: ab 5 auf dem Würfel, sonst passiert die "Schlimme Sache".
