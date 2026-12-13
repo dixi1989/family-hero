@@ -206,3 +206,8 @@ main{background:#dcc89c!important;box-shadow:none!important}
 nav button,#lnkAnl,#lnkBox,#btnConn{background:#1a120b!important}
 nav button.on,.dlwrap .dl{background:#B89246!important}
 button,.btn,.chip{background:#eadab2}
+
+/* Kopf-Knöpfe: nebeneinander statt übereinander */
+#hdrBtns{position:absolute;right:1rem;top:.6rem;display:flex;gap:.5rem;align-items:center}
+#hdrBtns a,#hdrBtns button{text-decoration:none;padding:.25rem .7rem;white-space:nowrap}
+@media (max-width:1000px){#hdrBtns{position:static;order:2;flex-wrap:wrap;flex:1 1 100%;margin:.3rem 0}}
