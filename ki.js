@@ -17,7 +17,7 @@ function karte(c){
   if(c.power!=null)w.push('Stärke '+c.power+(c.vsKids?` (gegen Kinder +${c.vsKids})`:''));
   if(c.loot!=null)w.push(`Beute ${c.loot} Karte(n), ${c.levels||1} Level`);
   if(c.bonus!=null&&c.type!=='gegner')w.push('Bonus '+(c.bonus>0?'+':'')+c.bonus);
-  if(c.type==='waffe')w.push(c.hands===2?'zweihändig':c.hands===0?'Zubehör, ohne Hand':'einhändig');
+  if(c.type==='waffe')w.push(c.hands===2?'zweihändig':c.hands===0?(c.slot==='kopf'?'Kopfsache und Waffe, ohne Hand':'Zubehör, ohne Hand'):'einhändig');
   if(c.type==='klamotte')w.push('Platz: '+({kopf:'Kopf',schuhe:'Füße'}[c.slot]||'Körper'));
   if(c.run)w.push('Weglaufen '+(c.run<=-50?'nicht möglich':(c.run>0?'+':'')+c.run));
   if((c.qty||1)>1)w.push(c.qty+'x im Deck');

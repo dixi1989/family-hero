@@ -273,7 +273,7 @@ function wrap(x,text,w){const out=[];let l='';for(const wd of text.split(' ')){c
 function rr(x,a,b,c,d,r,fill,stroke,lw){x.beginPath();x.roundRect(a,b,c-a,d-b,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}}
 const DEFI={waffe:'schwert',klamotte:'shirt',fahrzeug:'auto',falle:'warnung',klasse:'stern',sonder:'funke'};
 const ICOIMG={};
-const iconOf=c=>c.type==='waffe'?(c.hands===2?'hand2':'hand1'):c.type==='klamotte'?(c.icon===undefined?({kopf:'helm',schuhe:'schuh',koerper:'hose'}[c.slot]||'shirt'):c.icon):'';
+const iconOf=c=>c.type==='waffe'&&c.slot==='kopf'?'helm':c.type==='waffe'?(c.hands===2?'hand2':'hand1'):c.type==='klamotte'?(c.icon===undefined?({kopf:'helm',schuhe:'schuh',koerper:'hose'}[c.slot]||'shirt'):c.icon):'';
 const iconLoad=async c=>{const n=iconOf(c);if(!n||!window.ICONS||!ICONS[n]||ICOIMG[n])return;await new Promise(r=>{const im=new Image();im.onload=()=>{ICOIMG[n]=im;r()};im.onerror=r;im.src=iconUrl(n)})};
 const cardTotal=()=>(D.meta&&D.meta.total)||D.cards.length;
 const EMO=['⚔️','🗡️','🛡️','🔫','🏹','👕','👖','🧢','👟','🧦','🚗','🚜','🏍️','🚲','🛹','🍕','🥦','🍆','🐟','💊','🥤','🍬','🧺','⚠️','💥','💤','⭐','✨','🔥','⚽','🎮','🔧','🧱','💩','🏊','🎧'];
