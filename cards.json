@@ -2566,7 +2566,8 @@
    "slot": "koerper",
    "no": 90,
    "art": "art/kl_schuerze.jpg",
-   "image": "cards/kl_schuerze.png"
+   "image": "cards/kl_schuerze.png",
+   "oil": true
   },
   {
    "id": "v_bobbycar",
