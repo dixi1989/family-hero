@@ -1024,7 +1024,7 @@
    "id": "m_waffenmuetze",
    "type": "waffe",
    "name": "Pfeilwerfer-Helm",
-   "subtitle": "Idee der Kinder",
+   "subtitle": "Reine Kopfsache",
    "ability": "Kopfsache und Waffe zugleich: belegt den Kopfplatz, keine Hand. Kein Zubehör.",
    "bonus": 2,
    "hands": 0,
