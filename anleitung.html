@@ -85,7 +85,7 @@ footer{display:none}#beispiel,#zweispieler{break-inside:avoid}
 <tr><td>Fahrzeug</td><td>höchstens <b>1</b> Fahrzeug pro Held</td></tr></table>
 <p><b>Die dritte Hand</b> ist eine Heldenerweiterung: Mit ihr darfst du die Hände oder den Kopf doppelt belegen, also eine dritte Waffe oder eine zweite Kopfsache tragen. Füße und Fahrzeug gehen nicht doppelt. Nur eine pro Held.</p>
 <p><b>Würfel und Münze:</b> Manche Karten verlangen einen Würfelwurf oder einen Münzwurf (Kopf oder Zahl). Gewürfelt wird mit dem normalen Spielwürfel.</p>
-<p><b>Einmal-Karten</b> (Sonderkarten wie Kaubonbons oder Fisch) werden gespielt und danach abgelegt. <b>Dauerhafte Karten</b> wie Die dritte Hand oder Uromi legst du offen vor dir aus; sie bleiben liegen, bis ihr Text etwas anderes sagt. <b>Klassen</b> legst du ebenfalls aus, jeder hat höchstens eine.</p>
+<p><b>Einmal-Karten</b> (Sonderkarten wie Kaubonbons oder Fisch) werden gespielt und danach abgelegt. <b>Dauerhafte Karten</b> wie Die dritte Hand legst du offen vor dir aus; sie bleiben liegen, bis ihr Text etwas anderes sagt. <b>Klassen</b> legst du ebenfalls aus, jeder hat höchstens eine.</p>
 
 
 <h2>Beispiel: So stark ist dein Held</h2>
@@ -158,10 +158,10 @@ const split=t=>{const i=(t||'').indexOf(':');return i>0&&i<28?[t.slice(0,i),t.sl
 fetch('cards.json?'+Date.now()).then(r=>r.json()).then(d=>{
  const by=t=>d.cards.filter(c=>t.includes(c.type));
  const tbl=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
- document.getElementById('helden').innerHTML=tbl(['Held','Fähigkeit'],by(['held','sonder']).filter(c=>c.type==='held'||c.id==='uromi').map(c=>{const[a,b]=split(c.ability);return[`<b>${esc(c.name)}</b><br><small>${esc(c.subtitle)}</small>`,a?`<b class="k">${esc(a)}</b><br>${esc(b)}`:esc(b)]}));
+ document.getElementById('helden').innerHTML=tbl(['Held','Fähigkeit'],by(['held']).map(c=>{const[a,b]=split(c.ability);return[`<b>${esc(c.name)}</b><br><small>${esc(c.subtitle)}</small>`,a?`<b class="k">${esc(a)}</b><br>${esc(b)}`:esc(b)]}));
  document.getElementById('gegner').innerHTML=tbl(['Gegner','Stärke','Beute','Schlimme Sache'],by(['gegner']).sort((a,b)=>a.power-b.power).map(c=>[`<b>${esc(c.name)}</b>`,c.power+(c.vsKids?` <small>(gegen Kinder +${c.vsKids})</small>`:''),`${c.loot} Karte${c.loot>1?'n':''} · ${c.levels||1} Level`,esc(c.bad)]));
  document.getElementById('fallen').innerHTML=tbl(['Falle','Was passiert'],by(['falle']).map(c=>[`<b>${esc(c.name)}</b>`,esc(c.ability||c.bad)]));
  document.getElementById('ereignisse').innerHTML=tbl(['Ereignis','Gilt für alle'],by(['ereignis']).map(c=>[`<b>${esc(c.name)}</b>`,esc(c.ability)]));
- document.getElementById('sonder').innerHTML=tbl(['Karte','Typ','Wirkung'],by(['klasse','sonder']).filter(c=>c.id!=='uromi').map(c=>[`<b>${esc(c.name)}</b>`,c.type==='klasse'?'Klasse':c.id==='s_dritte_hand'?'Erweiterung':'Einmal-Karte',esc(c.ability)]));
+ document.getElementById('sonder').innerHTML=tbl(['Karte','Typ','Wirkung'],by(['klasse','sonder']).map(c=>[`<b>${esc(c.name)}</b>`,c.type==='klasse'?'Klasse':c.id==='s_dritte_hand'?'Erweiterung':'Einmal-Karte',esc(c.ability)]));
 }).catch(()=>{});
 </script></body></html>

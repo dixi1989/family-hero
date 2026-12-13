@@ -8,7 +8,7 @@
 - Waffen sind stapelbar: 1 Waffe pro Hand plus beliebig viel Zubehör.
 
 ## Helden
-Mama: Lass uns reden (Gegner bis 8 geht einfach) | Papa: Neustart (1x neu würfeln) | Der Große: Volltreffer (4-6 = +3) | Der Kleine: Salto (Weglaufen ab 3) | Cousine: Welpen-Einsatz (Helfen +2) | Tante: Heißkleber (2 Waffen verbinden) | Onkel: Läuft wieder (Gegenstand zurückholen) | Opa: Traktorfahrer (Fahrzeuge +2) | Omi: Lieblingsessen (+3 für Mitkämpfer) | Uromi: Uromis Segen (rettet 1x vor der Schlimmen Sache)
+Mama: Lass uns reden (Gegner bis 8 geht einfach) | Papa: Neustart (1x neu würfeln) | Der Große: Volltreffer (4-6 = +3) | Der Kleine: Salto (Weglaufen ab 3) | Cousine: Welpen-Einsatz (Helfen +2) | Tante: Heißkleber (2 Waffen verbinden) | Onkel: Läuft wieder (Gegenstand zurückholen) | Opa: Traktorfahrer (Fahrzeuge +2) | Omi: Lieblingsessen (+3 für Mitkämpfer)
 
 ## Gegner
 Nachbar 4 | Erzieherin 6 | Online-Verkäufer 8 | Lehrer 12 (gegen Kinder +3) | Finanzamt 18

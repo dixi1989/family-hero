@@ -39,7 +39,7 @@
    {
     "id": "rueck_held",
     "name": "Rückseite Heldenkarten",
-    "hint": "Helden und Uromi. Logo anhängen. Gold/Grün, damit sie sich von Tür (rot) und Schatz (blau) abhebt.",
+    "hint": "Nur Helden. Logo anhängen. Gold/Grün, damit sie sich von Tür (rot) und Schatz (blau) abhebt.",
     "prompt": "Zeichne die Rückseite einer Spielkarte. Hochformat 3:4, Motiv füllt die ganze Fläche bis zum Rand. Cartoon-Stil mit dicken schwarzen Konturen, kräftige flache Farben. Tiefgrüne Hintergrundfläche mit einem feinen Muster aus kleinen Kronen und Schilden. In der Mitte ein großes goldenes Wappen mit einer Krone, darunter gekreuzt ein Schaumstoffschwert und ein Kochlöffel, ringsum goldene Strahlen. Wenn ein Logo angehängt ist, setze es oben in einer Banderole ein, sonst kein Text. Symmetrisch, mit einem schmalen hellen Zierrahmen rundum. Keine Personen, keine Marken.",
     "image": "extras/rueck_held.jpg"
    },
@@ -207,23 +207,6 @@
    "color": "#be5a1e",
    "art": "art/omi.png",
    "no": 9,
-   "set": "FH1"
-  },
-  {
-   "id": "uromi",
-   "type": "sonder",
-   "name": "Uromi",
-   "subtitle": "Unser Schutzengel",
-   "ability": "UROMIS SEGEN: Liegt offen vor dir. Einmal verhindert sie eine Schlimme Sache, dann wird sie abgelegt.",
-   "status": "fertig",
-   "image": "cards/uromi.png",
-   "qty": 1,
-   "motif": "Liebevolle ältere Dame auf weicher Wolke, warmes goldenes Licht, sanftes Lächeln",
-   "sim": "none",
-   "color": "#a57823",
-   "icon": "",
-   "art": "art/uromi.png",
-   "no": 129,
    "set": "FH1"
   },
   {
@@ -669,7 +652,7 @@
    "qty": 1,
    "motif": "Kopfhörer mit Musiknoten, Gegner schnarcht",
    "art": "art/s_hoerbuch.jpg",
-   "no": 130,
+   "no": 129,
    "icon": "kopfhoerer",
    "set": "FH1"
   },
@@ -684,7 +667,7 @@
    "qty": 1,
    "motif": "Strandliege, Sonnenschirm, Koffer, Palmen",
    "art": "art/s_suedurlaub.jpg",
-   "no": 131,
+   "no": 130,
    "set": "FH1"
   },
   {
@@ -698,7 +681,7 @@
    "qty": 1,
    "motif": "Aufblasbares Krokodil im Gartenpool, Wasserfontäne",
    "art": "art/s_pool.jpg",
-   "no": 132,
+   "no": 131,
    "icon": "welle",
    "set": "FH1"
   },
@@ -785,7 +768,7 @@
    "idea": "i105",
    "bonus": 2,
    "art": "art/s_kaubonbons.jpg",
-   "no": 133,
+   "no": 132,
    "icon": "bonbon",
    "set": "FH1"
   },
@@ -802,7 +785,7 @@
    "motif": "Kalte Colaflasche ohne Markenzeichen, Kohlensäureblasen sprudeln, Held jubelt und hat Superkräfte-Funken, Eltern im Hintergrund nicken widerwillig",
    "idea": "i106",
    "art": "art/s_cola.jpg",
-   "no": 134,
+   "no": 133,
    "icon": "getraenk",
    "set": "FH1"
   },
@@ -819,7 +802,7 @@
    "motif": "Kleine Kinderflasche mit braunem Saft ohne Markenzeichen, Strohhalm, Heiligenschein und ein 'zuckerfrei'-Herzchen, Held trinkt brav",
    "idea": "i107",
    "art": "art/s_kindercola.jpg",
-   "no": 135,
+   "no": 134,
    "icon": "getraenk",
    "set": "FH1"
   },
@@ -852,7 +835,7 @@
    "motif": "Blech mit dampfenden Pizzaschnecken, Käse zieht Fäden, ein Held strahlt und hat Superkraft-Funken um sich",
    "idea": "i109",
    "art": "art/s_pizzaschnecken.jpg",
-   "no": 136,
+   "no": 135,
    "icon": "pizza",
    "set": "FH1"
   },
@@ -869,7 +852,7 @@
    "motif": "Riesiger Brokkoli mit grimmigem Gesicht auf einem Teller, ein Held schaut angewidert und hält sich die Nase zu",
    "idea": "i110",
    "art": "art/s_brokkoli.jpg",
-   "no": 137,
+   "no": 136,
    "icon": "brokkoli",
    "set": "FH1"
   },
@@ -886,7 +869,7 @@
    "motif": "Riesige violette Aubergine mit fieser Grimasse auf einem Teller, ein Held schüttelt sich angewidert",
    "idea": "i111",
    "art": "art/s_aubergine.jpg",
-   "no": 138,
+   "no": 137,
    "icon": "aubergine",
    "set": "FH1"
   },
@@ -903,7 +886,7 @@
    "motif": "Ganzer Fisch mit Glubschaugen auf einem Teller, riecht grün, ein Held hält sich die Nase zu",
    "idea": "i111",
    "art": "art/s_fisch.jpg",
-   "no": 139,
+   "no": 138,
    "icon": "fisch",
    "set": "FH1"
   },
@@ -920,7 +903,7 @@
    "motif": "Riesiger Löffel mit giftgrüner, blubbernder Medizin, ein Held verzieht das ganze Gesicht",
    "idea": "i112",
    "art": "art/s_medikament.jpg",
-   "no": 140,
+   "no": 139,
    "icon": "pille",
    "set": "FH1"
   },
@@ -1008,7 +991,7 @@
    "motif": "Held mit einem dritten Arm, der aus dem Rücken wächst und eine zusätzliche Waffe hält, Held guckt überrascht",
    "idea": "i120",
    "art": "art/s_dritte_hand.jpg",
-   "no": 141,
+   "no": 140,
    "set": "FH1"
   },
   {
@@ -1344,7 +1327,7 @@
    "ability": "Einmalig im Kampf eine Münze werfen. Kopf: Kampf vorbei, keine Schlimme Sache, du ziehst eine Schatzkarte. Zahl: Wirf eine Handkarte ab.",
    "icon": "muenze",
    "idea": "i136",
-   "no": 142,
+   "no": 141,
    "set": "FH1",
    "art": "art/s_tcg.jpg"
   },
@@ -1361,7 +1344,7 @@
    "bonus": 2,
    "icon": "apfel",
    "idea": "i137",
-   "no": 143,
+   "no": 142,
    "set": "FH1",
    "art": "art/s_obstsalat.jpg"
   },
@@ -1377,7 +1360,7 @@
    "ability": "Einmalig: Die nächste Falle wirkt nicht bei dir. Würfle: Bei einer 1 zeigst du zusätzlich allen deine Handkarten.",
    "icon": "wuerfel",
    "idea": "i138",
-   "no": 144,
+   "no": 143,
    "set": "FH1",
    "art": "art/s_impfung.jpg"
   },
@@ -1868,7 +1851,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 145,
+   "no": 144,
    "art": "art/s_taschengeld.jpg"
   },
   {
@@ -1883,7 +1866,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 146,
+   "no": 145,
    "art": "art/s_mamajanein.jpg"
   },
   {
@@ -1898,7 +1881,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 147,
+   "no": 146,
    "art": "art/s_bonbon.jpg"
   },
   {
@@ -1913,7 +1896,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 148,
+   "no": 147,
    "art": "art/s_wunschzettel.jpg"
   },
   {
@@ -1928,7 +1911,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 149,
+   "no": 148,
    "art": "art/s_pflaster.jpg"
   },
   {
@@ -1943,7 +1926,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 150,
+   "no": 149,
    "art": "art/s_wuerfelglueck.jpg"
   },
   {
@@ -1958,7 +1941,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 151,
+   "no": 150,
    "art": "art/s_omikuss.jpg"
   },
   {
@@ -1973,7 +1956,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 152,
+   "no": 151,
    "art": "art/s_heimlichsuess.jpg"
   },
   {
@@ -1988,7 +1971,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 153,
+   "no": 152,
    "art": "art/s_ablenkung.jpg"
   },
   {
@@ -2003,7 +1986,7 @@
    "qty": 1,
    "set": "FH1",
    "sim": "none",
-   "no": 154,
+   "no": 153,
    "art": "art/s_zusammenhalt.jpg"
   },
   {
@@ -2697,7 +2680,7 @@
    "qty": 2,
    "motif": "Zwielichtiger Autoverkäufer mit breitem Grinsen und Klemmbrett, hinter ihm ein ramponiertes Auto mit Preisschild, Rauch aus der Motorhaube, Schild Sonderpreis!",
    "set": "FH1",
-   "no": 155,
+   "no": 154,
    "art": "art/s_gebrauchtwagen.jpg",
    "image": "cards/s_gebrauchtwagen.png"
   },
@@ -2711,7 +2694,7 @@
    "qty": 1,
    "motif": "Graue Regenwolke über einem Fahrrad in einer großen Pfütze",
    "sim": "none",
-   "no": 156,
+   "no": 155,
    "set": "FH1",
    "art": "art/e_regen.jpg",
    "image": "cards/e_regen.png"
@@ -2726,7 +2709,7 @@
    "qty": 1,
    "motif": "Liegestuhl, Sonnenbrille und Eis im Garten, strahlende Sonne",
    "sim": "none",
-   "no": 157,
+   "no": 156,
    "set": "FH1",
    "art": "art/e_ferien.jpg",
    "image": "cards/e_ferien.png"
@@ -2741,7 +2724,7 @@
    "qty": 1,
    "motif": "Riesiger klingelnder Wecker neben einer leeren Kaffeetasse",
    "sim": "none",
-   "no": 158,
+   "no": 157,
    "set": "FH1",
    "art": "art/e_montag.jpg",
    "image": "cards/e_montag.png"
@@ -2756,7 +2739,7 @@
    "qty": 1,
    "motif": "Brennende Kerze neben einem gezogenen Stromstecker und einer dunklen Stehlampe",
    "sim": "none",
-   "no": 159,
+   "no": 158,
    "set": "FH1",
    "art": "art/e_strom.jpg",
    "image": "cards/e_strom.png"
@@ -2771,7 +2754,7 @@
    "qty": 1,
    "motif": "Dampfender Kuchen auf einem gedeckten Tisch",
    "sim": "none",
-   "no": 160,
+   "no": 159,
    "set": "FH1",
    "art": "art/e_kuchen.jpg",
    "image": "cards/e_kuchen.png"
@@ -2786,7 +2769,7 @@
    "qty": 1,
    "motif": "Überladener Flohmarkttisch mit Trödel",
    "sim": "none",
-   "no": 161,
+   "no": 160,
    "set": "FH1",
    "art": "art/e_floh.jpg",
    "image": "cards/e_floh.png"
@@ -2801,7 +2784,7 @@
    "qty": 1,
    "motif": "Besen, Putzeimer und Lappen als wilder Haufen mit Seifenblasen",
    "sim": "none",
-   "no": 162,
+   "no": 161,
    "set": "FH1",
    "art": "art/e_putz.jpg",
    "image": "cards/e_putz.png"
@@ -2816,7 +2799,7 @@
    "qty": 1,
    "motif": "Bunter Stapel Geschenke mit Luftballons und Konfetti",
    "sim": "none",
-   "no": 163,
+   "no": 162,
    "set": "FH1",
    "art": "art/e_geburtstag.jpg",
    "image": "cards/e_geburtstag.png"
@@ -2831,7 +2814,7 @@
    "qty": 1,
    "motif": "Drei vollgepackte Autos Stoßstange an Stoßstange mit Abgaswölkchen",
    "sim": "none",
-   "no": 164,
+   "no": 163,
    "set": "FH1",
    "art": "art/e_stau.jpg",
    "image": "cards/e_stau.png"
@@ -2846,7 +2829,7 @@
    "qty": 1,
    "motif": "Wanderrucksack mit Wanderstock und einem hölzernen Wegweiser",
    "sim": "none",
-   "no": 165,
+   "no": 164,
    "set": "FH1",
    "art": "art/e_wandertag.jpg",
    "image": "cards/e_wandertag.png"
@@ -2861,7 +2844,7 @@
    "qty": 1,
    "motif": "Ein Haufen abgestellter Schuhe im Gras",
    "sim": "none",
-   "no": 166,
+   "no": 165,
    "set": "FH1",
    "art": "art/e_barfuss.jpg",
    "image": "cards/e_barfuss.png"
@@ -2876,7 +2859,7 @@
    "qty": 1,
    "motif": "Lange gedeckte Festtafel mit Girlanden und leckerem Essen, ohne Personen",
    "sim": "none",
-   "no": 167,
+   "no": 166,
    "set": "FH1",
    "art": "art/e_fest.jpg",
    "image": "cards/e_fest.png"
