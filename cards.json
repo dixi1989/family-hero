@@ -1200,7 +1200,8 @@
    "idea": "i128",
    "no": 23,
    "set": "FH1",
-   "art": "art/g_schaum.jpg"
+   "art": "art/g_schaum.jpg",
+   "oil": true
   },
   {
    "id": "g_konsole",
