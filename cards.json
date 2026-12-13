@@ -2479,7 +2479,9 @@
    "slot": "kopf",
    "no": 81,
    "art": "art/kl_schnorchel.jpg",
-   "image": "cards/kl_schnorchel.png"
+   "image": "cards/kl_schnorchel.png",
+   "oilHint": "ohne mensch",
+   "oil": true
   },
   {
    "id": "kl_alu",
@@ -2495,7 +2497,9 @@
    "slot": "kopf",
    "no": 82,
    "art": "art/kl_alu.jpg",
-   "image": "cards/kl_alu.png"
+   "image": "cards/kl_alu.png",
+   "oilHint": "aluhut vor einem alchemistenhintergrund, ohne mensch",
+   "oil": true
   },
   {
    "id": "kl_kochmuetze",
@@ -2511,7 +2515,9 @@
    "slot": "kopf",
    "no": 83,
    "art": "art/kl_kochmuetze.jpg",
-   "image": "cards/kl_kochmuetze.png"
+   "image": "cards/kl_kochmuetze.png",
+   "oilHint": "nur die mütze ohne mensch",
+   "oil": true
   },
   {
    "id": "kl_flipflops",
@@ -2527,7 +2533,8 @@
    "slot": "schuhe",
    "no": 84,
    "art": "art/kl_flipflops.jpg",
-   "image": "cards/kl_flipflops.png"
+   "image": "cards/kl_flipflops.png",
+   "oil": true
   },
   {
    "id": "kl_gummistiefel",
@@ -2543,7 +2550,9 @@
    "slot": "schuhe",
    "no": 85,
    "art": "art/kl_gummistiefel.jpg",
-   "image": "cards/kl_gummistiefel.png"
+   "image": "cards/kl_gummistiefel.png",
+   "oilHint": "einfache gelbe gummistiefen in einer pfütze im regen, keine frösche",
+   "oil": true
   },
   {
    "id": "kl_hasenohren",
