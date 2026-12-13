@@ -2752,7 +2752,7 @@
    "ability": "Heldenfähigkeiten gelten nicht.",
    "status": "idee",
    "qty": 1,
-   "motif": "Dunkles Wohnzimmer mit Kerze und gezogenem Stecker",
+   "motif": "Brennende Kerze neben einem gezogenen Stromstecker und einer dunklen Stehlampe",
    "sim": "none",
    "no": 159,
    "set": "FH1"
@@ -2791,7 +2791,7 @@
    "ability": "Jeder wirft 1 Handkarte ab.",
    "status": "idee",
    "qty": 1,
-   "motif": "Besen, Eimer und Putzlappen mitten im Chaos",
+   "motif": "Besen, Putzeimer und Lappen als wilder Haufen mit Seifenblasen",
    "sim": "none",
    "no": 162,
    "set": "FH1"
@@ -2817,7 +2817,7 @@
    "ability": "Weglaufen klappt erst ab 6.",
    "status": "idee",
    "qty": 1,
-   "motif": "Lange Autoschlange mit vollgepackten Dachgepäckträgern",
+   "motif": "Drei vollgepackte Autos Stoßstange an Stoßstange mit Abgaswölkchen",
    "sim": "none",
    "no": 164,
    "set": "FH1"
@@ -2830,7 +2830,7 @@
    "ability": "Weglaufen klappt schon ab 4.",
    "status": "idee",
    "qty": 1,
-   "motif": "Wanderweg mit Rucksack, Wanderstock und Wegweiser",
+   "motif": "Wanderrucksack mit Wanderstock und einem hölzernen Wegweiser",
    "sim": "none",
    "no": 165,
    "set": "FH1"
@@ -2856,7 +2856,7 @@
    "ability": "Wer im Kampf hilft, zieht sofort 1 Schatzkarte.",
    "status": "idee",
    "qty": 1,
-   "motif": "Lange Festtafel mit Girlanden im Garten",
+   "motif": "Lange gedeckte Festtafel mit Girlanden und leckerem Essen, ohne Personen",
    "sim": "none",
    "no": 167,
    "set": "FH1"
