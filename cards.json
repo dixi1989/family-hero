@@ -1701,7 +1701,8 @@
    "set": "FH1",
    "sim": "losewpn",
    "no": 30,
-   "art": "art/g_bohrer.jpg"
+   "art": "art/g_bohrer.jpg",
+   "oil": true
   },
   {
    "id": "g_waschmaschine",
@@ -1720,7 +1721,8 @@
    "sim": "loseshoe",
    "no": 31,
    "art": "art/g_waschmaschine.jpg",
-   "tag": "haushalt"
+   "tag": "haushalt",
+   "oil": true
   },
   {
    "id": "g_wlan",
@@ -1737,7 +1739,8 @@
    "bad": "Alles lahmgelegt: Du darfst eine Runde keine Sonderkarten spielen.",
    "set": "FH1",
    "no": 32,
-   "art": "art/g_wlan.jpg"
+   "art": "art/g_wlan.jpg",
+   "oil": true
   },
   {
    "id": "g_mathe",
@@ -1755,7 +1758,8 @@
    "set": "FH1",
    "sim": "malus2n",
    "no": 33,
-   "art": "art/g_mathe.jpg"
+   "art": "art/g_mathe.jpg",
+   "oil": true
   },
   {
    "id": "g_brennnessel",
@@ -1773,7 +1777,8 @@
    "set": "FH1",
    "sim": "malus2n",
    "no": 34,
-   "art": "art/g_brennnessel.jpg"
+   "art": "art/g_brennnessel.jpg",
+   "oil": true
   },
   {
    "id": "g_gewitter",
