@@ -329,7 +329,8 @@
    "art": "art/klotzpistole.jpg",
    "no": 52,
    "icon": "pistole",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "nerf",
@@ -346,7 +347,8 @@
    "art": "art/nerf.jpg",
    "no": 53,
    "icon": "pistole",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "kissen",
@@ -362,7 +364,8 @@
    "motif": "Gerolltes Sofakissen als Keule",
    "art": "art/kissen.jpg",
    "no": 54,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "schlappen",
@@ -1796,7 +1799,8 @@
    "set": "FH1",
    "sim": "lose1lvl",
    "no": 35,
-   "art": "art/g_gewitter.jpg"
+   "art": "art/g_gewitter.jpg",
+   "oil": true
   },
   {
    "id": "g_friseur",
@@ -1814,7 +1818,8 @@
    "set": "FH1",
    "sim": "losehead",
    "no": 36,
-   "art": "art/g_friseur.jpg"
+   "art": "art/g_friseur.jpg",
+   "oil": true
   },
   {
    "id": "g_ameisen",
@@ -1834,7 +1839,8 @@
    "tag": "insekt",
    "no": 37,
    "person": false,
-   "art": "art/g_ameisen.jpg"
+   "art": "art/g_ameisen.jpg",
+   "oil": true
   },
   {
    "id": "g_knoten",
@@ -1852,7 +1858,8 @@
    "set": "FH1",
    "sim": "norun",
    "no": 38,
-   "art": "art/g_knoten.jpg"
+   "art": "art/g_knoten.jpg",
+   "oil": true
   },
   {
    "id": "g_stau",
@@ -1871,7 +1878,8 @@
    "sim": "lose1lvl",
    "no": 39,
    "person": false,
-   "art": "art/g_stau.jpg"
+   "art": "art/g_stau.jpg",
+   "oil": true
   },
   {
    "id": "s_taschengeld",
@@ -2180,7 +2188,8 @@
    "sim": "loseitem",
    "tag": "insekt",
    "no": 40,
-   "art": "art/g_spinne.jpg"
+   "art": "art/g_spinne.jpg",
+   "oil": true
   },
   {
    "id": "g_reifen",
@@ -2198,7 +2207,8 @@
    "set": "FH1",
    "sim": "losevehicle",
    "no": 41,
-   "art": "art/g_reifen.jpg"
+   "art": "art/g_reifen.jpg",
+   "oil": true
   },
   {
    "id": "g_einkaufswagen",
@@ -2216,7 +2226,8 @@
    "set": "FH1",
    "sim": "malus2n",
    "no": 42,
-   "art": "art/g_einkaufswagen.jpg"
+   "art": "art/g_einkaufswagen.jpg",
+   "oil": true
   },
   {
    "id": "g_waescheberg",
@@ -2235,7 +2246,8 @@
    "sim": "losepants",
    "no": 43,
    "art": "art/g_waescheberg.jpg",
-   "tag": "haushalt"
+   "tag": "haushalt",
+   "oil": true
   },
   {
    "id": "g_schultasche",
@@ -2253,7 +2265,8 @@
    "set": "FH1",
    "sim": "malus3",
    "no": 44,
-   "art": "art/g_schultasche.jpg"
+   "art": "art/g_schultasche.jpg",
+   "oil": true
   },
   {
    "id": "g_hausmeister",
@@ -2271,7 +2284,8 @@
    "set": "FH1",
    "sim": "malus2n",
    "no": 45,
-   "art": "art/g_hausmeister.jpg"
+   "art": "art/g_hausmeister.jpg",
+   "oil": true
   },
   {
    "id": "g_huepfburg",
@@ -2289,7 +2303,8 @@
    "set": "FH1",
    "sim": "lose1lvl",
    "no": 46,
-   "art": "art/g_huepfburg.jpg"
+   "art": "art/g_huepfburg.jpg",
+   "oil": true
   },
   {
    "id": "g_kassenschlange",
@@ -2308,7 +2323,8 @@
    "sim": "loseitem",
    "person": false,
    "no": 47,
-   "art": "art/g_kassenschlange.jpg"
+   "art": "art/g_kassenschlange.jpg",
+   "oil": true
   },
   {
    "id": "g_elternabend",
@@ -2327,7 +2343,8 @@
    "sim": "loseitem",
    "person": false,
    "no": 48,
-   "art": "art/g_elternabend.jpg"
+   "art": "art/g_elternabend.jpg",
+   "oil": true
   },
   {
    "id": "g_zeugnis",
@@ -2345,7 +2362,8 @@
    "set": "FH1",
    "sim": "lose1lvl",
    "no": 49,
-   "art": "art/g_zeugnis.jpg"
+   "art": "art/g_zeugnis.jpg",
+   "oil": true
   },
   {
    "id": "g_schluckauf",
@@ -2363,7 +2381,8 @@
    "set": "FH1",
    "sim": "malus2n",
    "no": 50,
-   "art": "art/g_schluckauf.jpg"
+   "art": "art/g_schluckauf.jpg",
+   "oil": true
   },
   {
    "id": "g_verwandtschaft",
@@ -2382,7 +2401,8 @@
    "sim": "lose1lvl",
    "person": false,
    "no": 51,
-   "art": "art/g_verwandtschaft.jpg"
+   "art": "art/g_verwandtschaft.jpg",
+   "oil": true
   },
   {
    "id": "w_kochloeffel",
