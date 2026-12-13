@@ -580,7 +580,8 @@
    "motif": "Kind mit roten Punkten, Fieberthermometer, Taschentuchberg",
    "art": "art/f_hmf.jpg",
    "no": 100,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "f_hausaufgaben",
@@ -596,7 +597,8 @@
    "art": "art/f_hausaufgaben.jpg",
    "no": 101,
    "icon": "warnung",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "f_ueberstunden",
@@ -2667,7 +2669,9 @@
    "run": 1,
    "no": 97,
    "art": "art/v_bobbycar.jpg",
-   "image": "cards/v_bobbycar.png"
+   "image": "cards/v_bobbycar.png",
+   "oilHint": "ritter mit helm ohne gesicht sitzt drauf",
+   "oil": true
   },
   {
    "id": "v_roller",
@@ -2683,7 +2687,9 @@
    "run": 1,
    "no": 98,
    "art": "art/v_roller.jpg",
-   "image": "cards/v_roller.png"
+   "image": "cards/v_roller.png",
+   "oilHint": "ohne mensch, lehnt vor einer taverne wo sonst pferde angebunden werden",
+   "oil": true
   },
   {
    "id": "v_bagger",
@@ -2699,7 +2705,8 @@
    "run": -1,
    "no": 99,
    "art": "art/v_bagger.jpg",
-   "image": "cards/v_bagger.png"
+   "image": "cards/v_bagger.png",
+   "oil": true
   },
   {
    "id": "f_ichmuss",
