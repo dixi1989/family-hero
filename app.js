@@ -343,6 +343,7 @@ window.edit=id=>{const c=D.cards.find(x=>x.id===id),gg=c.type==='gegner';snap={i
   <label>Neues Bild (Gemini) hochladen</label><input type="file" accept="image/*" onchange="upImg('${id}',this.files[0])">
   <div class="box" style="margin:.7rem 0"><b>🎨 Gemini-Prompt</b> <small id="pmode">${hasPerson(c)?'👤 mit Person':'📦 nur Objekt'}</small>
   <label>Bild-Motiv<textarea oninput="qe('${id}','motif',this.value);pUp('${id}')">${esc(c.motif||'')}</textarea></label>
+  <label>Wichtige Vorgabe fürs Ölbild (KI-Zusatz, optional)<input value="${esc(c.oilHint||'')}" placeholder="z. B. Der Hund muss ein Dackel sein" oninput="qe('${id}','oilHint',this.value.trim()||null)"></label>
   <label><input type="checkbox" style="width:auto" ${hasPerson(c)?'checked':''} onchange="qe('${id}','person',this.checked);edit('${id}')"> Bild mit Person (sonst nur das Objekt)</label>
   <textarea id="pfull" rows="6" style="font-size:.78rem">${esc(promptFor(c))}</textarea>
   <div class="row"><button onclick="cp($('#pfull').value)">Prompt kopieren</button><button class="pri" onclick="gemCard('${id}')">→ Gemini</button><button onclick="styleRef('${hasPerson(c)?'person':'objekt'}')">Vorlage laden</button></div>
