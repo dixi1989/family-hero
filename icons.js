@@ -57,3 +57,30 @@ window.iconUrl=n=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(window.
 // Emojis aus früheren Versionen auf die neuen Icons abbilden
 window.EMOJI2ICON={'⚔️':'schwert','🗡️':'dolch','🛡️':'schild','🔫':'pistole','🏹':'bogen','👕':'shirt','👖':'hose','🧢':'muetze','👟':'schuh','🧦':'socke','🚗':'auto','🚜':'traktor','🏍️':'motorrad','🚲':'fahrrad','🛹':'skateboard','🍕':'pizza','🥦':'brokkoli','🍆':'aubergine','🐟':'fisch','💊':'pille','🥤':'getraenk','🍬':'bonbon','🧺':'korb','⚠️':'warnung','💥':'explosion','💤':'schlaf','⭐':'stern','✨':'funke','🔥':'feuer','⚽':'ball','🎮':'controller','🔧':'werkzeug','🧱':'ziegel','💩':'haufen','🏊':'welle','🎧':'kopfhoerer'};
 })();
+
+// Karten-Symbole im Ölgemälde-Stil: Stahl, Leder, Messing mit Licht von links oben
+(function(){
+const g=(id,a,b,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+const D=`<defs>${g('st','#f4f1e8','#9a9c9e','#3c3f44')}${g('le','#b9804a','#7a4a26','#33190b')}${g('br','#f6dd96','#B89246','#57401a')}${g('rd','#c2503f','#8B261D','#3d0d08')}${g('bn','#fbf3dc','#d8c494','#8a734a')}</defs>`;
+const o=(w=3)=>`stroke="#0B0A09" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const P=(d,f,w)=>`<path d="${d}" fill="url(#${f})" ${o(w)}/>`;
+const L=(d,c='#fff6d8',w=2,a=.7)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${a}"/>`;
+const K=(d,w=2.5)=>L(d,'#0B0A09',w,.85);
+const N=(...p)=>p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="url(#br)" ${o(1.2)}/>`).join('');
+// Panzerhandschuh
+const hand=P('M30 46 L30 21 Q35 14 40 21 L40 44 L42 44 L42 12 Q47 5 52 12 L52 44 L54 44 L54 14 Q59 7 64 14 L64 46 L66 47 L66 24 Q71 18 75 24 L75 60 Q74 72 68 76 L34 76 Q28 70 24 62 L12 46 Q11 38 19 39 L30 52 Z','st')
+ +K('M30 32 H40 M42 25 H52 M54 27 H64 M66 36 H75 M30 45 H40 M42 40 H52 M54 41 H64 M66 48 H75 M17 47 L24 42')+K('M32 56 Q52 50 73 57')+L('M33 23 V42 M45 14 V37 M57 16 V38 M69 26 V44')
+ +P('M32 74 H70 L78 94 Q52 99 24 94 Z','le')+P('M31 72 H71 L72 80 Q52 84 30 80 Z','br')+N([38,77],[52,78],[65,77]);
+const I={
+hand1:hand,
+hand2:`<g transform="translate(46 12) scale(.6)">${hand}</g><g transform="translate(54 12) scale(-.6 .6)">${hand}</g>`,
+shirt:P('M33 10 L12 22 L5 52 L20 57 L27 40 L25 92 Q50 98 75 92 L73 40 L80 57 L95 52 L88 22 L67 10 Q50 24 33 10Z','le')+K('M33 10 Q50 36 67 10 M27 40 L30 24 M73 40 L70 24')+L('M44 30 L56 38 M56 30 L44 38 M44 42 L56 50 M56 42 L44 50','#e8d3a0',2.4,.95)+P('M26 66 H74 V76 H26Z','rd')+P('M43 63 H57 V79 H43Z','br')+K('M50 66 V76')+N([31,85],[69,85]),
+hose:P('M27 8 H73 L80 92 L58 94 L50 44 L42 94 L20 92Z','le')+P('M26 8 H74 L75 21 H25Z','rd')+P('M42 6 H58 V23 H42Z','br')+K('M50 10 V19 M50 24 V42')+P('M24 60 L40 58 L41 72 L24 74Z','st',2.4)+P('M76 60 L60 58 L59 72 L76 74Z','st',2.4)+N([28,64],[36,63],[72,64],[64,63])+L('M33 27 L29 54'),
+schuh:P('M24 8 H56 L58 52 Q62 60 78 63 Q94 68 92 82 H18 Q22 50 24 8Z','le')+P('M20 8 Q40 2 60 8 L58 22 Q40 16 22 22Z','rd')+P('M16 80 H94 Q94 93 84 93 H54 L52 87 L44 93 H18Z','st')+P('M23 42 L58 40 L59 50 L22 52Z','le',2.4)+P('M36 38 H47 V54 H36Z','br',2.4)+L('M30 26 Q28 52 25 74')+K('M62 66 Q72 70 74 80'),
+helm:P('M45 16 Q58 -2 88 8 Q76 10 78 18 Q68 14 56 24Z','rd')+P('M18 52 Q18 14 50 13 Q82 14 82 52 L78 80 Q66 94 50 95 Q34 94 22 80Z','st')+P('M46 14 H54 V46 H46Z','br')+P('M17 44 H83 V56 H17Z','br')+P('M24 56 H76 L72 62 H28Z','st',2)+K('M28 50 H44 M56 50 H72',4.5)+K('M50 62 V94 M34 68 V80 M42 70 V84 M58 70 V84 M66 68 V80',3)+L('M27 38 Q30 22 44 19','#fff',3)+N([22,50],[78,50]),
+muetze:P('M14 66 Q14 22 50 14 Q86 22 86 66 Q50 56 14 66Z','le')+K('M50 15 Q40 36 38 60 M50 15 Q62 36 64 60')+P('M10 64 Q50 50 90 64 L88 82 Q50 68 12 82Z','rd')+P('M43 58 H57 V74 H43Z','br')+L('M24 52 Q28 30 46 21')+N([22,71],[78,71]),
+muenze:`<circle cx="50" cy="50" r="42" fill="url(#br)" ${o(3.5)}/><circle cx="50" cy="50" r="33" fill="none" ${o(2)}/>`+P('M50 24 L57 41 L75 42 L61 54 L66 72 L50 62 L34 72 L39 54 L25 42 L43 41Z','br',2.4)+L('M19 40 Q26 18 50 15','#fff',3),
+wuerfel:P('M50 8 L88 28 L50 48 L12 28Z','bn')+P('M12 28 L50 48 V92 L12 72Z','bn')+P('M88 28 L50 48 V92 L88 72Z','le')+[[50,28,6,3.5],[24,46,3.5,5],[38,72,3.5,5],[62,70,3.5,5],[69,60,3.5,5],[76,50,3.5,5]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#0B0A09"/>`).join('')
+};
+for(const k in I)if(window.ICONS[k])window.ICONS[k]=[window.ICONS[k][0],D+I[k]];
+})();

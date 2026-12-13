@@ -62,7 +62,7 @@ function draw(c,img,sc=1){
   else if(c.bonus)badge(fmt(c.bonus),'BONUS',149);
   else if(c.run>0&&c.run<50)badge(fmt(c.run),'FLUCHT',149);
   const ic=iconOf(c);
-  if(ic){x.fillStyle='#d9c295';x.beginPath();x.arc(W-149,279,64,0,7);x.fill();metal(x,R,W-213,215,W-85,343,64,9);if(ICOIMG[ic])x.drawImage(ICOIMG[ic],W-149-37,279-37,74,74);else{x.font='60px serif';x.fillStyle=PAL.schwarz;x.fillText(ic,W-149,282)}}
+  if(ic){const ig=x.createRadialGradient(W-170,258,6,W-149,279,68);ig.addColorStop(0,'#5a4632');ig.addColorStop(.6,'#261c13');ig.addColorStop(1,'#0B0A09');x.fillStyle=ig;x.beginPath();x.arc(W-149,279,64,0,7);x.fill();metal(x,R,W-213,215,W-85,343,64,9);if(ICOIMG[ic])x.drawImage(ICOIMG[ic],W-149-44,279-44,88,88);else{x.font='60px serif';x.fillStyle=PAL.schwarz;x.fillText(ic,W-149,282)}}
   // Textfeld
   const by=gg?822:872;parchment(x,R,76,by,W-76,1032);metal(x,R,76,by,W-76,1032,12,7);
   // Typschild auf der Kante zwischen Bild und Text
