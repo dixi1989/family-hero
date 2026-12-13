@@ -526,7 +526,9 @@
    "art": "art/gator.jpg",
    "no": 92,
    "icon": "auto",
-   "set": "FH1"
+   "set": "FH1",
+   "oilHint": "wie ein john deere gator mit klassischen grün gelb farbschema, von originalbild kann abgewichen werden",
+   "oil": true
   },
   {
    "id": "traktor",
@@ -543,7 +545,8 @@
    "art": "art/traktor.jpg",
    "no": 93,
    "icon": "traktor",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "quad",
@@ -560,7 +563,9 @@
    "art": "art/quad.jpg",
    "no": 94,
    "icon": "motorrad",
-   "set": "FH1"
+   "set": "FH1",
+   "oilHint": "elektro quad für kinder, vom originalbild kann abgewichen werden",
+   "oil": true
   },
   {
    "id": "f_hmf",
@@ -987,7 +992,9 @@
    "art": "art/v_skateboard.jpg",
    "no": 95,
    "icon": "skateboard",
-   "set": "FH1"
+   "set": "FH1",
+   "oilHint": "ritter auf dem skateboard, vom originalbild kann abgewichen werden",
+   "oil": true
   },
   {
    "id": "v_bmx",
@@ -1005,7 +1012,8 @@
    "art": "art/v_bmx.jpg",
    "no": 96,
    "icon": "fahrrad",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "s_dritte_hand",
