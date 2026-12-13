@@ -646,7 +646,8 @@
    "art": "art/k_uebernaechtigt.jpg",
    "no": 119,
    "icon": "schlaf",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "k_sportlich",
@@ -660,7 +661,9 @@
    "motif": "Held im Trainingsanzug mit Pokal, Stirnband",
    "art": "art/k_sportlich.jpg",
    "no": 120,
-   "set": "FH1"
+   "set": "FH1",
+   "oilHint": "ohne menschen",
+   "oil": true
   },
   {
    "id": "k_vollgefressen",
@@ -675,7 +678,8 @@
    "person": true,
    "art": "art/k_vollgefressen.jpg",
    "no": 121,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "s_hoerbuch",
@@ -690,7 +694,9 @@
    "art": "art/s_hoerbuch.jpg",
    "no": 129,
    "icon": "kopfhoerer",
-   "set": "FH1"
+   "set": "FH1",
+   "oilHint": "vom altern bild kann abgewichen werden. ein ritter mit kopfhörer der sich entspannt und eine gedankenblase die ihn auf einem einhorn zeigt",
+   "oil": true
   },
   {
    "id": "s_suedurlaub",
@@ -704,7 +710,9 @@
    "motif": "Strandliege, Sonnenschirm, Koffer, Palmen",
    "art": "art/s_suedurlaub.jpg",
    "no": 130,
-   "set": "FH1"
+   "set": "FH1",
+   "oilHint": "ohne mensch auf bild",
+   "oil": true
   },
   {
    "id": "s_pool",
@@ -719,7 +727,9 @@
    "art": "art/s_pool.jpg",
    "no": 131,
    "icon": "welle",
-   "set": "FH1"
+   "set": "FH1",
+   "oilHint": "ohne mensch auf bild",
+   "oil": true
   },
   {
    "id": "f_laugenstange",
@@ -2093,7 +2103,8 @@
    "set": "FH1",
    "person": true,
    "no": 122,
-   "art": "art/k_bastel.jpg"
+   "art": "art/k_bastel.jpg",
+   "oil": true
   },
   {
    "id": "k_schlau",
@@ -2108,7 +2119,8 @@
    "set": "FH1",
    "person": true,
    "no": 123,
-   "art": "art/k_schlau.jpg"
+   "art": "art/k_schlau.jpg",
+   "oil": true
   },
   {
    "id": "k_chaos",
@@ -2123,7 +2135,8 @@
    "set": "FH1",
    "person": true,
    "no": 124,
-   "art": "art/k_chaos.jpg"
+   "art": "art/k_chaos.jpg",
+   "oil": true
   },
   {
    "id": "k_ferien",
@@ -2138,7 +2151,8 @@
    "set": "FH1",
    "person": true,
    "no": 125,
-   "art": "art/k_ferien.jpg"
+   "art": "art/k_ferien.jpg",
+   "oil": true
   },
   {
    "id": "f_matsch",
@@ -2154,7 +2168,8 @@
    "sim": "noclothes",
    "person": true,
    "no": 112,
-   "art": "art/f_matsch.jpg"
+   "art": "art/f_matsch.jpg",
+   "oil": true
   },
   {
    "id": "f_verschlafen",
@@ -2170,7 +2185,8 @@
    "sim": "none",
    "person": true,
    "no": 113,
-   "art": "art/f_verschlafen.jpg"
+   "art": "art/f_verschlafen.jpg",
+   "oil": true
   },
   {
    "id": "f_standpauke",
@@ -2186,7 +2202,8 @@
    "sim": "lose1lvl4",
    "person": true,
    "no": 114,
-   "art": "art/f_standpauke.jpg"
+   "art": "art/f_standpauke.jpg",
+   "oil": true
   },
   {
    "id": "f_fernbedienung",
@@ -2202,7 +2219,8 @@
    "sim": "none",
    "person": true,
    "no": 115,
-   "art": "art/f_fernbedienung.jpg"
+   "art": "art/f_fernbedienung.jpg",
+   "oil": true
   },
   {
    "id": "f_hose",
@@ -2218,7 +2236,9 @@
    "sim": "losepants",
    "person": true,
    "no": 116,
-   "art": "art/f_hose.jpg"
+   "art": "art/f_hose.jpg",
+   "oilHint": "einem ritter bricht das metall am hinter und eine pinke unterhose mit ronten herzen schaut heraus",
+   "oil": true
   },
   {
    "id": "g_spinne",
@@ -2735,7 +2755,8 @@
    "person": true,
    "no": 117,
    "art": "art/f_ichmuss.jpg",
-   "image": "cards/f_ichmuss.png"
+   "image": "cards/f_ichmuss.png",
+   "oil": true
   },
   {
    "id": "f_akku",
@@ -2751,7 +2772,8 @@
    "person": true,
    "no": 118,
    "art": "art/f_akku.jpg",
-   "image": "cards/f_akku.png"
+   "image": "cards/f_akku.png",
+   "oil": true
   },
   {
    "id": "k_zocker",
@@ -2766,7 +2788,8 @@
    "person": true,
    "no": 126,
    "art": "art/k_zocker.jpg",
-   "image": "cards/k_zocker.png"
+   "image": "cards/k_zocker.png",
+   "oil": true
   },
   {
    "id": "k_turner",
@@ -2781,7 +2804,8 @@
    "person": true,
    "no": 127,
    "art": "art/k_turner.jpg",
-   "image": "cards/k_turner.png"
+   "image": "cards/k_turner.png",
+   "oil": true
   },
   {
    "id": "k_fussballer",
@@ -2796,7 +2820,8 @@
    "person": true,
    "no": 128,
    "art": "art/k_fussballer.jpg",
-   "image": "cards/k_fussballer.png"
+   "image": "cards/k_fussballer.png",
+   "oil": true
   },
   {
    "id": "s_gebrauchtwagen",
