@@ -47,7 +47,7 @@ function draw(c,img,sc=1){
   const nm=(c.name||'').toUpperCase();let s=fit(x,nm,62,610,TF);emboss(x,nm,W/2,c.subtitle?120:136,s);
   if(c.subtitle){fit(x,c.subtitle,29,600,BF);x.fillStyle='#000';x.fillText(c.subtitle,W/2+2,174);x.fillStyle='#ead8ac';x.fillText(c.subtitle,W/2,172)}
   // Bildfeld: Motiv mit warmer Lasur, Pinselstruktur und Hell-Dunkel
-  const wy1=gg?808:858;
+  const wy1=gg?796:846;
   x.save();x.beginPath();x.rect(76,208,W-152,wy1-208);x.clip();
   x.fillStyle=`rgb(${bg})`;x.fillRect(76,208,W-152,wy1-208);
   const sw=(x1-x0)/k0,sh=(y1-y0)/k0,k=Math.min((W-176)/sw,(wy1-228)/sh),dw=sw*k,dh=sh*k;
@@ -69,17 +69,17 @@ function draw(c,img,sc=1){
   const ic=iconOf(c);
   if(ic){const ig=x.createRadialGradient(W-170,258,6,W-149,279,68);ig.addColorStop(0,'#5a4632');ig.addColorStop(.6,'#261c13');ig.addColorStop(1,'#0B0A09');x.fillStyle=ig;x.beginPath();x.arc(W-149,279,64,0,7);x.fill();metal(x,R,W-213,215,W-85,343,64,9);if(ICOIMG[ic])x.drawImage(ICOIMG[ic],W-149-44,279-44,88,88);else{x.font='60px serif';x.fillStyle=PAL.schwarz;x.fillText(ic,W-149,282)}}
   // Textfeld
-  const by=gg?822:872;parchment(x,R,76,by,W-76,1032);metal(x,R,76,by,W-76,1032,12,7);
+  const by=gg?810:860;parchment(x,R,76,by,W-76,1020);metal(x,R,76,by,W-76,1020,12,7);
   // Typschild auf der Kante zwischen Bild und Text
   const tn=(TNAME[c.type]||'').toUpperCase();x.font=TF(22);const tw=x.measureText(tn).width+54;
   wood(x,R,W/2-tw/2,by-24,W/2+tw/2,by+14,8,col);metal(x,R,W/2-tw/2,by-24,W/2+tw/2,by+14,8,4);x.fillStyle='#f1dfae';x.fillText(tn,W/2,by-4);
   const head=(t,y)=>{x.font=TF(33);fit(x,t,33,600,TF);x.fillStyle='rgba(255,245,215,.8)';x.fillText(t,W/2+1,y+2);x.fillStyle=PAL.rot;x.fillText(t,W/2,y)};
   const body=(t,y,lines,size,lh)=>{let ls;do{x.font=BF(size);ls=wrap(x,t,610);if(ls.length<=lines)break;size-=1}while(size>20);x.fillStyle='#1c1208';ls.slice(0,lines).forEach((l,j)=>x.fillText(l,W/2,y+j*lh))};
-  if(gg){head('SCHLIMME SACHE',858);body(c.bad||'',903,2,31,34);
-    x.strokeStyle=PAL.rot;x.lineWidth=3;x.beginPath();x.moveTo(140,974);x.lineTo(W-140,974);x.stroke();x.fillStyle=PAL.schwarz;x.font=TF(27);x.fillText(`BEUTE: ${c.loot} KARTE${c.loot>1?'N':''}  •  ${c.levels||1} LEVEL`,W/2,1003)}
+  if(gg){head('SCHLIMME SACHE',846);body(c.bad||'',891,2,31,34);
+    x.strokeStyle=PAL.rot;x.lineWidth=3;x.beginPath();x.moveTo(140,962);x.lineTo(W-140,962);x.stroke();x.fillStyle=PAL.schwarz;x.font=TF(27);x.fillText(`BEUTE: ${c.loot} KARTE${c.loot>1?'N':''}  •  ${c.levels||1} LEVEL`,W/2,991)}
   else{const t=c.ability||(c.type==='waffe'?`${c.hands===2?'ZWEIHÄNDIG':c.hands===1?'EINHÄNDIG':'ZUBEHÖR'}: ${fmt(c.bonus||0)} im Kampf.`:c.type==='klamotte'?`RÜSTUNG: ${fmt(c.bonus||0)} im Kampf.`:'');const i=t.indexOf(':'),h=i>0&&i<28;
-    if(h){head(t.slice(0,i).toUpperCase(),914);body(t.slice(i+1).trim(),950,3,27,30)}else body(t,940,3,30,34)}
-  x.textBaseline='middle';x.fillStyle=PAL.gold;x.font=TF(17);x.textAlign='left';x.fillText((c.set||'FH1')+' ★',92,1054);
-  if(c.no){x.textAlign='right';x.fillText(c.no+'/'+cardTotal(),W-92,1054)}
+    if(h){head(t.slice(0,i).toUpperCase(),902);body(t.slice(i+1).trim(),938,3,27,30)}else body(t,928,3,30,34)}
+  x.textBaseline='middle';x.fillStyle=PAL.gold;x.font=TF(16);x.textAlign='left';x.fillText((c.set||'FH1')+' ★',92,1036);
+  if(c.no){x.textAlign='right';x.fillText(c.no+'/'+cardTotal(),W-92,1036)}
   x.restore();return cv}
 async function renderBlob(c,sc=1){await iconLoad(c);await Promise.all(['800 40px "Alegreya SC"','700 28px "EB Garamond"'].map(f=>document.fonts.load(f)));const cv=draw(c,await artBmp(c),sc);return new Promise(r=>cv.toBlob(r,'image/png'))}
