@@ -248,6 +248,26 @@ async function put(c,path,content,msg){
     await new Promise(z=>setTimeout(z,600*(t+1)))}
   throw new Error(path+': '+r.status+' '+(err.message||''))
 }
+// Alle Dateien in einem einzigen Commit (Git-Data-API), Bilder parallel hochladen
+async function gh(c,path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/${path}`,{...opt,headers:{...hdr(c),'Content-Type':'application/json'},cache:'no-store'});
+  if(!r.ok){const e=await r.json().catch(()=>({}));const er=new Error(path.split('/').slice(0,2).join('/')+': '+r.status+' '+(e.message||''));er.status=r.status;throw er}
+  return r.json()}
+async function commitFiles(c,files,dels,msg,prog){
+  const shas=[];let i=0,done=0;
+  const worker=async()=>{while(i<files.length){const k=i++;shas[k]=(await gh(c,'git/blobs',{method:'POST',body:JSON.stringify({content:files[k].content,encoding:'base64'})})).sha;prog(++done,files.length)}};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  const entries=files.map((f,k)=>({path:f.path,mode:'100644',type:'blob',sha:shas[k]}));
+  for(let t=0;t<3;t++){
+    const head=(await gh(c,'git/ref/heads/'+c.branch)).object.sha;
+    const base=(await gh(c,'git/commits/'+head)).tree.sha;
+    let tr;try{tr=await gh(c,'git/trees',{method:'POST',body:JSON.stringify({base_tree:base,tree:entries.concat(dels.map(p=>({path:p,mode:'100644',type:'blob',sha:null})))})})}
+    catch(e){if(!dels.length)throw e;dels=[];tr=await gh(c,'git/trees',{method:'POST',body:JSON.stringify({base_tree:base,tree:entries})})}
+    const nc=await gh(c,'git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:tr.sha,parents:[head]})});
+    try{await gh(c,'git/refs/heads/'+c.branch,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});return}
+    catch(e){if(e.status!==422||t===2)throw e;await new Promise(z=>setTimeout(z,800))}
+  }
+}
 async function saveRepo(){
   const c=conn();if(!c.token){toast('Erst Verbindung einrichten');$('#dlg').open&&$('#dlg').close();$('#btnConn').click();return null}
   let ok=false;const b=$('#btnRepo');b.disabled=true;b.textContent='Speichere…';
@@ -255,12 +275,17 @@ async function saveRepo(){
     const q=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/cards.json?ref=${c.branch}&_=${Date.now()}`,{headers:{...hdr(c),Accept:'application/vnd.github.raw+json'},cache:'no-store'});
     if(q.ok){const theirs=await q.json();theirs.ideas=theirs.ideas||[];norm(theirs);D=merge3(saved,D,theirs);saved=theirs;dirty()}
     else if(q.status!==404)throw new Error('Repo-Stand nicht lesbar ('+q.status+')');
-    const sg=Object.fromEntries(saved.cards.map(x=>[x.id,JSON.stringify(x)]));
-    for(const x of D.cards.filter(x=>x.art)){const path='cards/'+x.id+'.png';if(sg[x.id]!==JSON.stringify(x)||pending[x.art]||cardTotal()!==(saved.meta.total||saved.cards.length)){x.image=path;pending[path]=URL.createObjectURL(await renderBlob(x,1))}}
-    for(const [path,url] of Object.entries(pending)){
-      const blob=await (await fetch(url)).blob();await put(c,path,await b64blob(blob),'Karte '+path.split('/').pop());delete pending[path]}
-    await put(c,'cards.json',b64txt(JSON.stringify(D,null,1)+'\n'),'Kartendaten aktualisiert');
-    try{const a=await (await fetch('anleitung.html?'+Date.now())).text();await put(c,'ki.txt',b64txt(kiText(D,a)),'KI-Prüffassung aktualisiert')}catch(e){console.error('ki.txt',e)}
+    const sg=Object.fromEntries(saved.cards.map(x=>[x.id,JSON.stringify(x)])),sc=Object.fromEntries(saved.cards.map(x=>[x.id,x]));
+    const names=[],dels=[];
+    const todo=D.cards.filter(x=>x.art&&(sg[x.id]!==JSON.stringify(x)||pending[x.art]||cardTotal()!==(saved.meta.total||saved.cards.length)));
+    let n=0;for(const x of todo){b.textContent=`Karten ${++n}/${todo.length}`;const path='cards/'+x.id+'.png';x.image=path;pending[path]=URL.createObjectURL(await renderBlob(x,1));names.push(x.name)}
+    for(const x of D.cards){const o=sc[x.id];if(o&&o.art&&o.art!==x.art&&!pending[o.art])dels.push(o.art)}
+    const files=[];
+    for(const [path,url] of Object.entries(pending))files.push({path,content:await b64blob(await (await fetch(url)).blob())});
+    files.push({path:'cards.json',content:b64txt(JSON.stringify(D,null,1)+'\n')});
+    try{const a=await (await fetch('anleitung.html?'+Date.now())).text();files.push({path:'ki.txt',content:b64txt(kiText(D,a))})}catch(e){console.error('ki.txt',e)}
+    const msg=names.length?'Karten gespeichert: '+names.slice(0,6).join(', ')+(names.length>6?` und ${names.length-6} weitere`:''):'Kartendaten aktualisiert';
+    await commitFiles(c,files,[...new Set(dels)],msg,(d,t)=>{b.textContent=`Hochladen ${d}/${t}`});
     saved=JSON.parse(JSON.stringify(D));for(const p in pending)delete pending[p];dirty();toast('Im Repo gespeichert');ok=true;render();
   }catch(e){dirty();alert('Speichern fehlgeschlagen: '+e.message)}
   b.disabled=false;b.textContent='💾 Speichern';return ok;
