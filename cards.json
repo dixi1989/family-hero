@@ -2038,7 +2038,9 @@
    "set": "FH1",
    "sim": "none",
    "no": 148,
-   "art": "art/s_pflaster.jpg"
+   "art": "art/s_pflaster.jpg",
+   "oilHint": "nur das knie mit pflaster",
+   "oil": true
   },
   {
    "id": "s_wuerfelglueck",
@@ -2102,7 +2104,8 @@
    "set": "FH1",
    "sim": "none",
    "no": 152,
-   "art": "art/s_ablenkung.jpg"
+   "art": "art/s_ablenkung.jpg",
+   "oil": true
   },
   {
    "id": "s_zusammenhalt",
@@ -2117,7 +2120,8 @@
    "set": "FH1",
    "sim": "none",
    "no": 153,
-   "art": "art/s_zusammenhalt.jpg"
+   "art": "art/s_zusammenhalt.jpg",
+   "oil": true
   },
   {
    "id": "k_bastel",
@@ -2864,7 +2868,8 @@
    "set": "FH1",
    "no": 154,
    "art": "art/s_gebrauchtwagen.jpg",
-   "image": "cards/s_gebrauchtwagen.png"
+   "image": "cards/s_gebrauchtwagen.png",
+   "oil": true
   },
   {
    "id": "e_regen",
@@ -2879,7 +2884,9 @@
    "no": 155,
    "set": "FH1",
    "art": "art/e_regen.jpg",
-   "image": "cards/e_regen.png"
+   "image": "cards/e_regen.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_ferien",
@@ -2894,7 +2901,9 @@
    "no": 156,
    "set": "FH1",
    "art": "art/e_ferien.jpg",
-   "image": "cards/e_ferien.png"
+   "image": "cards/e_ferien.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_montag",
@@ -2909,7 +2918,9 @@
    "no": 157,
    "set": "FH1",
    "art": "art/e_montag.jpg",
-   "image": "cards/e_montag.png"
+   "image": "cards/e_montag.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_strom",
@@ -2924,7 +2935,9 @@
    "no": 158,
    "set": "FH1",
    "art": "art/e_strom.jpg",
-   "image": "cards/e_strom.png"
+   "image": "cards/e_strom.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_kuchen",
@@ -2939,7 +2952,9 @@
    "no": 159,
    "set": "FH1",
    "art": "art/e_kuchen.jpg",
-   "image": "cards/e_kuchen.png"
+   "image": "cards/e_kuchen.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_floh",
@@ -2954,7 +2969,9 @@
    "no": 160,
    "set": "FH1",
    "art": "art/e_floh.jpg",
-   "image": "cards/e_floh.png"
+   "image": "cards/e_floh.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_putz",
@@ -2969,7 +2986,9 @@
    "no": 161,
    "set": "FH1",
    "art": "art/e_putz.jpg",
-   "image": "cards/e_putz.png"
+   "image": "cards/e_putz.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_geburtstag",
@@ -2984,7 +3003,9 @@
    "no": 162,
    "set": "FH1",
    "art": "art/e_geburtstag.jpg",
-   "image": "cards/e_geburtstag.png"
+   "image": "cards/e_geburtstag.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_stau",
@@ -2999,7 +3020,9 @@
    "no": 163,
    "set": "FH1",
    "art": "art/e_stau.jpg",
-   "image": "cards/e_stau.png"
+   "image": "cards/e_stau.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_wandertag",
@@ -3014,7 +3037,9 @@
    "no": 164,
    "set": "FH1",
    "art": "art/e_wandertag.jpg",
-   "image": "cards/e_wandertag.png"
+   "image": "cards/e_wandertag.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_barfuss",
@@ -3029,7 +3054,9 @@
    "no": 165,
    "set": "FH1",
    "art": "art/e_barfuss.jpg",
-   "image": "cards/e_barfuss.png"
+   "image": "cards/e_barfuss.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   },
   {
    "id": "e_fest",
@@ -3044,7 +3071,9 @@
    "no": 166,
    "set": "FH1",
    "art": "art/e_fest.jpg",
-   "image": "cards/e_fest.png"
+   "image": "cards/e_fest.png",
+   "oilHint": "kein mensch auf dem bild",
+   "oil": true
   }
  ],
  "ideas": [
