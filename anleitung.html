@@ -40,9 +40,9 @@ footer{text-align:center;font-size:.9rem;margin-top:1.5rem}
 html,body{background:#e3cf9f}:root{--card:#f3e6c6}body{font-size:10pt;line-height:1.28}.wrap{max-width:none;padding:0}.page{background:#e3cf9f;border:0;border-radius:0;padding:9mm 14mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .noprint,.back,#anhang{display:none!important}
 header{display:flex;align-items:center;justify-content:center;gap:8mm;flex-wrap:wrap;padding-bottom:2mm;margin-bottom:2mm}header img{width:25mm}header p{margin:0}
-h1{font-size:18pt;margin:1mm 0}h2{font-size:13pt;margin:3mm 0 1.5mm;break-after:avoid}h3{font-size:11.5pt;margin:2mm 0 1mm;break-after:avoid}
+h1{font-size:18pt;margin:1mm 0}h2{font-size:12.5pt;margin:2.5mm 0 1.2mm;break-after:avoid}h3{font-size:11.5pt;margin:2mm 0 1mm;break-after:avoid}
 p{margin:1.5mm 0}ol,ul{margin:1.5mm 0}li{margin:.5mm 0}
-.backs img{width:20mm}
+.backs img{width:17mm}
 .kat{padding:.5mm 3mm;margin:.7mm 0;border-radius:2mm;break-inside:avoid}
 .icos{grid-template-columns:repeat(3,1fr);gap:2mm;break-inside:avoid}.ico{padding:1mm 2mm;gap:2mm;line-height:1.2}.ico i{width:11mm;height:11mm;border-width:2px}.ico i img{width:7.5mm;height:7.5mm}.ico i.wert{font-size:12pt}
 .held{grid-template-columns:repeat(5,1fr);max-width:150mm;margin:0 auto}.box,.held,tr{break-inside:avoid}.box{padding:1.5mm 4mm;margin:2mm 0}
@@ -95,28 +95,34 @@ footer{display:none}#beispiel,#zweispieler{break-inside:avoid}
 <ol><li><b>Tür aufdecken.</b> Zieh die oberste Türkarte und zeig sie allen.</li>
 <li><b>Gegner?</b> Dann gibt es sofort einen <b>Kampf</b>.</li>
 <li><b>Falle?</b> Sie trifft dich sofort. Was passiert, steht auf der Karte.</li>
-<li><b>Klasse?</b> Nimm sie auf die Hand.</li>
+<li><b>Klasse?</b> Nimm sie auf die Hand. Auslegen darfst du sie in deinem Zug, nur nicht im Kampf. Hast du schon eine, kommt die alte auf den Ablagestapel.</li>
 <li><b>Kein Kampf gehabt?</b> Dann darfst du entweder einen Gegner aus deiner Hand spielen und kämpfen oder eine zweite Türkarte <b>verdeckt</b> auf die Hand ziehen. Eine Falle auf der Hand darfst du jederzeit gegen einen Mitspieler spielen.</li>
-<li>Zwischendurch darfst du jederzeit Ausrüstung auslegen (siehe oben). </li><li><b>Zugende:</b> Du darfst höchstens <b>5 Karten</b> auf der Hand haben. Was zu viel ist, verschenkst du an den Spieler mit dem niedrigsten Level (bei Gleichstand suchst du aus). Bist du selbst ganz unten, wirfst du die Karten ab. Dann ist der nächste dran.</li></ol>
+<li><b>Ausrüstung</b> von der Hand auslegen darfst du jederzeit, auch im Kampf. Ausgelegtes tauschen oder zurück auf die Hand nehmen darfst du nur in deinem Zug und nicht im Kampf.</li><li><b>Zugende:</b> Du darfst höchstens <b>5 Karten</b> auf der Hand haben. Was zu viel ist, verschenkst du an den Spieler mit dem niedrigsten Level (bei Gleichstand suchst du aus). Bist du selbst ganz unten, wirfst du die Karten ab. Ausgelegte Karten zählen nicht mit. Wer Karten geschenkt bekommt, darf mehr als 5 haben, bis sein eigener Zug endet. Dann ist der nächste dran.</li></ol>
 
 <h2>Der Kampf</h2>
 <div class="box"><b class="k">Deine Stärke</b> = dein Level + alle Boni deiner ausgelegten Karten (Waffen, Klamotten, Fahrzeug) + Fähigkeiten und Sonderkarten.</div>
 <ul><li>Ist deine Stärke <b>höher</b> als die Stärke des Gegners, hast du gewonnen. Bei Gleichstand gewinnt der Gegner.</li>
 <li><b>Sieg:</b> Du steigst Level auf (meist +1, steht auf der Gegnerkarte) und ziehst so viele Schatzkarten, wie bei „Beute“ steht.</li>
-<li><b>Kinder:</b> Manche Gegner sind gegen Kinder stärker. Als Kinder zählen Der Große, Der Kleine und die Cousine.</li><li><b>Helfen:</b> Du darfst <b>einen</b> Mitspieler um Hilfe bitten. Seine Stärke (Level und Boni) zählt dann zu deiner dazu. Den Lohn handelt ihr aus, zum Beispiel eine Schatzkarte. Das Level bekommt nur der Kämpfer.</li>
+<li><b>Kinder:</b> Manche Gegner sind gegen Kinder stärker. Als Kinder zählen Der Große, Der Kleine und die Cousine.</li><li><b>Helfen:</b> Du darfst <b>einen</b> Mitspieler um Hilfe bitten. Er bringt sein Level, seine Ausrüstung und seine Heldenfähigkeit mit. Den Lohn handelt ihr aus, zum Beispiel eine Schatzkarte; er gilt nur bei einem Sieg. Das Level bekommt nur der Kämpfer. Müsst ihr weglaufen, würfelt nur der Kämpfer, und die Schlimme Sache trifft nur ihn.</li>
 <li><b>Ärgern:</b> Mitspieler dürfen den Kampf mit Karten schwerer machen, zum Beispiel mit einem Brokkoli (-1) oder dem bitteren Medikament (-3).</li>
-<li><b>Stärken:</b> Du darfst dich selbst mit Einmal-Karten stärken, zum Beispiel Cola (+3).</li></ul>
+<li><b>Stärken:</b> Du darfst dich selbst mit Einmal-Karten stärken, zum Beispiel Cola (+3). Einmal-Karten dürfen alle jederzeit spielen, auch im Zug anderer und mitten im Kampf, wenn auf der Karte nichts anderes steht.</li>
+<li><b>Nach dem Kampf</b> kommt der Gegner auf den Ablagestapel, egal ob du gewinnst, wegläufst oder ihn mit einer Karte loswirst. Level und Beute gibt es nur für einen Sieg.</li></ul>
 
 <h2>Weglaufen</h2>
-<p>Siehst du keine Chance, kannst du fliehen. <b>Würfle: Ab 5 entkommst du.</b> Ein Fahrzeug mit Flucht-Bonus (+) hilft dir dabei. Klappt es nicht, passiert die <b>Schlimme Sache</b> von der Gegnerkarte. Wer geflohen ist, bekommt weder Level noch Beute.</p>
+<p>Bist du nicht stärker als der Gegner, musst du weglaufen. <b>Würfle und zähle deine Flucht-Boni und -Mali dazu</b> (Fahrzeug, Klamotten, Klasse). <b>Bei 5 oder mehr entkommst du. Eine gewürfelte 6 klappt immer.</b> Klappt es nicht, passiert die <b>Schlimme Sache</b> von der Gegnerkarte. Darfst du laut einer Karte nicht weglaufen, trifft sie dich sofort. Wer weggelaufen ist, bekommt weder Level noch Beute.</p>
+
+<h2>Begriffe und Sonderfälle</h2>
+<ul><li><b>Zug</b>: wenn du dran bist. <b>Runde</b>: alle waren einmal dran. <b>Eine Runde lang</b> heißt bis zum Beginn deines nächsten Zuges. <b>Im nächsten Kampf</b> heißt in deinem nächsten eigenen Kampf.</li>
+<li><b>Abwerfen</b>: eine Handkarte auf den Ablagestapel legen. <b>Ablegen</b> oder <b>verlieren</b>: eine ausgelegte Karte auf den Ablagestapel legen. <b>Gegenstand</b>: eine ausgelegte Waffe, Klamotte oder ein Fahrzeug.</li>
+<li><b>Ablagestapel</b>: Türkarten und Schatzkarten haben je einen. Ist ein Stapel leer, mischt ihr seinen Ablagestapel und legt ihn als neuen Stapel hin.</li>
+<li><b>Letztes Level</b>: Level, die du ohne Kampf bekommst, bringen dich höchstens auf Level 9 (zu zweit 6).</li></ul>
 
 <section id="zweispieler"><h2>Zweispielerversion</h2>
 <p>Zu zweit gelten alle Regeln wie oben, mit zwei Ausnahmen:</p>
 <div class="box"><b class="k">Start:</b> Jeder zieht <b>4 Schatzkarten</b>.<br><b class="k">Ziel:</b> Wer zuerst <b>Level 7</b> erreicht, gewinnt. Das letzte Level gibt es auch hier nur durch einen Sieg im Kampf.</div></section>
 
 <h2>Für Fortgeschrittene: Ereignisse</h2>
-<p><b>Optional:</b> Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen. Ohne sie ist das Spiel vollständig.</p>
-<p>Zu Beginn jeder Runde deckt der Startspieler die oberste Ereigniskarte auf. Sie gilt <b>für alle</b>, bis in der nächsten Runde eine neue kommt. Ist der Stapel leer, wird er neu gemischt.</p>
+<p><b>Optional:</b> Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen. Ohne sie ist das Spiel vollständig. Zu Beginn jeder Runde deckt der Startspieler die oberste Ereigniskarte auf. Sie gilt <b>für alle</b>, bis in der nächsten Runde eine neue kommt. Ist der Stapel leer, wird er neu gemischt.</p>
 
 <!-- ANHANG Kartenliste: Anfang -->
 <details id="anhang"><summary>Anhang: Alle Karten im Detail</summary>

@@ -11,7 +11,7 @@ function equip(p){
   (p.noClothes?[]:p.items.filter(i=>i.type==='klamotte')).sort((a,c)=>c.bonus-a.bonus).forEach(i=>{const sl=i.slot||'koerper';if((cnt[sl]||0)<cap[sl]){cnt[sl]=(cnt[sl]||0)+1;b+=i.bonus;crun+=i.run||0}});
   const shoes=p.items.some(i=>i.type==='klamotte'&&i.slot==='schuhe'&&!i.noGuard);
   const v=p.items.filter(i=>i.type==='fahrzeug').sort((a,c)=>c.bonus-a.bonus)[0];
-  let run=crun;if(v){b+=v.bonus+(p.hero.sim==='vehicle2'?2:0);run+=v.run||0}
+  let run=crun;if(v){b+=v.bonus+(p.hero.sim==='vehicle2'?(p.hero.vehBonus??2):0);run+=v.run||0}
   return{fight:b,run,veh:v,shoes};
 }
 function strength(p,m){
@@ -44,6 +44,7 @@ function bad(p,m,deck){
   else if(e==='losewpn'){const i=p.items.map((x,k)=>[x,k]).filter(([x])=>x.type==='waffe').sort((a,b)=>b[0].bonus-a[0].bonus)[0];if(i)p.items.splice(i[1],1)}
   else if(e==='loseshoe'||e==='losehead'||e==='losepants'){const sl={loseshoe:'schuhe',losehead:'kopf',losepants:'koerper'}[e];const i=p.items.findIndex(x=>x.type==='klamotte'&&(x.slot||'koerper')===sl);if(i>=0)p.items.splice(i,1)}
   else if(e==='noclothes')p.noClothes=true;
+  else if(e==='lose2item'){for(let k=0;k<2;k++)if(p.items.length)p.items.splice(p.items.map((x,i)=>[x.bonus||0,i]).sort((a,b)=>a[0]-b[0])[0][1],1)}
   else if(e==='loseall'){if(p.hero.sim!=='keepitem'||Math.random()<.5)p.items=[]}
 }
 function run(cards,opts){
@@ -73,7 +74,7 @@ function run(cards,opts){
       const s=strength(p,m);
       if(s>ms){
         st.fight++;st.win++;win(p,m);
-      }else if(p.hero.sim==='talk8'&&ms<=7){st.talk++;if(items.length&&Math.random()<.5)p.items.push(drawT())}
+      }else if(p.hero.sim==='talk8'&&ms<=(p.hero.talkMax??7)){st.talk++;if(items.length&&Math.random()<.5)p.items.push(drawT())}
       else{
         st.fight++;
         const eq=equip(p);let need=p.hero.sim==='run3'?3:p.hero.sim==='run4'?4:5;
