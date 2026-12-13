@@ -44,13 +44,16 @@ window.oilPick=(i,id)=>{up[i].id=id;const c=D.cards.find(x=>x.id===id),im=$('#oi
 window.oilApply=async()=>{
   const l=up.filter(u=>u.id);let n=0;
   for(const u of l){const c=D.cards.find(x=>x.id===u.id);if(!c)continue;
-    try{const bmp=await decodeImg(u.f);const bw=bmp.width||bmp.naturalWidth,bh=bmp.height||bmp.naturalHeight,k=Math.min(1,1000/bw);
-      const cv=document.createElement('canvas');cv.width=Math.round(bw*k);cv.height=Math.round(bh*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
-      const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const path='art/'+c.id+'.jpg';
-      pending[path]=URL.createObjectURL(blob);c.art=path;c.image='cards/'+c.id+'.png';c.status='fertig';c.oil=true;n++}
+    try{await setOil(c,u.f);n++}
     catch(e){toast(c.name+': '+e.message)}}
   $('#dlg').close();dirty();render();toast(n+' Bilder gesetzt. Prüfen, dann 💾 Speichern.');
 };
+
+async function setOil(c,file){
+  const bmp=await decodeImg(file);const bw=bmp.width||bmp.naturalWidth,bh=bmp.height||bmp.naturalHeight,k=Math.min(1,1000/bw);
+  const cv=document.createElement('canvas');cv.width=Math.round(bw*k);cv.height=Math.round(bh*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const path='art/'+c.id+'.jpg';
+  pending[path]=URL.createObjectURL(blob);c.art=path;c.image='cards/'+c.id+'.png';c.status='fertig';c.oil=true}
 
 // ---------- Kasten in der Übersicht ----------
 const prev=VIEWS.uebersicht;
@@ -63,5 +66,77 @@ VIEWS.uebersicht=()=>{const all=withArt().length,done=all-open_().length,pct=all
   <label style="margin:0"><input type="file" accept="image/*" multiple hidden onchange="oilFiles(this.files);this.value=''"><span style="display:inline-block;padding:.45rem .9rem;border:2px solid var(--ink,#281909);border-radius:10px;cursor:pointer">📥 Neue Bilder hochladen</span></label></div>
   <details style="margin-top:.6rem"><summary>Prompt anpassen</summary><textarea style="min-height:180px" onchange="oilPromptSet(this.value)">${esc(oilPrompt())}</textarea><small>Hinter dem Prompt hängt die Seite automatisch „Motiv: …“ der jeweiligen Karte an.</small></details>
   </div>`+prev()};
+
+// ---------- KI-Bilder direkt über die Gemini-API ----------
+const KEYK='fhGeminiKey',MODK='fhGeminiModel';
+const MODELS={'gemini-3.1-flash-image':['Gemini 3.1 Flash Image (Nano Banana 2)',0.067],'gemini-3.1-flash-lite-image':['Gemini 3.1 Flash-Lite Image (günstiger)',0.034],'gemini-3-pro-image':['Gemini 3 Pro Image (teuer, beste Qualität)',0.134]};
+const ai={res:{},running:false,stop:false,count:0,log:''};
+const key=()=>localStorage.getItem(KEYK)||'',model=()=>localStorage.getItem(MODK)||'gemini-3.1-flash-image';
+const toB64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+async function artB64(c){ // altes Bild verkleinert als JPEG (spart Tokens)
+  const src=pending[c.art]||(c.art+'?v='+Date.now());const bmp=await decodeImg(await (await fetch(src)).blob());
+  const bw=bmp.width||bmp.naturalWidth,bh=bmp.height||bmp.naturalHeight,k=Math.min(1,1024/Math.max(bw,bh));
+  const cv=document.createElement('canvas');cv.width=Math.round(bw*k);cv.height=Math.round(bh*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  return toB64(await new Promise(r=>cv.toBlob(r,'image/jpeg',.9)))}
+function findImg(o){ // Bild in beliebiger Antwortform finden
+  if(!o||typeof o!=='object')return null;
+  const d=o.inlineData||o.inline_data;if(d&&d.data)return{data:d.data,mime:d.mimeType||d.mime_type||'image/png'};
+  if(o.type==='image'&&typeof o.data==='string')return{data:o.data,mime:o.mime_type||'image/png'};
+  for(const v of Object.values(o)){const r=findImg(v);if(r)return r}return null}
+async function callGemini(prompt,b64){
+  const h={'Content-Type':'application/json','x-goog-api-key':key()},base='https://generativelanguage.googleapis.com/v1beta/';
+  let r=await fetch(base+'models/'+model()+':generateContent',{method:'POST',headers:h,body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:b64}}]}],generationConfig:{responseModalities:['TEXT','IMAGE'],imageConfig:{aspectRatio:'1:1',imageSize:'1K'}}})});
+  if(r.status===404||r.status===400&&!(await r.clone().text()).includes('API key')){ // neuere Schnittstelle versuchen
+    const r2=await fetch(base+'interactions',{method:'POST',headers:h,body:JSON.stringify({model:model(),input:[{type:'text',text:prompt},{type:'image',mime_type:'image/jpeg',data:b64}],response_format:{type:'image',aspect_ratio:'1:1',image_size:'1K'}})});
+    if(r2.ok)r=r2}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  const img=findImg(j);if(!img){const t=JSON.stringify(j).match(/"text":\s*"([^"]{0,160})/);throw new Error('Kein Bild in der Antwort'+(t?': '+t[1]:''))}
+  return await (await fetch('data:'+img.mime+';base64,'+img.data)).blob()}
+async function preview(c,blob){const t={...c,art:'ki/'+c.id+Date.now(),oil:true};pending[t.art]=URL.createObjectURL(blob);try{return URL.createObjectURL(await renderBlob(t,.45))}finally{delete pending[t.art]}}
+window.aiRun=async(ids,extra)=>{
+  if(!key())return toast('Erst den API-Schlüssel eintragen');if(ai.running)return toast('Läuft schon');
+  const cards=ids.map(id=>D.cards.find(c=>c.id===id)).filter(c=>c&&c.art);ai.running=true;ai.stop=false;render();
+  let i=0;const one=async()=>{while(i<cards.length&&!ai.stop){const c=cards[i++];ai.res[c.id]={state:'läuft'};aiDraw();
+    try{const ex=extra!=null?extra:(ai.res[c.id]&&ai.res[c.id].extra)||'';const p=oilPrompt()+'\n\nMotiv: '+(c.motif||c.name)+(ex?'\n\nZusätzlich: '+ex:'');
+      const blob=await callGemini(p,await artB64(c));ai.count++;ai.res[c.id]={state:'fertig',blob,url:await preview(c,blob),extra:ex}}
+    catch(e){ai.res[c.id]={state:'Fehler',err:e.message};if(/API key|PERMISSION|billing|quota|429/i.test(e.message))ai.stop=true}
+    aiDraw()}};
+  await Promise.all([one(),one()]);ai.running=false;render()};
+window.aiNext=n=>aiRun(open_().filter(c=>!ai.res[c.id]).slice(0,n).map(c=>c.id));
+window.aiTake=async id=>{const r=ai.res[id],c=D.cards.find(x=>x.id===id);if(!r||!r.blob)return;await setOil(c,r.blob);delete ai.res[id];dirty();render();toast(c.name+' übernommen, noch speichern')};
+window.aiTakeAll=async()=>{let n=0;for(const id of Object.keys(ai.res))if(ai.res[id].blob){await setOil(D.cards.find(x=>x.id===id),ai.res[id].blob);delete ai.res[id];n++}dirty();render();toast(n+' Bilder übernommen. Jetzt 💾 Speichern.')};
+window.aiStop=()=>{ai.stop=true;toast('Stoppt nach den laufenden Bildern')};
+window.aiDrop=id=>{delete ai.res[id];aiDraw()};
+window.aiAgain=id=>{const ex=prompt('Zusatz für diesen Versuch (z. B. „Figur näher heran“), leer lassen für ohne:',(ai.res[id]&&ai.res[id].extra)||'');if(ex===null)return;aiRun([id],ex)};
+window.aiKey=v=>{localStorage.setItem(KEYK,v.trim());render()};
+window.aiModel=v=>{localStorage.setItem(MODK,v);render()};
+function aiDraw(){const g=$('#aiGrid');if(!g)return;
+  const ids=Object.keys(ai.res);const ok=ids.filter(id=>ai.res[id].blob).length;
+  $('#aiInfo')&&($('#aiInfo').textContent=`${ai.count} Bilder erzeugt in dieser Sitzung, ca. ${(ai.count*MODELS[model()][1]).toFixed(2)} $.`+(ai.running?' Läuft …':''));
+  g.innerHTML=ids.map(id=>{const c=D.cards.find(x=>x.id===id),r=ai.res[id];
+    return `<div class="box" style="margin:.4rem 0"><b>${esc(c.name)}</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.3rem 0"><img src="${esc(imgSrc(c))}" style="width:100%;min-width:0;border-radius:8px">${r.url?`<img src="${r.url}" style="width:100%;min-width:0;border-radius:8px">`:`<div style="align-self:center;text-align:center">${r.state==='läuft'?'⏳ wird gemalt …':'⚠ '+esc(r.err||r.state)}</div>`}</div>
+    <div class="row">${r.blob?`<button class="pri" onclick="aiTake('${id}')">Übernehmen</button>`:''}${r.state!=='läuft'?`<button onclick="aiAgain('${id}')">Nochmal</button><button onclick="aiDrop('${id}')">Verwerfen</button>`:''}</div></div>`}).join('')+(ok>1?`<button class="pri" onclick="aiTakeAll()">Alle ${ok} übernehmen</button>`:'')}
+const ORDER=Object.entries(TABS);for(const k in TABS)delete TABS[k];
+for(const [k,v] of ORDER){TABS[k]=v;if(k==='karten')TABS.ki='🤖 KI-Bilder'}
+VIEWS.ki=()=>{const all=withArt().length,left=open_().length,m=MODELS[model()];
+  return `<h2>🤖 KI-Bilder über die Gemini-API</h2>
+  <p>Die Seite schickt jedes alte Kartenbild mit dem Ölgemälde-Prompt an Gemini und zeigt das Ergebnis gleich auf der Karte. Du entscheidest pro Bild, übernimmst und speicherst wie gewohnt. Der Schlüssel bleibt nur in diesem Browser.</p>
+  <div class="box"><label>API-Schlüssel (Google AI Studio)</label><input type="password" placeholder="AIza…" value="${esc(key())}" onchange="aiKey(this.value)" autocomplete="off">
+  <label>Modell</label><select style="max-width:100%" onchange="aiModel(this.value)">${Object.entries(MODELS).map(([k,v])=>`<option value="${k}" ${k===model()?'selected':''}>${v[0]} · ca. ${v[1]} $ pro Bild</option>`).join('')}</select>
+  <p style="margin:.4rem 0"><small>${all-left} von ${all} Bildern umgestellt, ${left} offen. Alle offenen kosten etwa ${(left*m[1]).toFixed(2)} $ (ohne Wiederholungen).</small></p>
+  <div class="row"><button class="pri" ${ai.running?'disabled':''} onclick="aiNext(1)">1 Karte</button><button ${ai.running?'disabled':''} onclick="aiNext(5)">Nächste 5</button><button ${ai.running?'disabled':''} onclick="aiNext(20)">Nächste 20</button>${ai.running?`<button onclick="aiStop()">Stopp</button>`:''}
+  <select style="width:auto;flex:1;min-width:150px;max-width:100%" onchange="if(this.value)aiRun([this.value]);this.value=''"><option value="">Bestimmte Karte …</option>${withArt().sort((a,b)=>a.no-b.no).map(c=>`<option value="${c.id}">${esc(c.name)}${c.oil?' ✓':''}</option>`).join('')}</select></div>
+  <p id="aiInfo" style="margin:.4rem 0 0"><small></small></p></div>
+  <div id="aiGrid"></div>
+  <details style="margin-top:1rem"><summary><b>So bekommst du den API-Schlüssel</b></summary><ol>
+  <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> öffnen und mit deinem Google-Konto anmelden.</li>
+  <li><b>„API-Schlüssel erstellen“</b> wählen und dabei ein neues Projekt anlegen lassen (z. B. „Family Heroes“).</li>
+  <li><b>Abrechnung einrichten:</b> Bildmodelle laufen nur im kostenpflichtigen Tarif. In AI Studio beim Schlüssel bzw. unter „Billing“ ein Zahlungskonto oder Guthaben hinterlegen.</li>
+  <li><b>Ausgaben begrenzen:</b> In der Google-Cloud-Konsole unter „Abrechnung → Budgets und Benachrichtigungen“ ein Budget setzen, z. B. 15 €.</li>
+  <li><b>Schlüssel absichern:</b> In der Cloud-Konsole unter „APIs und Dienste → Anmeldedaten“ den Schlüssel öffnen, bei „Websites“ <code>https://dixi1989.github.io/*</code> eintragen und die API auf „Generative Language API“ beschränken.</li>
+  <li>Schlüssel kopieren und oben einfügen. Erst mit <b>1 Karte</b> testen.</li></ol></details>
+  <details><summary>Prompt anpassen</summary><textarea style="min-height:180px" onchange="oilPromptSet(this.value)">${esc(oilPrompt())}</textarea></details>`};
+AFTER.ki=()=>aiDraw();
 if(typeof D!=='undefined'&&D)render();
 })();
