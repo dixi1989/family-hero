@@ -71,10 +71,11 @@
    "motif": "Weise Heldin auf Sessel-Thron, Notizblock als Zauberbuch, ruhiges Leuchten",
    "sim": "talk8",
    "color": "#6a3c6e",
-   "art": "art/mama.png",
+   "art": "art/mama.jpg",
    "no": 1,
    "set": "FH1",
-   "talkMax": 6
+   "talkMax": 6,
+   "oil": true
   },
   {
    "id": "papa",
@@ -107,9 +108,10 @@
    "kid": true,
    "simP": 0.33,
    "color": "#a82d28",
-   "art": "art/grosser.png",
+   "art": "art/grosser.jpg",
    "no": 3,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "kleiner",
@@ -126,7 +128,8 @@
    "color": "#237346",
    "art": "art/kleiner.jpg",
    "no": 4,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "cousine",
@@ -141,9 +144,10 @@
    "sim": "fight1",
    "kid": true,
    "color": "#b03c78",
-   "art": "art/cousine.png",
+   "art": "art/cousine.jpg",
    "no": 5,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "tante",
@@ -157,9 +161,10 @@
    "motif": "Bastelfee mit Flügeln, Heißklebepistole als Zauberstab, Münzen und Glitzer",
    "sim": "fight1",
    "color": "#147d7d",
-   "art": "art/tante.png",
+   "art": "art/tante.jpg",
    "no": 6,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "onkel",
@@ -173,9 +178,10 @@
    "motif": "Mechaniker-Held mit riesigem Schraubenschlüssel neben verdächtig zusammengeflicktem Kleinwagen",
    "sim": "keepitem",
    "color": "#50555f",
-   "art": "art/onkel.png",
+   "art": "art/onkel.jpg",
    "no": 7,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "opa",
@@ -189,10 +195,11 @@
    "motif": "Jubelnder Held auf grünem Traktor mit rot-weißem Fanschal",
    "sim": "vehicle2",
    "color": "#3c6928",
-   "art": "art/opa.png",
+   "art": "art/opa.jpg",
    "no": 8,
    "set": "FH1",
-   "vehBonus": 1
+   "vehBonus": 1,
+   "oil": true
   },
   {
    "id": "omi",
@@ -206,9 +213,10 @@
    "motif": "Küchen-Heldin mit Kochlöffel und dampfendem Topf, Peace-Zeichen mit zwei Fingern vor dem Mund",
    "sim": "fight1",
    "color": "#be5a1e",
-   "art": "art/omi.png",
+   "art": "art/omi.jpg",
    "no": 9,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "nachbar",
@@ -224,9 +232,10 @@
    "qty": 3,
    "motif": "Grimmiger Nachbar im Bademantel mit Besen",
    "sim": "malus2",
-   "art": "art/nachbar.png",
+   "art": "art/nachbar.jpg",
    "no": 11,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "erzieherin",
@@ -242,9 +251,10 @@
    "qty": 3,
    "motif": "Strenge Erzieherin mit riesiger Aufräumkiste",
    "sim": "none",
-   "art": "art/erzieherin.png",
+   "art": "art/erzieherin.jpg",
    "no": 12,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "verkaeufer",
@@ -260,9 +270,10 @@
    "qty": 2,
    "motif": "Zwielichtiger Online-Verkäufer mit wackeligem Paketstapel",
    "sim": "loseitem",
-   "art": "art/verkaeufer.png",
+   "art": "art/verkaeufer.jpg",
    "no": 13,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "lehrer",
@@ -279,9 +290,10 @@
    "qty": 2,
    "motif": "Lehrer mit gigantischem Rotstift",
    "sim": "lose1lvl",
-   "art": "art/lehrer.png",
+   "art": "art/lehrer.jpg",
    "no": 14,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "finanzamt",
@@ -297,9 +309,10 @@
    "qty": 1,
    "motif": "Finanzamt-Monster aus Aktenordnern mit Stempelfäusten",
    "sim": "lose2item",
-   "art": "art/finanzamt.png",
+   "art": "art/finanzamt.jpg",
    "no": 15,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "klotzpistole",
@@ -754,7 +767,8 @@
    "idea": "i104",
    "art": "art/g_baum.jpg",
    "no": 16,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "s_kaubonbons",
@@ -1085,7 +1099,8 @@
    "levels": 1,
    "bad": "Du bist knallrot: Im nächsten Kampf -2.",
    "sim": "malus2n",
-   "art": "art/g_49181.jpg"
+   "art": "art/g_49181.jpg",
+   "oil": true
   },
   {
    "id": "g_staubsauger",
@@ -1104,7 +1119,8 @@
    "idea": "i124",
    "no": 19,
    "set": "FH1",
-   "art": "art/g_staubsauger.jpg"
+   "art": "art/g_staubsauger.jpg",
+   "oil": true
   },
   {
    "id": "g_wecker",
@@ -1123,7 +1139,8 @@
    "idea": "i125",
    "no": 20,
    "set": "FH1",
-   "art": "art/g_wecker.jpg"
+   "art": "art/g_wecker.jpg",
+   "oil": true
   },
   {
    "id": "g_legostein",
@@ -1143,7 +1160,8 @@
    "idea": "i126",
    "no": 21,
    "set": "FH1",
-   "art": "art/g_legostein.jpg"
+   "art": "art/g_legostein.jpg",
+   "oil": true
   },
   {
    "id": "g_hund",
@@ -1162,7 +1180,8 @@
    "idea": "i127",
    "no": 22,
    "set": "FH1",
-   "art": "art/g_hund.jpg"
+   "art": "art/g_hund.jpg",
+   "oil": true
   },
   {
    "id": "g_schaum",
@@ -1639,7 +1658,8 @@
    "idea": "i153",
    "no": 10,
    "set": "FH1",
-   "art": "art/bestie.jpg"
+   "art": "art/bestie.jpg",
+   "oil": true
   },
   {
    "id": "f_nurlevel",
