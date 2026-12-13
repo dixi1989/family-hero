@@ -155,7 +155,7 @@ Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen
 # Karten
 
 ## Helden: 10 verschiedene, 10 im Deck
-- [1] Mama | Untertitel: Weise vom Sessel | LASS UNS REDEN: Gegner bis Stärke 7 geht einfach, ohne Level. Münzwurf: Kopf = Schatzkarte. | Bild: https://dixi1989.github.io/family-hero/cards/mama.png
+- [1] Mama | Untertitel: Weise vom Sessel | LASS UNS REDEN: Gegner bis Stärke 6 geht einfach, ohne Level. Münzwurf: Kopf = Schatzkarte. | Bild: https://dixi1989.github.io/family-hero/cards/mama.png
 - [2] Papa | Untertitel: Held der IT | NEUSTART: Einmal pro Kampf oder Flucht neu würfeln. Münzwurf zu Beginn: Bei Kopf startest du mit einer Schatzkarte mehr. | Bild: https://dixi1989.github.io/family-hero/cards/papa.png
 - [3] Der Große | Untertitel: Ritter vom Bolzplatz | VOLLTREFFER: Im Kampf würfeln, bei 5 oder 6 gibt es +3. | Bild: https://dixi1989.github.io/family-hero/cards/grosser.png
 - [4] Der Kleine | Untertitel: Turn-Ninja | SALTO: Entkommt schon mit 4 oder höher. Münzwurf: Bei Kopf gibt es eine Schatzkarte. | Bild: https://dixi1989.github.io/family-hero/cards/kleiner.png

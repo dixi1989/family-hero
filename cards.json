@@ -64,7 +64,7 @@
    "type": "held",
    "name": "Mama",
    "subtitle": "Weise vom Sessel",
-   "ability": "LASS UNS REDEN: Gegner bis Stärke 7 geht einfach, ohne Level. Münzwurf: Kopf = Schatzkarte.",
+   "ability": "LASS UNS REDEN: Gegner bis Stärke 6 geht einfach, ohne Level. Münzwurf: Kopf = Schatzkarte.",
    "status": "fertig",
    "image": "cards/mama.png",
    "qty": 1,
@@ -73,7 +73,8 @@
    "color": "#6a3c6e",
    "art": "art/mama.png",
    "no": 1,
-   "set": "FH1"
+   "set": "FH1",
+   "talkMax": 6
   },
   {
    "id": "papa",
