@@ -1220,7 +1220,8 @@
    "idea": "i129",
    "no": 24,
    "set": "FH1",
-   "art": "art/g_konsole.jpg"
+   "art": "art/g_konsole.jpg",
+   "oil": true
   },
   {
    "id": "g_wespen",
