@@ -20,3 +20,4 @@ Nachbar 4 | Erzieherin 6 | Online-Verkäufer 8 | Lehrer 12 (gegen Kinder +3) | F
 ## Runde und Zugende
 - Ereigniskarten (optional, für Fortgeschrittene): eigener Stapel, der Startspieler deckt pro Runde eine auf, sie gilt für alle.
 - Am Zugende höchstens 5 Handkarten, Überzählige an das niedrigste Level.
+- Start: 2 Schatzkarten, zu dritt 3, zu zweit 4.
