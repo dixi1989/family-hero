@@ -1,7 +1,7 @@
 // Kartenlook "Ölgemälde": Leder, Holz, gealtertes Metall, Pergament, geprägte Serifenschrift
 const PAL={rot:'#8B261D',gold:'#B89246',schwarz:'#0B0A09'};
-Object.assign(COL,{held:'#1f3550',gegner:'#8B261D',waffe:'#4a3220',klamotte:'#432a45',fahrzeug:'#27432b',falle:'#6e3d10',klasse:'#1d4444',sonder:'#6b5220'});
-const TNAME={held:'Held',gegner:'Gegner',waffe:'Waffe',klamotte:'Klamotten',fahrzeug:'Fahrzeug',falle:'Falle',klasse:'Klasse',sonder:'Sonderkarte'};
+Object.assign(COL,{held:'#1f3550',gegner:'#8B261D',waffe:'#4a3220',klamotte:'#432a45',fahrzeug:'#27432b',falle:'#6e3d10',klasse:'#1d4444',sonder:'#6b5220',ereignis:'#3d4a52'});
+const TNAME={held:'Held',gegner:'Gegner',waffe:'Waffe',klamotte:'Klamotten',fahrzeug:'Fahrzeug',falle:'Falle',klasse:'Klasse',sonder:'Sonderkarte',ereignis:'Ereignis'};
 const seed=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}};
 // feines Korn statt Pinselstreifen: ruhiger Hintergrund
 function grain(x,R,a,b,w,h){for(let i=0;i<w*h/140;i++){x.fillStyle=R()<.5?'rgba(255,235,200,.05)':'rgba(0,0,0,.09)';x.fillRect(a+R()*w,b+R()*h,2,2)}}

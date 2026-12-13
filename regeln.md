@@ -3,7 +3,7 @@
 - Alle starten auf Level 1. Wer zuerst Level 10 erreicht, gewinnt. Level 10 gibt es nur durch einen Kampf.
 - Dein Zug: Tür-Karte aufdecken. Gegner heißt Kampf, Falle trifft dich sofort. Ohne Gegner darfst du einen aus der Hand spielen oder eine Karte ziehen.
 - Kampf: Level + Waffen + Klamotten muss höher sein als der Gegner. Sieg bringt Level und Beute.
-- Mitspieler dürfen helfen (gegen Beute) oder den Gegner stärker machen.
+- Ein Mitspieler darf helfen (Lohn aushandeln), andere dürfen oder den Gegner stärker machen.
 - Weglaufen: ab 5 auf dem Würfel, sonst passiert die "Schlimme Sache".
 - Waffen sind stapelbar: 1 Waffe pro Hand plus beliebig viel Zubehör.
 
@@ -15,4 +15,8 @@ Nachbar 4 | Erzieherin 6 | Online-Verkäufer 8 | Lehrer 12 (gegen Kinder +3) | F
 
 ## Ausrüstungs-Plätze
 - 2 Hände (Waffen), 1 Schuhkarte (Füße), 1 Kopf, maximal 1 Fahrzeug pro Held.
-- Slot-Erweiterer ("dritte Hand") erlaubt einen Platz doppelt zu belegen (Idee, noch offen).
+- Slot-Erweiterer ("dritte Hand") erlaubt einen Platz doppelt zu belegen (eine pro Held).
+
+## Runde und Zugende
+- Ereigniskarten: eigener Stapel, der Startspieler deckt pro Runde eine auf, sie gilt für alle.
+- Am Zugende höchstens 5 Handkarten, Überzählige an das niedrigste Level.

@@ -11,7 +11,8 @@
    "fahrzeug": 9,
    "falle": 19,
    "klasse": 14,
-   "sonder": 35
+   "sonder": 35,
+   "ereignis": 12
   },
   "extras": [
    {
@@ -48,13 +49,20 @@
     "hint": "Für die geplante Ereigniskarte pro Runde. Logo anhängen. Violett, damit sie sich von den anderen abhebt.",
     "prompt": "Zeichne die Rückseite einer Spielkarte. Hochformat 3:4, Motiv füllt die ganze Fläche bis zum Rand. Cartoon-Stil mit dicken schwarzen Konturen, kräftige flache Farben. Tiefviolette Hintergrundfläche mit einem feinen Muster aus kleinen Blitzen, Wolken und Sternen. In der Mitte ein großes Fragezeichen in einer leuchtenden Kugel, umgeben von kleinen Wetterzeichen (Regen, Sonne, Gewitter) und Konfetti. Wenn ein Logo angehängt ist, setze es oben in einer Banderole ein, sonst kein Text. Symmetrisch, mit einem schmalen hellen Zierrahmen rundum. Keine Personen, keine Marken.",
     "image": "extras/rueck_ereignis.jpg"
+   },
+   {
+    "id": "rueck_ereignis",
+    "name": "Rückseite Ereigniskarten",
+    "hint": "Eigener Stapel, eine Karte pro Runde",
+    "prompt": "Kartenrückseite für Ereigniskarten im Ölgemälde-Look: eine alte Messingglocke vor dunklem Holz, verwittertes Metall, kräftiges Hell-Dunkel, Farben Dunkelrot, Messing und fast Schwarz, symmetrisch, Hochformat 63 x 88, ohne Text.",
+    "image": null
    }
   ],
   "objectPrompt": "WICHTIG: Das angehängte Bild ist nur eine Stilvorlage mit mehreren Beispiel-Objekten. Übernimm daraus ausschließlich den Zeichenstil (dicke schwarze Konturen, flache Farben, Pergament-Hintergrund). Zeichne NUR das unten beschriebene Objekt, ein einziges Mal. KEINEN Helden, keine Person, keine Figur, keine Hände und keine Gegenstände aus der Vorlage. Kein Text.",
   "personPrompt": "WICHTIG: Das angehängte Bild ist nur eine Stilvorlage. Übernimm daraus ausschließlich den Zeichenstil. Zeichne genau EINE Figur passend zum unten beschriebenen Motiv als Ganzkörper-Karikatur. Nicht die Person aus der Vorlage und keine Gegenstände aus der Vorlage.",
   "promptVersion": 2,
   "defaultSet": "FH1",
-  "targetsVersion": 1,
+  "targetsVersion": 2,
   "rules3p": "Zu dritt: Jeder startet mit 3 Schatzkarten statt 2."
  },
  "cards": [
@@ -2696,6 +2704,162 @@
    "no": 155,
    "art": "art/s_gebrauchtwagen.jpg",
    "image": "cards/s_gebrauchtwagen.png"
+  },
+  {
+   "id": "e_regen",
+   "type": "ereignis",
+   "name": "Regenwetter",
+   "subtitle": "Alle bleiben drin",
+   "ability": "Fahrzeuge zählen nicht, weder im Kampf noch beim Weglaufen.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Graue Regenwolke über einem Fahrrad in einer großen Pfütze",
+   "sim": "none",
+   "no": 156,
+   "set": "FH1"
+  },
+  {
+   "id": "e_ferien",
+   "type": "ereignis",
+   "name": "Sommerferien",
+   "subtitle": "Endlich frei",
+   "ability": "Alle Gegner haben -2 Stärke.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Liegestuhl, Sonnenbrille und Eis im Garten, strahlende Sonne",
+   "sim": "none",
+   "no": 157,
+   "set": "FH1"
+  },
+  {
+   "id": "e_montag",
+   "type": "ereignis",
+   "name": "Montagmorgen",
+   "subtitle": "Schon wieder?",
+   "ability": "Alle Gegner haben +2 Stärke.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Riesiger klingelnder Wecker neben einer leeren Kaffeetasse",
+   "sim": "none",
+   "no": 158,
+   "set": "FH1"
+  },
+  {
+   "id": "e_strom",
+   "type": "ereignis",
+   "name": "Stromausfall",
+   "subtitle": "Wer war das?",
+   "ability": "Heldenfähigkeiten gelten nicht.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Dunkles Wohnzimmer mit Kerze und gezogenem Stecker",
+   "sim": "none",
+   "no": 159,
+   "set": "FH1"
+  },
+  {
+   "id": "e_kuchen",
+   "type": "ereignis",
+   "name": "Omis Kuchen",
+   "subtitle": "Frisch aus dem Ofen",
+   "ability": "Wer kämpft, bekommt +2.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Dampfender Kuchen auf einem gedeckten Tisch",
+   "sim": "none",
+   "no": 160,
+   "set": "FH1"
+  },
+  {
+   "id": "e_floh",
+   "type": "ereignis",
+   "name": "Flohmarkt",
+   "subtitle": "Alles muss raus",
+   "ability": "Jeder darf 1 Handkarte abwerfen und dafür 1 Schatzkarte ziehen.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Überladener Flohmarkttisch mit Trödel",
+   "sim": "none",
+   "no": 161,
+   "set": "FH1"
+  },
+  {
+   "id": "e_putz",
+   "type": "ereignis",
+   "name": "Großputz",
+   "subtitle": "Alle helfen mit",
+   "ability": "Jeder wirft 1 Handkarte ab.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Besen, Eimer und Putzlappen mitten im Chaos",
+   "sim": "none",
+   "no": 162,
+   "set": "FH1"
+  },
+  {
+   "id": "e_geburtstag",
+   "type": "ereignis",
+   "name": "Geburtstag",
+   "subtitle": "Geschenke für alle",
+   "ability": "Jeder zieht 1 Schatzkarte.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Bunter Stapel Geschenke mit Luftballons und Konfetti",
+   "sim": "none",
+   "no": 163,
+   "set": "FH1"
+  },
+  {
+   "id": "e_stau",
+   "type": "ereignis",
+   "name": "Stau",
+   "subtitle": "Nichts geht mehr",
+   "ability": "Weglaufen klappt erst ab 6.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Lange Autoschlange mit vollgepackten Dachgepäckträgern",
+   "sim": "none",
+   "no": 164,
+   "set": "FH1"
+  },
+  {
+   "id": "e_wandertag",
+   "type": "ereignis",
+   "name": "Wandertag",
+   "subtitle": "Gut zu Fuß",
+   "ability": "Weglaufen klappt schon ab 4.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Wanderweg mit Rucksack, Wanderstock und Wegweiser",
+   "sim": "none",
+   "no": 165,
+   "set": "FH1"
+  },
+  {
+   "id": "e_barfuss",
+   "type": "ereignis",
+   "name": "Barfußtag",
+   "subtitle": "Schuhe aus!",
+   "ability": "Schuhkarten zählen nicht.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Ein Haufen abgestellter Schuhe im Gras",
+   "sim": "none",
+   "no": 166,
+   "set": "FH1"
+  },
+  {
+   "id": "e_fest",
+   "type": "ereignis",
+   "name": "Familienfest",
+   "subtitle": "Alle sind da",
+   "ability": "Wer im Kampf hilft, zieht sofort 1 Schatzkarte.",
+   "status": "idee",
+   "qty": 1,
+   "motif": "Lange Festtafel mit Girlanden im Garten",
+   "sim": "none",
+   "no": 167,
+   "set": "FH1"
   }
  ],
  "ideas": [

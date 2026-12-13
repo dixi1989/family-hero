@@ -1,4 +1,4 @@
-const TYPES={held:'Helden',gegner:'Gegner',waffe:'Waffen',klamotte:'Klamotten',fahrzeug:'Fahrzeuge',falle:'Fallen',klasse:'Klassen',sonder:'Sonderkarten'};
+const TYPES={held:'Helden',gegner:'Gegner',waffe:'Waffen',klamotte:'Klamotten',fahrzeug:'Fahrzeuge',falle:'Fallen',klasse:'Klassen',sonder:'Sonderkarten',ereignis:'Ereignisse'};
 const KEY='familyHeroesData';let D,saved,tab='uebersicht',filt={type:'',status:'',set:'',q:''},lastTab=null;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function load(){
@@ -49,8 +49,9 @@ const PERSON={held:1,gegner:1,falle:1};
 const hasPerson=c=>c.person!==undefined?c.person:!!PERSON[c.type];
 function promptFor(c){return D.meta.stylePrompt+'\n\n'+(hasPerson(c)?(D.meta.personPrompt||''):(D.meta.objectPrompt||''))+'\n\nMotiv: '+(c.motif||c.name)+(c.type==='held'?'\n'+D.meta.heroPrompt:'')}
 
-const DEFS={gegner:{power:5,loot:1,levels:1,bad:'Er ärgert dich: Im nächsten Kampf -2.',sim:'malus2n'},waffe:{bonus:1,hands:1},klamotte:{bonus:1,slot:'koerper'},fahrzeug:{bonus:2,run:2},falle:{ability:'Du hast Pech: Eine Runde aussetzen.',sim:'skip'},sonder:{ability:'Einmalig: +2 im Kampf.'},klasse:{ability:'Klassen-Fähigkeit: noch festlegen.'},held:{ability:'Heldenkraft: noch festlegen.',sim:'fight1'}};
+const DEFS={gegner:{power:5,loot:1,levels:1,bad:'Er ärgert dich: Im nächsten Kampf -2.',sim:'malus2n'},waffe:{bonus:1,hands:1},klamotte:{bonus:1,slot:'koerper'},fahrzeug:{bonus:2,run:2},falle:{ability:'Du hast Pech: Eine Runde aussetzen.',sim:'skip'},sonder:{ability:'Einmalig: +2 im Kampf.'},ereignis:{ability:'Gilt für alle bis zur nächsten Runde.',sim:'none'},klasse:{ability:'Klassen-Fähigkeit: noch festlegen.'},held:{ability:'Heldenkraft: noch festlegen.',sim:'fight1'}};
 const MOTIF={
+ereignis:'Die Alltags-Szene "{n}"{s} als Stimmungsbild, gut erkennbar und lustig{e}',
 gegner:'Ganzkörper-Monster "{n}"{s}: übertriebene Comic-Figur, die aus dem Namen entsteht (typische Merkmale und Requisiten von "{n}" als Körper, riesige freche Augen, großes Maul mit Zähnen, Bewegungslinien), bedrohlich und trotzdem albern. Im Hintergrund eine passende Alltagsumgebung (Wohnzimmer, Schule, Garten oder Straße) mit kleinen Details{e}',
 waffe:'Der Gegenstand "{n}"{s} groß und mittig, schräg von vorn, wie eine legendäre Waffe in Szene gesetzt: Glanzlichter, Funken oder Wirkungs-Linien, kleine lustige Details am Gegenstand, ein paar Alltags-Requisiten im Hintergrund{e}',
 klamotte:'Das Kleidungsstück "{n}"{s} einzeln und groß mittig, leicht schräg dargestellt, mit auffälligen Mustern, Falten, kleinen lustigen Details (Flecken, Sticker, Nähte), um es herum ein paar Glitzer-Akzente oder Duftlinien{e}',
@@ -117,7 +118,7 @@ VIEWS.extras=()=>`<h2>Logo &amp; Kartenrückseiten</h2><p>Prompt kopieren oder d
  <label>Bild hochladen</label><input type="file" accept="image/*" onchange="upExtra(${i},this.files[0])"></div></div></div>`).join('');
 window.upExtra=async(i,file)=>{if(!file)return;const e=D.meta.extras[i];const bmp=await createImageBitmap(file);const k=Math.min(1,1400/bmp.width);const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const path='extras/'+e.id+'.jpg';pending[path]=URL.createObjectURL(blob);e.image=path;dirty();render();toast('Bild gesetzt, noch ins Repo speichern')};
-const BACK={gegner:'rueck_tuer',falle:'rueck_tuer',klasse:'rueck_tuer',held:'rueck_held',waffe:'rueck_schatz',klamotte:'rueck_schatz',fahrzeug:'rueck_schatz',sonder:'rueck_schatz'};
+const BACK={gegner:'rueck_tuer',falle:'rueck_tuer',klasse:'rueck_tuer',held:'rueck_held',waffe:'rueck_schatz',klamotte:'rueck_schatz',fahrzeug:'rueck_schatz',sonder:'rueck_schatz',ereignis:'rueck_ereignis'};
 let v3={id:null,rx:-8,ry:-25,auto:false};
 const list3=()=>D.cards.filter(c=>c.art||c.image);
 VIEWS['3d']=()=>{const L=list3();if(!v3.id||!L.find(c=>c.id===v3.id))v3.id=L[0]&&L[0].id;
@@ -266,7 +267,7 @@ async function saveRepo(){
 $('#btnRepo').onclick=saveRepo;
 
 // ---------- Kartenbild automatisch setzen ----------
-const COL={held:'#26568c',gegner:'#8c1e1e',waffe:'#7a4a1f',klamotte:'#6a3c6e',fahrzeug:'#2f7a45',falle:'#a85d00',klasse:'#1f7d7d',sonder:'#a57823'};
+const COL={held:'#26568c',gegner:'#8c1e1e',waffe:'#7a4a1f',klamotte:'#6a3c6e',fahrzeug:'#2f7a45',falle:'#a85d00',klasse:'#1f7d7d',sonder:'#a57823',ereignis:'#3d4a52'};
 function wrap(x,text,w){const out=[];let l='';for(const wd of text.split(' ')){const t=l?l+' '+wd:wd;if(x.measureText(t).width>w&&l){out.push(l);l=wd}else l=t}if(l)out.push(l);return out}
 function rr(x,a,b,c,d,r,fill,stroke,lw){x.beginPath();x.roundRect(a,b,c-a,d-b,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}}
 const DEFI={waffe:'schwert',klamotte:'shirt',fahrzeug:'auto',falle:'warnung',klasse:'stern',sonder:'funke'};
