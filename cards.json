@@ -453,7 +453,8 @@
    "icon": "shirt",
    "slot": "koerper",
    "set": "FH1",
-   "oil": true
+   "oil": true,
+   "oilHint": "ohne Mensch, nur ein pulli der an einem kleiderhaken hängt"
   },
   {
    "id": "jeans",
