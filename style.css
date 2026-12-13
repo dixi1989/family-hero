@@ -33,11 +33,11 @@ dialog::backdrop{background:#000a}
 @media print{header,nav,main>*:not(.print){display:none!important}.print{display:grid!important;grid-template-columns:repeat(3,63mm);gap:0}.print img{width:63mm;height:88mm;display:block}body{background:#fff}main{background:#fff;padding:0}}
 
 /* ---- Kartenlook ---- */
-body{font-family:'Comic Relief',system-ui,sans-serif;background:#2d1e23 radial-gradient(circle at 50% 0,#4a3030,#2d1e23 70%) fixed}
-h1,h2,h3,nav button,.badge,.tile b,.kindtag{font-family:'Anton',Impact,sans-serif;font-weight:800;letter-spacing:.03em}
+body{font-family:'EB Garamond',Georgia,serif;background:#2d1e23 radial-gradient(circle at 50% 0,#4a3030,#2d1e23 70%) fixed}
+h1,h2,h3,nav button,.badge,.tile b,.kindtag{font-family:'Alegreya SC',Georgia,serif;font-weight:800;letter-spacing:.03em}
 header{background:linear-gradient(#8c1e1e,#6e1717);border-bottom:5px solid var(--ink);box-shadow:0 4px 0 #0005}
 h1{font-size:1.8rem;text-transform:uppercase;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
-h1 small{font-family:'Comic Relief';-webkit-text-stroke:0;font-size:.85rem;text-transform:none}
+h1 small{font-family:'EB Garamond',Georgia,serif;-webkit-text-stroke:0;font-size:.85rem;text-transform:none}
 nav button{background:#f4d6a0;color:var(--ink);border:3px solid var(--ink);border-radius:12px;text-transform:uppercase;font-size:.9rem}
 nav button.on{background:#fff4dc;box-shadow:0 0 0 3px #ffd54a}
 main{background:#f4d6a0;border:6px solid var(--ink);border-radius:30px;margin:1.2rem auto;box-shadow:0 0 0 6px #d6b496,0 10px 30px #0008;padding:1.5rem}
@@ -47,7 +47,7 @@ h2{color:var(--red);font-size:1.6rem;text-transform:uppercase;border-bottom:3px 
 .tile img,.tile .ph{border-radius:0}.tile b{background:var(--c,var(--ink));color:#fff;margin:0;padding:.25rem .4rem;font-size:1rem;-webkit-text-stroke:.5px var(--ink);paint-order:stroke fill}
 .tile span:not(.badge){padding:0 .4rem .3rem;display:block}
 .badge{font-size:.75rem}
-button.pri{background:var(--red);border:3px solid var(--ink);border-radius:10px;font-family:'Anton';letter-spacing:.04em}
+button.pri{background:var(--red);border:3px solid var(--ink);border-radius:10px;font-family:'Alegreya SC',Georgia,serif;letter-spacing:.04em}
 button,.btn{border:3px solid var(--ink);border-radius:10px}
 .bar{height:18px;border:2px solid var(--ink)}
 .note{background:#fff7a8;border:3px solid var(--ink);border-radius:6px;padding:.6rem;box-shadow:3px 4px 0 #0004;position:relative}
@@ -65,7 +65,7 @@ body.kids{font-size:20px}body.kids .notes{grid-template-columns:1fr}body.kids te
 .card3d .front{transform:translateZ(calc(var(--d)/2))}
 .card3d .front::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent calc(var(--g,40%) - 14%),rgba(255,255,255,.32) var(--g,40%),transparent calc(var(--g,40%) + 14%))}
 .card3d .back{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
-.noback{color:#fff;text-align:center;padding:40% 1rem;font-family:'Anton',sans-serif;font-size:1.3rem}
+.noback{color:#fff;text-align:center;padding:40% 1rem;font-family:'Alegreya SC',Georgia,serif;font-size:1.3rem}
 .edge{position:absolute;background:#efe6cf}
 .el,.er{width:var(--d);height:calc(var(--h) - 2*var(--r));top:var(--r)}.el{left:calc(var(--d)/-2);transform:rotateY(90deg)}.er{right:calc(var(--d)/-2);transform:rotateY(90deg)}
 .et,.eb{height:var(--d);width:calc(var(--w) - 2*var(--r));left:var(--r)}.et{top:calc(var(--d)/-2);transform:rotateX(90deg)}.eb{bottom:calc(var(--d)/-2);transform:rotateX(90deg)}
@@ -195,3 +195,14 @@ header{background:linear-gradient(#6e1f17,#4a130e)!important}
 main{background:#dcc89c!important;box-shadow:0 0 0 4px #0B0A09,0 10px 24px #000a!important}
 .tile,.box,dialog{box-shadow:0 2px 6px #0006!important}
 h1,h2,h3,nav button,.badge,.tile b,.kindtag,button.pri,.noback,#lnkAnl,#lnkBox,#btnConn{font-family:'Alegreya SC',serif!important}
+
+/* einfarbige Hintergründe */
+body{background:#0B0A09!important}
+header{background:#5e1a13!important}
+main{background:#dcc89c!important;box-shadow:none!important}
+.box,dialog,.dlgbar,.dlgfoot{background:#eadab2!important;box-shadow:none!important}
+.tile{background:#1a120b!important}
+.tile b,button.pri,.chip.on{background:#6e1f17!important}
+nav button,#lnkAnl,#lnkBox,#btnConn{background:#1a120b!important}
+nav button.on,.dlwrap .dl{background:#B89246!important}
+button,.btn,.chip{background:#eadab2}

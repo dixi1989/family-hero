@@ -14,6 +14,8 @@ section{padding:.8rem 1rem}
 .dl{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
 .sw{display:inline-block;width:.9em;height:.9em;border:1px solid #000;border-radius:3px;vertical-align:-.1em;margin-right:.3em}
 small{opacity:.75}
+@font-face{font-family:'Alegreya SC';font-weight:800;src:url(fonts/alegreya-sc-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'EB Garamond';font-weight:500;src:url(fonts/eb-garamond-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'EB Garamond';font-weight:700;src:url(fonts/eb-garamond-latin-700-normal.woff2) format('woff2')}
+body{font-family:'EB Garamond',Georgia,serif;font-weight:500;background:#dcc89c}header{background:#5e1a13}header h1,button,a.b{font-family:'Alegreya SC',Georgia,serif;font-weight:800}button,a.b{background:#eadab2;border-color:#0B0A09}button.on{background:#8B261D;border-color:#B89246}
 </style></head><body>
 <header><h1>🏰 Family Heroes – Kartenbox (3D-Vorschau)</h1>
 <button data-m="asm" class="on">Zusammengebaut</button><button data-m="exp">Explosion</button><button data-m="bed">Druckplatte</button>
@@ -36,7 +38,7 @@ import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const P=[['Box_Unterteil',0x1e160f,'base'],['Deckel_Schwarz',0x1e160f,'lid'],['Deckel_Logo_Weiss',0xfaf4e1,'lid'],['Deckel_Logo_Rot',0xc82328,'lid'],['Deckel_Logo_Blau',0x286ebe,'lid']];
 const el=document.getElementById('v');
-const sc=new THREE.Scene();sc.background=new THREE.Color(0xf3e6c8);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xdcc89c);
 const cam=new THREE.PerspectiveCamera(40,1,1,2000);
 const r=new THREE.WebGLRenderer({antialias:true});el.appendChild(r.domElement);
 sc.add(new THREE.HemisphereLight(0xffffff,0x998866,1.1));

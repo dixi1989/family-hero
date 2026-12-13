@@ -2,29 +2,32 @@
 <title>Family Heroes – Merkkarte</title>
 <style>
 :root{--ink:#281909;--pap:#f4d6a0;--card:#fff4dc}
-*{box-sizing:border-box}body{margin:0;background:#2d1e23;font-family:'Comic Relief',system-ui,sans-serif;color:var(--ink);padding:1rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center}
+*{box-sizing:border-box}body{margin:0;background:#2d1e23;font-family:'EB Garamond',Georgia,serif;color:var(--ink);padding:1rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center}
 .card{width:822px;height:1122px;position:relative;flex:none;zoom:var(--z,1)}
 .bg{position:absolute;inset:0;background:var(--c)}
 .in{position:absolute;inset:50px;background:var(--pap);border:6px solid var(--ink);border-radius:30px}
-.hd{position:absolute;left:78px;right:78px;top:74px;height:122px;background:var(--c);border:5px solid var(--ink);border-radius:20px;text-align:center;color:#fff;font-family:Anton,Impact,sans-serif;font-size:64px;line-height:1;padding-top:14px;letter-spacing:.03em;text-shadow:-3px 0 var(--ink),3px 0 var(--ink),0 -3px var(--ink),0 3px var(--ink),2px 2px var(--ink),-2px -2px var(--ink),2px -2px var(--ink),-2px 2px var(--ink)}
-.hd small{display:block;font-family:'Comic Relief';font-size:26px;letter-spacing:0;text-shadow:none;margin-top:6px}
+.hd{position:absolute;left:78px;right:78px;top:74px;height:122px;background:var(--c);border:5px solid var(--ink);border-radius:20px;text-align:center;color:#fff;font-family:'Alegreya SC',Georgia,serif;font-size:64px;line-height:1;padding-top:14px;letter-spacing:.03em;text-shadow:-3px 0 var(--ink),3px 0 var(--ink),0 -3px var(--ink),0 3px var(--ink),2px 2px var(--ink),-2px -2px var(--ink),2px -2px var(--ink),-2px 2px var(--ink)}
+.hd small{display:block;font-family:'EB Garamond',Georgia,serif;font-size:26px;letter-spacing:0;text-shadow:none;margin-top:6px}
 .body{position:absolute;left:78px;right:78px;top:210px;bottom:122px;display:flex;flex-direction:column;gap:12px}
 .step{display:flex;gap:16px;align-items:center;background:var(--card);border:4px solid var(--ink);border-radius:18px;padding:6px 14px;flex:1;min-height:0}
-.n{flex:none;width:66px;height:66px;border-radius:50%;background:var(--c);border:6px solid var(--ink);color:#fff;font:46px/54px Anton,sans-serif;text-align:center}
-.step b{font-family:Anton,sans-serif;font-weight:400;font-size:31px;letter-spacing:.03em;color:var(--c);display:block;line-height:1.05}
+.n{flex:none;width:66px;height:66px;border-radius:50%;background:var(--c);border:6px solid var(--ink);color:#fff;font:800 46px/54px 'Alegreya SC',Georgia,serif;text-align:center}
+.step b{font-family:'Alegreya SC',Georgia,serif;font-weight:400;font-size:31px;letter-spacing:.03em;color:var(--c);display:block;line-height:1.05}
 .step span{font-size:25px;line-height:1.18;display:block}
 .step img{width:64px;flex:none}
-.goal{background:var(--c);color:#fff;border:4px solid var(--ink);border-radius:16px;text-align:center;font-family:Anton,sans-serif;font-size:32px;padding:6px;flex:none;letter-spacing:.04em}
-.grp{font-family:Anton,sans-serif;font-size:29px;color:var(--c);letter-spacing:.04em;margin:0;border-bottom:3px solid var(--c)}
+.goal{background:var(--c);color:#fff;border:4px solid var(--ink);border-radius:16px;text-align:center;font-family:'Alegreya SC',Georgia,serif;font-size:32px;padding:6px;flex:none;letter-spacing:.04em}
+.grp{font-family:'Alegreya SC',Georgia,serif;font-size:29px;color:var(--c);letter-spacing:.04em;margin:0;border-bottom:3px solid var(--c)}
 .row{display:flex;gap:14px;align-items:center;background:var(--card);border:4px solid var(--k);border-radius:16px;padding:3px 12px;flex:1;min-height:0}
 .row .ic{flex:none;width:56px;height:56px;border-radius:50%;background:#fff4dc;border:5px solid var(--ink);display:flex;align-items:center;justify-content:center}
 .row .ic img{width:40px}
-.row b{font-family:Anton,sans-serif;font-weight:400;font-size:30px;color:var(--k);letter-spacing:.03em;line-height:1;display:block}
+.row b{font-family:'Alegreya SC',Georgia,serif;font-weight:400;font-size:30px;color:var(--k);letter-spacing:.03em;line-height:1;display:block}
 .row span{font-size:23px;line-height:1.2;display:block}
-.foot{position:absolute;left:88px;bottom:62px;font:17px Anton,sans-serif;letter-spacing:.03em}
+.foot{position:absolute;left:88px;bottom:62px;font:800 17px 'Alegreya SC',Georgia,serif;letter-spacing:.03em}
 .foot.r{left:auto;right:88px}
 .btns{width:100%;text-align:center;color:#fff;font-family:system-ui}
 .btns a{color:#ffd54a}
+@font-face{font-family:'Alegreya SC';font-weight:800;src:url(fonts/alegreya-sc-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'EB Garamond';font-weight:500;src:url(fonts/eb-garamond-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'EB Garamond';font-weight:700;src:url(fonts/eb-garamond-latin-700-normal.woff2) format('woff2')}
+.hd,.step b,.goal,.grp,.row b,.foot,.n{font-weight:800}.step span,.row span,.hd small{font-weight:700}
+.step span{font-size:23px;line-height:1.15}.goal{font-size:28px}.n{line-height:54px}
 </style></head><body>
 <div class="btns">Merkkarte im Pokerformat (63 × 88 mm). Als PNG: <a href="merkkarte/vorderseite.png" download>Vorderseite</a> · <a href="merkkarte/rueckseite.png" download>Rückseite</a> · <a href="anleitung.html">zur Anleitung</a></div>
 <div class="card" id="front" style="--c:#8c1e1e"><div class="bg"></div><div class="in"></div>
