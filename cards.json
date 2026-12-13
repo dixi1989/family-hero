@@ -382,7 +382,8 @@
    "art": "art/schlappen.jpg",
    "no": 55,
    "icon": "schuh",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "ladekabel",
@@ -398,7 +399,8 @@
    "motif": "Kaputtes Ladekabel mit Klebeband, Funken sprühend",
    "art": "art/ladekabel.jpg",
    "no": 56,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "panzertape",
@@ -414,7 +416,8 @@
    "motif": "Dicke Rolle silbernes Panzertape",
    "art": "art/panzertape.jpg",
    "no": 57,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "ersatzpfeile",
@@ -431,7 +434,8 @@
    "art": "art/ersatzpfeile.jpg",
    "no": 58,
    "icon": "bogen",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "pulli",
@@ -448,7 +452,8 @@
    "no": 68,
    "icon": "shirt",
    "slot": "koerper",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "jeans",
@@ -465,7 +470,8 @@
    "no": 69,
    "icon": "hose",
    "slot": "koerper",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "muetze",
@@ -483,7 +489,8 @@
    "no": 70,
    "icon": "muetze",
    "slot": "kopf",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "kleinwagen",
@@ -959,7 +966,8 @@
    "no": 71,
    "icon": "hose",
    "slot": "koerper",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "v_skateboard",
@@ -1029,7 +1037,8 @@
    "no": 59,
    "icon": "helm",
    "set": "FH1",
-   "slot": "kopf"
+   "slot": "kopf",
+   "oil": true
   },
   {
    "id": "nerf1",
@@ -1047,7 +1056,8 @@
    "art": "art/nerf1.jpg",
    "no": 60,
    "icon": "pistole",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "g_megalodon",
@@ -1411,7 +1421,8 @@
    "idea": "i139",
    "no": 61,
    "set": "FH1",
-   "art": "art/w_pew.jpg"
+   "art": "art/w_pew.jpg",
+   "oil": true
   },
   {
    "id": "w_banane",
@@ -1429,7 +1440,8 @@
    "idea": "i140",
    "no": 62,
    "set": "FH1",
-   "art": "art/w_banane.jpg"
+   "art": "art/w_banane.jpg",
+   "oil": true
   },
   {
    "id": "w_epic",
@@ -1447,7 +1459,8 @@
    "idea": "i141",
    "no": 63,
    "set": "FH1",
-   "art": "art/w_epic.jpg"
+   "art": "art/w_epic.jpg",
+   "oil": true
   },
   {
    "id": "w_haemmerchen",
@@ -1465,7 +1478,8 @@
    "idea": "i142",
    "no": 64,
    "set": "FH1",
-   "art": "art/w_haemmerchen.jpg"
+   "art": "art/w_haemmerchen.jpg",
+   "oil": true
   },
   {
    "id": "w_klatsche",
@@ -1485,7 +1499,8 @@
    "idea": "i143",
    "no": 65,
    "set": "FH1",
-   "art": "art/w_klatsche.jpg"
+   "art": "art/w_klatsche.jpg",
+   "oil": true
   },
   {
    "id": "kl_fussnaegel",
@@ -1504,7 +1519,8 @@
    "idea": "i144",
    "no": 72,
    "set": "FH1",
-   "art": "art/kl_fussnaegel.jpg"
+   "art": "art/kl_fussnaegel.jpg",
+   "oil": true
   },
   {
    "id": "kl_winterstiefel",
@@ -1523,7 +1539,8 @@
    "idea": "i145",
    "no": 73,
    "set": "FH1",
-   "art": "art/kl_winterstiefel.jpg"
+   "art": "art/kl_winterstiefel.jpg",
+   "oil": true
   },
   {
    "id": "kl_sandalen",
@@ -1541,7 +1558,8 @@
    "idea": "i146",
    "no": 74,
    "set": "FH1",
-   "art": "art/kl_sandalen.jpg"
+   "art": "art/kl_sandalen.jpg",
+   "oil": true
   },
   {
    "id": "kl_sneaker",
@@ -1560,7 +1578,8 @@
    "idea": "i147",
    "no": 75,
    "set": "FH1",
-   "art": "art/kl_sneaker.jpg"
+   "art": "art/kl_sneaker.jpg",
+   "oil": true
   },
   {
    "id": "kl_speedo",
@@ -2437,7 +2456,8 @@
    "hands": 2,
    "no": 67,
    "art": "art/w_poolnudel.jpg",
-   "image": "cards/w_poolnudel.png"
+   "image": "cards/w_poolnudel.png",
+   "oil": true
   },
   {
    "id": "kl_schnorchel",
