@@ -25,7 +25,7 @@ Ihr seid die Helden einer Familie und zieht durch den Alltag. Ihr kämpft gegen 
 - Türkarten: Gegner, Fallen und Klassen (Rückseite rot)
 - Schatzkarten: Waffen, Klamotten, Fahrzeuge und Sonderkarten (Rückseite blau)
 - Ereigniskarten (optional, für Fortgeschrittene): ein eigener Stapel
-- 1 Würfel und etwas, um das Level zu zählen (Zettel, Münzen oder Stift)
+- 1 Würfel und etwas, um eure Level zu zählen (Zettel, Münzen oder Stift)
 
 ## Vorbereitung
 
@@ -77,7 +77,7 @@ Vor dir liegt dein Held. Darum herum legst du deine Ausrüstung aus:
 
 Platz | Was passt hin |
 
-2 Hände | Waffen. Einhändige brauchen 1 Hand, zweihändige beide. Zubehör (zum Beispiel Panzertape) braucht keine Hand und passt an eine Waffe. |
+2 Hände | Waffen. Einhändige brauchen 1 Hand, zweihändige beide. Zubehör (zum Beispiel Panzertape) braucht keine Hand, muss aber an einer ausgelegten Waffe hängen. An eine Waffe passt beliebig viel Zubehör. |
 
 1 Kopf | Mützen und Helme. Eine Waffenmütze zählt als Kopfsache und Waffe, ohne Hand. |
 
@@ -87,7 +87,7 @@ Körper | Klamotten wie Pullis und Hosen, bis zu 2 Teile |
 
 Fahrzeug | höchstens 1 Fahrzeug pro Held |
 
-Die dritte Hand ist eine Heldenerweiterung: Mit ihr darfst du einen Platz doppelt belegen, also eine dritte Waffe oder zwei Mützen tragen. Nur eine pro Held.
+Die dritte Hand ist eine Heldenerweiterung: Mit ihr darfst du die Hände oder den Kopf doppelt belegen, also eine dritte Waffe oder eine zweite Kopfsache tragen. Füße und Fahrzeug gehen nicht doppelt. Nur eine pro Held.
 
 Würfel und Münze: Manche Karten verlangen einen Würfelwurf oder einen Münzwurf (Kopf oder Zahl). Gewürfelt wird mit dem normalen Spielwürfel.
 
@@ -139,7 +139,7 @@ Bist du nicht stärker als der Gegner, musst du weglaufen. Würfle und zähle de
 
 - Ablagestapel: Türkarten und Schatzkarten haben je einen. Ist ein Stapel leer, mischt ihr seinen Ablagestapel und legt ihn als neuen Stapel hin.
 
-- Letztes Level: Level, die du ohne Kampf bekommst, bringen dich höchstens auf Level 9 (zu zweit 6).
+- Level: Du fällst nie unter Level 1. Level, die du ohne Kampf bekommst, bringen dich höchstens auf Level 9 (zu zweit 6). Level über dem Ziel verfallen.
 
 ## Zweispielerversion
 
@@ -150,25 +150,25 @@ Ziel: Wer zuerst Level 7 erreicht, gewinnt. Das letzte Level gibt es auch hier n
 
 ## Für Fortgeschrittene: Ereignisse
 
-Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen. Ohne sie ist das Spiel vollständig. Zu Beginn jeder Runde deckt der Startspieler die oberste Ereigniskarte auf. Sie gilt für alle, bis in der nächsten Runde eine neue kommt. Ist der Stapel leer, wird er neu gemischt.
+Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen. Ohne sie ist das Spiel vollständig. Zu Beginn jeder Runde deckt der Startspieler die oberste Ereigniskarte auf. Sie gilt für alle, bis in der nächsten Runde eine neue kommt. Ist der Stapel leer, wird er neu gemischt. Widerspricht ein Ereignis einer anderen Karte, gilt das Ereignis.
 
 # Karten
 
 ## Helden: 10 verschiedene, 10 im Deck
 - [1] Mama | Untertitel: Weise vom Sessel | LASS UNS REDEN: Gegner bis Stärke 6 geht einfach, ohne Level. Münzwurf: Kopf = Schatzkarte. | Bild: https://dixi1989.github.io/family-hero/cards/mama.png
-- [2] Papa | Untertitel: Held der IT | NEUSTART: Einmal pro Kampf oder Flucht neu würfeln. Münzwurf zu Beginn: Bei Kopf startest du mit einer Schatzkarte mehr. | Bild: https://dixi1989.github.io/family-hero/cards/papa.png
-- [3] Der Große | Untertitel: Ritter vom Bolzplatz | VOLLTREFFER: Im Kampf würfeln, bei 5 oder 6 gibt es +3. | Bild: https://dixi1989.github.io/family-hero/cards/grosser.png
-- [4] Der Kleine | Untertitel: Turn-Ninja | SALTO: Entkommt schon mit 4 oder höher. Münzwurf: Bei Kopf gibt es eine Schatzkarte. | Bild: https://dixi1989.github.io/family-hero/cards/kleiner.png
+- [2] Papa | Untertitel: Held der IT | NEUSTART: Einmal pro Kampf oder Flucht deinen eigenen Wurf wiederholen. Münzwurf zu Spielbeginn: Kopf = 1 Schatzkarte mehr. | Bild: https://dixi1989.github.io/family-hero/cards/papa.png
+- [3] Der Große | Untertitel: Ritter vom Bolzplatz | VOLLTREFFER: Einmal pro Kampf würfeln, bei 5 oder 6 gibt es +3. | Bild: https://dixi1989.github.io/family-hero/cards/grosser.png
+- [4] Der Kleine | Untertitel: Turn-Ninja | SALTO: Entkommt schon mit 4 oder höher. Münzwurf zu Spielbeginn: Kopf = 1 Schatzkarte mehr. | Bild: https://dixi1989.github.io/family-hero/cards/kleiner.png
 - [5] Cousine | Untertitel: Welpenfee | WELPEN-EINSATZ: Beim Helfen +2 extra. | Bild: https://dixi1989.github.io/family-hero/cards/cousine.png
-- [6] Tante | Untertitel: Königin der Bastelkiste | HEISSKLEBER: 2 Waffen zusammenkleben, sie brauchen nur eine Hand. | Bild: https://dixi1989.github.io/family-hero/cards/tante.png
+- [6] Tante | Untertitel: Königin der Bastelkiste | HEISSKLEBER: 2 einhändige Waffen zusammenkleben: Beide Boni zählen, sie brauchen nur eine Hand. | Bild: https://dixi1989.github.io/family-hero/cards/tante.png
 - [7] Onkel | Untertitel: Meister der Schrauben | LÄUFT WIEDER: Einmal pro Zug eine Waffe, Klamotte oder ein Fahrzeug vom Ablagestapel auf die Hand nehmen. | Bild: https://dixi1989.github.io/family-hero/cards/onkel.png
 - [8] Opa | Untertitel: Bezwinger der Felder | TRAKTORFAHRER: Fahrzeuge geben +1 extra. Würfle im Kampf: Bei 4 oder mehr +1. | Bild: https://dixi1989.github.io/family-hero/cards/opa.png
-- [9] Omi | Untertitel: Herrin der Töpfe | LIEBLINGSESSEN: Einmal pro Runde +3 für jemanden im Kampf. | Bild: https://dixi1989.github.io/family-hero/cards/omi.png
+- [9] Omi | Untertitel: Herrin der Töpfe | LIEBLINGSESSEN: Einmal pro Runde +3 für dich oder jemanden im Kampf. | Bild: https://dixi1989.github.io/family-hero/cards/omi.png
 - [10] Bestie | Untertitel: Beste Freundin oder bester Freund | BESTE-FREUNDE-POWER: Hilfst du jemandem oder hilft dir jemand, bekommt ihr beide +1, zusammen also +2. | Bild: https://dixi1989.github.io/family-hero/cards/bestie.png
 
 ## Gegner (Türkarten): 41 verschiedene, 47 im Deck
 - [11] Der Nachbar | Untertitel: „Es ist Mittagsruhe!“ | Stärke 4 | Beute 1 Karte(n), 1 Level | 3x im Deck | Schlimme Sache: Deine Waffen zählen eine Runde lang nicht. | Bild: https://dixi1989.github.io/family-hero/cards/nachbar.png
-- [12] Die Erzieherin | Untertitel: „Erst wird aufgeräumt!“ | Stärke 5 | Beute 2 Karte(n), 1 Level | 3x im Deck | Schlimme Sache: Du räumst auf: Wirf 2 Handkarten ab. | Bild: https://dixi1989.github.io/family-hero/cards/erzieherin.png
+- [12] Die Erzieherin | Untertitel: „Erst wird aufgeräumt!“ | Stärke 5 | Beute 2 Karte(n), 1 Level | 3x im Deck | Schlimme Sache: Du räumst auf: Wirf zwei Handkarten ab. | Bild: https://dixi1989.github.io/family-hero/cards/erzieherin.png
 - [13] Der Online-Verkäufer | Untertitel: „Versand auf eigenes Risiko!“ | Stärke 7 | Beute 2 Karte(n), 1 Level | 2x im Deck | Schlimme Sache: Du verlierst einen Gegenstand. | Bild: https://dixi1989.github.io/family-hero/cards/verkaeufer.png
 - [14] Der Lehrer | Untertitel: Gegen Kinder: Stärke +3 | Stärke 11 (gegen Kinder +3) | Beute 3 Karte(n), 1 Level | 2x im Deck | Schlimme Sache: Nachsitzen: Du verlierst 1 Level. | Bild: https://dixi1989.github.io/family-hero/cards/lehrer.png
 - [15] Das Finanzamt | Untertitel: „Da fehlt noch ein Beleg!“ | Stärke 15 | Beute 5 Karte(n), 2 Level | Schlimme Sache: Du verlierst zwei Gegenstände deiner Wahl. | Bild: https://dixi1989.github.io/family-hero/cards/finanzamt.png
@@ -248,7 +248,7 @@ Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen
 - [54] Sofakissenrolle | Untertitel: Weich, aber wuchtig | Bonus +2 | einhändig | Bild: https://dixi1989.github.io/family-hero/cards/kissen.png
 - [55] Opas Schlappen | Untertitel: Wurfgeschoss mit Tradition | Bonus +3 | einhändig | Bild: https://dixi1989.github.io/family-hero/cards/schlappen.png
 - [56] Omis defektes Ladekabel | Untertitel: Lädt nicht, haut aber | Bonus +1 | einhändig | Bild: https://dixi1989.github.io/family-hero/cards/ladekabel.png
-- [57] Panzertape | Untertitel: Zubehör | Bonus +1 | Zubehör, ohne Hand | 2x im Deck | Zubehör: stapelbar auf jede Waffe. | Bild: https://dixi1989.github.io/family-hero/cards/panzertape.png
+- [57] Panzertape | Untertitel: Zubehör | Bonus +1 | Zubehör, ohne Hand | 2x im Deck | Zubehör: passt an jede Waffe, beliebig oft. | Bild: https://dixi1989.github.io/family-hero/cards/panzertape.png
 - [58] Ersatzpfeile | Untertitel: Zubehör | Bonus +2 | Zubehör, ohne Hand | Zubehör: nur mit Schaumstoff-Blaster oder Schaumpfeil-Pistole. | Bild: https://dixi1989.github.io/family-hero/cards/ersatzpfeile.png
 - [59] Pfeilwerfer-Helm | Untertitel: Idee der Kinder | Bonus +2 | Zubehör, ohne Hand | Kopfsache UND Waffe in einem: +2, belegt keine Hand. | Bild: https://dixi1989.github.io/family-hero/cards/m_waffenmuetze.png
 - [60] Schaumpfeil-Pistole | Untertitel: Flitzt durchs Wohnzimmer | Bonus +2 | einhändig | 2x im Deck | Bild: https://dixi1989.github.io/family-hero/cards/nerf1.png
@@ -271,7 +271,7 @@ Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen
 - [75] Coole Sneaker | Untertitel: Mit Blinklicht | Bonus +2 | Platz: Füße | Weglaufen +1 | +2 im Kampf, +1 beim Weglaufen. | Bild: https://dixi1989.github.io/family-hero/cards/kl_sneaker.png
 - [76] Speedo-Badehose | Untertitel: Superschnell | Bonus 0 | Platz: Körper | Weglaufen +2 | Superschnell, aber superpeinlich: +2 beim Weglaufen. | Bild: https://dixi1989.github.io/family-hero/cards/kl_speedo.png
 - [77] Zu enge Jeans | Untertitel: Atmen wird überbewertet | Bonus +2 | Platz: Körper | Weglaufen -1 | +2 im Kampf, -1 beim Weglaufen. | Bild: https://dixi1989.github.io/family-hero/cards/kl_enge_jeans.png
-- [78] Halloween-Maske | Untertitel: Buh! | Bonus +1 | Platz: Kopf | Schreckgesicht: Würfle vor dem Kampf. Bei einer 6 flieht der Gegner, keine Beute. | Bild: https://dixi1989.github.io/family-hero/cards/kl_halloween.png
+- [78] Halloween-Maske | Untertitel: Buh! | Bonus +1 | Platz: Kopf | Schreckgesicht: Würfle vor dem Kampf. Bei einer 6 flieht der Gegner: kein Level, keine Beute. | Bild: https://dixi1989.github.io/family-hero/cards/kl_halloween.png
 - [79] Coole Cap | Untertitel: Schild nach hinten | Bonus +2 | Platz: Kopf | Bild: https://dixi1989.github.io/family-hero/cards/kl_cap.png
 - [80] Pinker Fahrradhelm | Untertitel: Sicher ist sicher | Bonus +1 | Platz: Kopf | Einmal pro Spiel: Eine Falle wirkt nicht bei dir. Der Helm bleibt liegen. | Bild: https://dixi1989.github.io/family-hero/cards/kl_fahrradhelm.png
 - [81] Schwimmbrille mit Schnorchel | Untertitel: Sieht man nichts, hört man nichts | Bonus +2 | Platz: Kopf | +2 im Kampf. | Bild: https://dixi1989.github.io/family-hero/cards/kl_schnorchel.png
@@ -309,16 +309,16 @@ Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen
 - [138] Aubergine | Untertitel: Idee der Kinder | Bonus -1 | 2x im Deck | Einmalig: Spiele sie einem Spieler im Kampf auf den Teller. Der hat -1. | Bild: https://dixi1989.github.io/family-hero/cards/s_aubergine.png
 - [139] Fisch | Untertitel: Idee der Kinder | Bonus -2 | Einmalig: Spiele ihn einem Spieler im Kampf auf den Teller. Der hat -2. | Bild: https://dixi1989.github.io/family-hero/cards/s_fisch.png
 - [140] Bitteres Medikament | Untertitel: Idee der Kinder | Bonus -3 | Einmalig: Spiele es einem Spieler im Kampf auf den Löffel. Der hat -3. | Bild: https://dixi1989.github.io/family-hero/cards/s_medikament.png
-- [141] Die dritte Hand | Untertitel: Erweiterung | 2x im Deck | Du darfst einen Ausrüstungsplatz doppelt belegen: eine dritte Waffe, zwei Mützen oder zwei Unterhosen. Nur eine pro Held. | Bild: https://dixi1989.github.io/family-hero/cards/s_dritte_hand.png
+- [141] Die dritte Hand | Untertitel: Erweiterung | 2x im Deck | Du darfst einen Platz doppelt belegen: eine dritte Waffe oder eine zweite Kopfsache. Nur eine pro Held. | Bild: https://dixi1989.github.io/family-hero/cards/s_dritte_hand.png
 - [142] TCG-Spielkarten | Untertitel: Auch Monster wollen traden | Einmalig: Wirf im Kampf eine Münze. Kopf: Der Kampf ist vorbei und du ziehst eine Schatzkarte. Zahl: Wirf eine Handkarte ab. | Bild: https://dixi1989.github.io/family-hero/cards/s_tcg.png
 - [143] Obstsalat | Untertitel: Sooo gesund | Bonus +2 | 2x im Deck | Einmalig: Spiele ihn im Kampf auf dich oder einen Mitstreiter. Der bekommt +2. | Bild: https://dixi1989.github.io/family-hero/cards/s_obstsalat.png
-- [144] Impfung | Untertitel: Jetzt auch mit Mikrochips | Einmalig: Du bist gegen die nächste Falle immun. Würfle: Bei einer 1 hat der Chip dich verraten, zeige allen deine Handkarten. | Bild: https://dixi1989.github.io/family-hero/cards/s_impfung.png
-- [145] Taschengeld-Tag | Untertitel: Endlich Kohle! | Einmalig: Zieh sofort 2 Karten. | Bild: https://dixi1989.github.io/family-hero/cards/s_taschengeld.png
+- [144] Impfung | Untertitel: Jetzt auch mit Mikrochips | Einmalig: Die nächste Falle wirkt nicht bei dir. Würfle: Bei einer 1 zeigst du zusätzlich allen deine Handkarten. | Bild: https://dixi1989.github.io/family-hero/cards/s_impfung.png
+- [145] Taschengeld-Tag | Untertitel: Endlich Kohle! | Einmalig: Zieh sofort 2 Schatzkarten. | Bild: https://dixi1989.github.io/family-hero/cards/s_taschengeld.png
 - [146] Mama sagt Ja | Untertitel: Ausnahmsweise! | Einmalig: Ein Gegner gilt als besiegt, aber ohne Beute und ohne Level. | Bild: https://dixi1989.github.io/family-hero/cards/s_mamajanein.png
 - [147] Bonbon-Bestechung | Untertitel: Psst, nichts verraten | Einmalig: Ein Gegner mit Stärke 6 oder weniger lässt dich in Ruhe. Kein Level, keine Beute. | Bild: https://dixi1989.github.io/family-hero/cards/s_bonbon.png
 - [148] Wunsch-Zettel | Untertitel: Ich wünsche mir … | Einmalig: Nimm eine Schatzkarte deiner Wahl vom Ablagestapel auf die Hand. | Bild: https://dixi1989.github.io/family-hero/cards/s_wunschzettel.png
-- [149] Pflaster mit Dino | Untertitel: Heile, heile Segen | Einmalig: Ein Malus-Effekt gegen dich wird sofort aufgehoben. | Bild: https://dixi1989.github.io/family-hero/cards/s_pflaster.png
-- [150] Würfel-Glück | Untertitel: Einmal geht noch | Einmalig: Würfle einmal neu, auch bei einem Gegner-Effekt. | Bild: https://dixi1989.github.io/family-hero/cards/s_wuerfelglueck.png
+- [149] Pflaster mit Dino | Untertitel: Heile, heile Segen | Einmalig: Ein Minus, das gerade gegen dich gilt (etwa -2 im nächsten Kampf), ist sofort weg. | Bild: https://dixi1989.github.io/family-hero/cards/s_pflaster.png
+- [150] Würfel-Glück | Untertitel: Einmal geht noch | Einmalig: Wiederhole einen eigenen Würfelwurf. Das neue Ergebnis gilt. | Bild: https://dixi1989.github.io/family-hero/cards/s_wuerfelglueck.png
 - [151] Zauber-Kuss von Omi | Untertitel: Alles wieder gut | Einmalig: Eine Falle, die dich trifft, wirkt nicht. | Bild: https://dixi1989.github.io/family-hero/cards/s_omikuss.png
 - [152] Heimlich Süßes | Untertitel: Mhh, nur ein Stück | Einmalig: +3 im Kampf, aber du darfst danach nicht mehr flüchten. | Bild: https://dixi1989.github.io/family-hero/cards/s_heimlichsuess.png
 - [153] Ablenkungsmanöver | Untertitel: Guck mal da! | Einmalig: Ein Mitspieler deiner Wahl kämpft statt dir. Er bekommt Level und Beute oder darf weglaufen. | Bild: https://dixi1989.github.io/family-hero/cards/s_ablenkung.png
@@ -326,15 +326,15 @@ Optional: Kennt ihr das Grundspiel gut, könnt ihr die Ereigniskarten dazunehmen
 - [155] Gebrauchtwagen-Deal | Untertitel: Läuft wie geschmiert, versprochen | 2x im Deck | Nur wenn du und ein Mitspieler ein Fahrzeug habt: Tauscht sie. Er darf nicht ablehnen. | Bild: https://dixi1989.github.io/family-hero/cards/s_gebrauchtwagen.png
 
 ## Ereignisse (optionaler Stapel): 12 verschiedene, 12 im Deck
-- [156] Regenwetter | Untertitel: Alle bleiben drin | Fahrzeuge zählen nicht, weder im Kampf noch beim Weglaufen. | Bild: https://dixi1989.github.io/family-hero/cards/e_regen.png
+- [156] Regenwetter | Untertitel: Alle bleiben drin | Fahrzeuge und Fahrzeug-Boni (auch von Opa) zählen nicht, weder im Kampf noch beim Weglaufen. | Bild: https://dixi1989.github.io/family-hero/cards/e_regen.png
 - [157] Sommerferien | Untertitel: Endlich frei | Alle Gegner haben -2 Stärke. | Bild: https://dixi1989.github.io/family-hero/cards/e_ferien.png
 - [158] Montagmorgen | Untertitel: Schon wieder? | Alle Gegner haben +2 Stärke. | Bild: https://dixi1989.github.io/family-hero/cards/e_montag.png
-- [159] Stromausfall | Untertitel: Wer war das? | Heldenfähigkeiten gelten nicht. | Bild: https://dixi1989.github.io/family-hero/cards/e_strom.png
-- [160] Omis Kuchen | Untertitel: Frisch aus dem Ofen | Wer kämpft, bekommt +2. | Bild: https://dixi1989.github.io/family-hero/cards/e_kuchen.png
+- [159] Stromausfall | Untertitel: Wer war das? | Heldenfähigkeiten gelten nicht. Klassen gelten weiter. | Bild: https://dixi1989.github.io/family-hero/cards/e_strom.png
+- [160] Omis Kuchen | Untertitel: Frisch aus dem Ofen | Wer kämpft, bekommt +2. Helfer nicht. | Bild: https://dixi1989.github.io/family-hero/cards/e_kuchen.png
 - [161] Flohmarkt | Untertitel: Alles muss raus | Jeder darf 1 Handkarte abwerfen und dafür 1 Schatzkarte ziehen. | Bild: https://dixi1989.github.io/family-hero/cards/e_floh.png
 - [162] Großputz | Untertitel: Alle helfen mit | Jeder wirft 1 Handkarte ab. | Bild: https://dixi1989.github.io/family-hero/cards/e_putz.png
 - [163] Geburtstag | Untertitel: Geschenke für alle | Jeder zieht 1 Schatzkarte. | Bild: https://dixi1989.github.io/family-hero/cards/e_geburtstag.png
 - [164] Stau | Untertitel: Nichts geht mehr | Weglaufen klappt erst ab 6. | Bild: https://dixi1989.github.io/family-hero/cards/e_stau.png
 - [165] Wandertag | Untertitel: Gut zu Fuß | Weglaufen klappt schon ab 4. | Bild: https://dixi1989.github.io/family-hero/cards/e_wandertag.png
 - [166] Barfußtag | Untertitel: Schuhe aus! | Schuhkarten zählen nicht. | Bild: https://dixi1989.github.io/family-hero/cards/e_barfuss.png
-- [167] Familienfest | Untertitel: Alle sind da | Wer im Kampf hilft, zieht sofort 1 Schatzkarte. | Bild: https://dixi1989.github.io/family-hero/cards/e_fest.png
+- [167] Familienfest | Untertitel: Alle sind da | Wer im Kampf hilft, zieht sofort 1 Schatzkarte, auch wenn ihr verliert. | Bild: https://dixi1989.github.io/family-hero/cards/e_fest.png
