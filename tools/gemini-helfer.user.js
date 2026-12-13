@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Family Heroes – Gemini-Helfer
 // @namespace    family-heroes
-// @version      1.2
+// @version      1.3
 // @description  Übernimmt offene Karten aus der Family-Heroes-Oberfläche, setzt in Gemini den Prompt ein und hängt die Stilvorlage an. Absenden machst du selbst.
 // @match        https://gemini.google.com/*
 // @run-at       document-start
@@ -10,6 +10,7 @@
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_xmlhttpRequest
+// @grant        GM_download
 // @connect      *
 // ==/UserScript==
 
@@ -144,19 +145,35 @@
   const getBlob = url => url.startsWith('blob:') || url.startsWith('data:')
     ? fetch(url).then(r => r.blob())
     : new Promise((ok, no) => GM_xmlhttpRequest({ method: 'GET', url, responseType: 'blob', onload: r => r.status < 300 ? ok(r.response) : no(new Error('HTTP ' + r.status)), onerror: () => no(new Error('nicht ladbar')) }));
+  // Neuestes erzeugtes Bild suchen: größtes Bild in der letzten Antwort, nicht im Eingabefeld oder Panel
+  function findImage() {
+    const all = [...document.querySelectorAll('img')].filter(i => {
+      if (panel && panel.contains(i)) return false;
+      if (i.closest('input-area-v2, input-container, rich-textarea, uploader-file-preview, user-query, .user-query-container')) return false;
+      const w = i.naturalWidth || i.width;
+      return w >= 300 && /^(https:|blob:|data:)/.test(i.src);
+    });
+    return all[all.length - 1];
+  }
+  const dl = (url, name) => new Promise((ok, no) => {
+    if (typeof GM_download !== 'function') return no(new Error('GM_download fehlt'));
+    GM_download({ url, name, saveAs: false, onload: ok, onerror: e => no(new Error('Download: ' + (e && (e.error || e.details) || 'Fehler'))), ontimeout: () => no(new Error('Zeitüberschreitung')) });
+  });
   async function saveImage(c) {
-    const imgs = [...document.querySelectorAll('model-response img, generated-image img, single-image img, response-container img')]
-      .filter(i => (i.naturalWidth || i.width) >= 256 && !/avatar|logo|icon/i.test(i.className + ' ' + i.alt));
-    const im = imgs[imgs.length - 1];
-    if (!im) return draw('Kein fertiges Bild gefunden. Warte, bis es da ist, oder lade es per Hand herunter und nenne es ' + c.id + '.png.');
+    const im = findImage();
+    if (!im) return draw('Kein fertiges Bild gefunden. Warte, bis es da ist, oder lade es per Hand herunter (die Seite ordnet es trotzdem zu).');
     draw('Speichere …');
-    try {
-      let blob;
-      const big = im.src.replace(/=[sw]\d+[^/]*$/, '=s0');
-      try { blob = await getBlob(big); } catch (e) { blob = await getBlob(im.src); }
-      const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = c.id + (blob.type === 'image/jpeg' ? '.jpg' : '.png'); l.click();
-      draw('Gespeichert als ' + l.download + '. Weiter mit „Nächste ▶“.');
-    } catch (e) { draw('Speichern ging nicht (' + e.message + '). Bitte per Hand herunterladen und ' + c.id + '.png nennen.'); }
+    const name = c.id + '.png', errs = [];
+    const big = im.src.startsWith('https:') ? im.src.replace(/=[sw]\d+[^/]*$/, '=s0') : im.src;
+    for (const u of [...new Set([big, im.src])]) {
+      try { await dl(u, name); return draw('Gespeichert als ' + name + '. Weiter mit „Nächste ▶“.'); } catch (e) { errs.push(e.message); }
+    }
+    try { // Ausweg: Bild selbst laden und als Datei anbieten
+      const blob = await getBlob(im.src);
+      const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = name; document.body.append(l); l.click(); l.remove();
+      return draw('Gespeichert als ' + name + ' (Ausweg). Weiter mit „Nächste ▶“.');
+    } catch (e) { errs.push(e.message); }
+    draw('Speichern ging nicht (' + errs.join(' / ') + '). Bitte per Hand herunterladen, die Seite ordnet es trotzdem zu.');
   }
 
   // ---------- Start ----------

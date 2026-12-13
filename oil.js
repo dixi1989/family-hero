@@ -1,6 +1,10 @@
 // Bilder auf den Ölgemälde-Look umstellen: Warteschlange für Gemini (altes Bild als Vorlage) und Sammel-Upload.
 (function(){
-const OIL_DEFAULT='Male das angehängte Bild neu als traditionelles Fantasy-Ölgemälde: sichtbare, feine Pinselstriche, Tiefe, warmes Hell-Dunkel mit kräftigen Licht- und Schattenkontrasten, gealtertes Metall, Leder und Holz. Warme Farbwelt mit Dunkelrot, Messing-Gold und fast Schwarz.\n\nBehalte Motiv, Bildaufbau, Pose, Gesichter, Kleidung und Gegenstände genau bei. Personen müssen wiedererkennbar bleiben, der lustige Ausdruck bleibt erhalten.\n\nKeine dicken schwarzen Comic-Konturen, kein glatter Cartoon-Glanz, kein Chibi-Stil. Hochformat 3:4, Motiv ganz sichtbar und mittig mit etwas Rand. Ruhiger, dunkler, gleichmäßiger Hintergrund bis an alle Bildränder. Kein Rahmen, kein Text, keine Logos.';
+const OIL_DEFAULT='Male das angehängte Bild neu als gemalte Fantasy-Illustration im Stil klassischer Brett- und Kartenspiel-Artworks: Ölfarben-Look mit sichtbaren Pinselstrichen, warmes Hell-Dunkel, gealtertes Metall, Leder und Holz. Warme Farben mit Dunkelrot, Messing-Gold und fast Schwarz.
+
+Bleib stilisiert und humorvoll, nicht fotorealistisch: Behalte die Proportionen der Vorlage bei (großer Kopf, übertriebene Mimik und Pose), Formen leicht vereinfacht und gemalt. Motiv, Bildaufbau, Gesichter, Kleidung und Gegenstände bleiben erhalten, Personen bleiben wiedererkennbar.
+
+Keine dicken schwarzen Comic-Konturen, keine glatten Vektorflächen, kein Foto-Look. Hochformat 3:4, Motiv ganz sichtbar und mittig mit etwas Rand. Ruhiger, dunkler, gleichmäßiger Hintergrund bis an alle Bildränder. Kein Rahmen, kein Text, keine Logos.';
 const TEST=['papa','g_megalodon','w_kochloeffel'];
 const QK='fhOilQueue';
 LABEL.oil='Ölgemälde-Bild';
