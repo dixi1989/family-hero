@@ -88,9 +88,10 @@
    "motif": "Sportlicher Held, Laptop als Schild, USB-Kabel als Lasso. Ohne grüne Pups-Wolke.",
    "sim": "reroll",
    "color": "#26568c",
-   "art": "art/papa.png",
+   "art": "art/papa.jpg",
    "no": 2,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "grosser",
@@ -1048,7 +1049,8 @@
    "art": "art/g_megalodon.jpg",
    "image": "cards/g_megalodon.png",
    "no": 17,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "f_21132",
@@ -2366,7 +2368,8 @@
    "vsBonus": 2,
    "no": 66,
    "art": "art/w_kochloeffel.jpg",
-   "image": "cards/w_kochloeffel.png"
+   "image": "cards/w_kochloeffel.png",
+   "oil": true
   },
   {
    "id": "w_poolnudel",
