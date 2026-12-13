@@ -1,0 +1,6 @@
+# Family Heroes
+
+> Familien-Kartenspiel im Munchkin-Stil (deutsch).
+
+- [Anleitung und alle Karten als Text](https://dixi1989.github.io/family-hero/ki.txt)
+- [Kartendaten als JSON](https://dixi1989.github.io/family-hero/cards.json)

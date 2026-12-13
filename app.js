@@ -260,6 +260,7 @@ async function saveRepo(){
     for(const [path,url] of Object.entries(pending)){
       const blob=await (await fetch(url)).blob();await put(c,path,await b64blob(blob),'Karte '+path.split('/').pop());delete pending[path]}
     await put(c,'cards.json',b64txt(JSON.stringify(D,null,1)+'\n'),'Kartendaten aktualisiert');
+    try{const a=await (await fetch('anleitung.html?'+Date.now())).text();await put(c,'ki.txt',b64txt(kiText(D,a)),'KI-Prüffassung aktualisiert')}catch(e){console.error('ki.txt',e)}
     saved=JSON.parse(JSON.stringify(D));for(const p in pending)delete pending[p];dirty();toast('Im Repo gespeichert');ok=true;render();
   }catch(e){dirty();alert('Speichern fehlgeschlagen: '+e.message)}
   b.disabled=false;b.textContent='💾 Speichern';return ok;
