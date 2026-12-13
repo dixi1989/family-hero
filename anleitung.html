@@ -21,7 +21,7 @@ b.k{font-family:'Alegreya SC',Georgia,serif;font-weight:400;color:var(--red);let
 .back{display:inline-block;margin-bottom:.6rem;color:#fff;text-decoration:none;font-family:'Alegreya SC',Georgia,serif}
 footer{text-align:center;font-size:.9rem;margin-top:1.5rem}
 @media print{body{background:#fff}.page{box-shadow:none;border:0}.back,.noprint{display:none}h2{break-after:avoid}.box,table{break-inside:avoid}}
-@media (max-width:700px){body{font-size:1rem}.wrap{padding:.4rem}table{display:block;overflow-x:auto;max-width:100%}th,td{padding:.25rem .35rem;font-size:.85rem}img{max-width:100%;height:auto}.page{padding:.9rem!important;border-width:4px!important}h1{font-size:1.6rem!important}}
+@media screen and (max-width:700px){body{font-size:1rem}.wrap{padding:.4rem}table{display:block;overflow-x:auto;max-width:100%}th,td{padding:.25rem .35rem;font-size:.85rem}img{max-width:100%;height:auto}.page{padding:.9rem!important;border-width:4px!important}h1{font-size:1.6rem!important}}
 @font-face{font-family:'Alegreya SC';font-weight:800;src:url(fonts/alegreya-sc-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'EB Garamond';font-weight:500;src:url(fonts/eb-garamond-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'EB Garamond';font-weight:700;src:url(fonts/eb-garamond-latin-700-normal.woff2) format('woff2')}
 :root{--red:#8B261D;--ink:#0B0A09;--pap:#dcc89c;--card:#eadab2}body{background:#0B0A09;font-weight:500}h1,h2,h3,b.k,th,.facts span,.back{font-family:'Alegreya SC',Georgia,serif;font-weight:800}.page{border-color:#B89246;box-shadow:none}
 
@@ -32,13 +32,31 @@ footer{text-align:center;font-size:.9rem;margin-top:1.5rem}
 .held{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem}.held figure{margin:0;text-align:center;font-size:.9rem;line-height:1.25}.held img{width:100%;border-radius:8px}
 .summe{font-family:'Alegreya SC',serif;font-size:1.25rem;text-align:center}
 #anhang{margin-top:2rem;border-top:3px solid var(--ink);padding-top:.6rem}#anhang summary{cursor:pointer;font-family:'Alegreya SC',serif;font-size:1.3rem;color:var(--red)}
+
+.druck{font:800 1.05rem 'Alegreya SC',serif;background:var(--red);color:#fff;border:2px solid #B89246;border-radius:20px;padding:.4rem 1.2rem;cursor:pointer}
+@page{size:A4;margin:12mm 14mm}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10.5pt;line-height:1.38;background:#fff}.wrap{max-width:none;padding:0}.page{background:#fff;border:0;border-radius:0;padding:0}
+.noprint,.back,#anhang{display:none!important}
+header{display:flex;align-items:center;justify-content:center;gap:8mm;flex-wrap:wrap;padding-bottom:2mm;margin-bottom:2mm}header img{width:32mm}header p{margin:0}
+h1{font-size:18pt;margin:1mm 0}h2{font-size:14pt;margin:4mm 0 2mm;break-after:avoid}h3{font-size:11.5pt;margin:2mm 0 1mm;break-after:avoid}
+p{margin:1.5mm 0}ol,ul{margin:1.5mm 0}li{margin:.5mm 0}
+.backs img{width:26mm}
+.kat{padding:1mm 3mm;margin:1mm 0;border-radius:2mm;break-inside:avoid}
+.icos{grid-template-columns:repeat(3,1fr);gap:2mm;break-inside:avoid}.ico{padding:1mm 2mm;gap:2mm;line-height:1.2}.ico i{width:11mm;height:11mm;border-width:2px}.ico i img{width:7.5mm;height:7.5mm}.ico i.wert{font-size:12pt}
+.held{grid-template-columns:repeat(5,1fr)}.box,.held,tr{break-inside:avoid}.box{padding:1.5mm 4mm;margin:2mm 0}
+th,td{padding:1mm 2mm}
+footer{margin-top:3mm}footer img{width:14mm}
+}
 </style></head><body><div class="wrap">
 <a class="back" href="./">← zur Kartenverwaltung</a>
 <div class="page">
 <header><img src="logo.png?v=4" alt="Family Heroes"><p>Das Kartenspiel über unsere verrückte Familie</p><p class="facts"><span>2–6 Spieler</span><span>ab 8 Jahren</span><span>ca. 30 Minuten</span></p></header>
 <h1>Spielanleitung <small style="font-size:1rem;color:var(--ink)">(Entwurf, wird noch getestet)</small></h1>
-<div class="draft"><b>Stand:</b> Das ist die erste Fassung. Alles, was noch nicht ausprobiert wurde, ist als „Entwurf“ gekennzeichnet. Die Karten-Werte im Anhang kommen direkt aus der Kartenverwaltung und sind immer aktuell.</div>
+<div class="draft noprint"><b>Stand:</b> Das ist die erste Fassung. Alles, was noch nicht ausprobiert wurde, ist als „Entwurf“ gekennzeichnet. Die Karten-Werte im Anhang kommen direkt aus der Kartenverwaltung und sind immer aktuell.</div>
 
+<p class="noprint"><button class="druck" onclick="print()">Auf A4 drucken</button></p>
 <p class="noprint">🃏 <a href="merkkarte.html">Merkkarte für die Hand</a> (Zug und Kartenarten, Pokerformat zum Ausdrucken)</p>
 <h2>Worum geht es?</h2>
 <p>Ihr seid die Helden einer Familie und zieht durch den Alltag. Ihr kämpft gegen Nachbarn, Lehrer und das Finanzamt, sammelt Waffen, Klamotten und Fahrzeuge und werdet dabei immer stärker. <b>Wer zuerst Level 10 erreicht, gewinnt.</b> Das letzte Level gibt es nur durch einen Sieg im Kampf.</p>
@@ -91,9 +109,10 @@ footer{text-align:center;font-size:.9rem;margin-top:1.5rem}
 <h2>Weglaufen</h2>
 <p>Siehst du keine Chance, kannst du fliehen. <b>Würfle: Ab 5 entkommst du.</b> Ein Fahrzeug mit Flucht-Bonus (+) hilft dir dabei. Klappt es nicht, passiert die <b>Schlimme Sache</b> von der Gegnerkarte. Wer geflohen ist, bekommt weder Level noch Beute.</p>
 
-<h2>Noch in Arbeit</h2>
+<section class="noprint"><h2>Noch in Arbeit</h2>
 <div class="draft"><ul><li><b>Ereigniskarten:</b> In jeder Runde kommt eine Karte, die für alle gilt (zum Beispiel „Regen: Fahrzeuge zählen nicht“). Die genaue Regel steht noch aus.</li><li><b>Handkarten-Limit</b> und was mit zu vielen Karten passiert</li><li><b>Fremde Spieler:</b> Das Spiel soll auch ohne Familienwissen funktionieren. Die Insider bleiben als Humor auf den Karten.</li><li><b>Testrunde</b> mit gedruckten Karten, danach Werte feinjustieren</li></ul></div>
 
+</section>
 <!-- ANHANG Kartenliste: Anfang -->
 <details id="anhang"><summary>Anhang: Alle Karten im Detail</summary>
 <h2>Die Helden</h2><div id="helden"></div>
@@ -109,7 +128,6 @@ footer{text-align:center;font-size:.9rem;margin-top:1.5rem}
 <script src="icons.js?v=3"></script>
 <script>
 document.querySelectorAll('img[data-ico]').forEach(i=>i.src=iconUrl(i.dataset.ico));
-addEventListener('beforeprint',()=>document.getElementById('anhang').open=true);
 // Beispielheld: Werte kommen aus cards.json und bleiben so aktuell
 fetch('cards.json?'+Date.now()).then(r=>r.json()).then(d=>{
  const get=id=>d.cards.find(c=>c.id===id),level=3;
