@@ -103,13 +103,28 @@ window.aiRun=async(ids,extra)=>{
     catch(e){ai.res[c.id]={state:'Fehler',err:e.message};if(/API key|PERMISSION|billing|quota|429/i.test(e.message))ai.stop=true}
     aiDraw()}};
   await Promise.all([one(),one()]);ai.running=false;render()};
-window.aiOne=id=>{const c=D.cards.find(x=>x.id===id);if(c&&c.oil&&!confirm(c.name+' ist schon überarbeitet. Trotzdem neu erzeugen?'))return;aiRun([id])};
-window.aiNext=n=>aiRun(open_().filter(c=>!ai.res[c.id]).slice(0,n).map(c=>c.id));
+window.aiOne=id=>aiConfirm([id]);
+// Vor jedem Start: Übersicht der Karten, Status und Kosten bestätigen
+window.aiConfirm=(ids,extra)=>{
+  if(!key())return toast('Erst den API-Schlüssel eintragen');if(ai.running)return toast('Läuft schon');
+  const cards=ids.map(id=>D.cards.find(c=>c.id===id)).filter(c=>c&&c.art);if(!cards.length)return toast('Keine offenen Karten');
+  const m=MODELS[model()],d=$('#dlg');
+  const st=c=>c.oil?'<span style="color:#8B261D"><b>✓ schon neu erzeugt</b> – wird ersetzt</span>':ai.res[c.id]&&ai.res[c.id].blob?'<span style="color:#8B261D">Ergebnis liegt schon vor (nicht übernommen)</span>':'<span>altes Bild</span>';
+  d.innerHTML=`<h3>Bilder erzeugen?</h3><p style="margin:.2rem 0"><small>${esc(m[0])} · ca. ${m[1]} $ pro Bild</small></p>
+  <div style="max-height:50vh;overflow:auto">${cards.map(c=>`<label style="display:flex;gap:.6rem;align-items:center;margin:.35rem 0;font-weight:normal"><input type="checkbox" class="aiSel" value="${c.id}" checked style="width:auto" onchange="aiSum()"><img src="${esc(imgSrc(c))}" style="width:56px;border-radius:6px;cursor:zoom-in" onclick="event.preventDefault();zoomImg(this.src,'${esc(c.name).replace(/'/g,'&#39;')}')"><span style="line-height:1.25"><b>${esc(c.name)}</b><br><small>${st(c)}</small></span></label>`).join('')}</div>
+  <label>Zusatz für diesen Durchgang (optional, z. B. „Figur näher heran“)</label><input id="aiExtra" value="${esc(extra||'')}">
+  <p id="aiSum" style="margin:.5rem 0"></p>
+  <div class="row"><button class="pri" onclick="aiGo()">Starten</button><button onclick="$('#dlg').close()">Abbrechen</button></div>`;
+  d.open||d.showModal();aiSum()};
+window.aiSum=()=>{const n=document.querySelectorAll('.aiSel:checked').length,o=[...document.querySelectorAll('.aiSel:checked')].filter(i=>(D.cards.find(c=>c.id===i.value)||{}).oil).length;
+  $('#aiSum').innerHTML=`<b>${n} Bild${n===1?'':'er'}</b>, ca. ${(n*MODELS[model()][1]).toFixed(2)} $.`+(o?` Davon ${o} schon neu erzeugt.`:'')};
+window.aiGo=()=>{const ids=[...document.querySelectorAll('.aiSel:checked')].map(i=>i.value),ex=$('#aiExtra').value.trim();$('#dlg').close();if(ids.length)aiRun(ids,ex||null)};
+window.aiNext=n=>aiConfirm(open_().filter(c=>!ai.res[c.id]).slice(0,n).map(c=>c.id));
 window.aiTake=async id=>{const r=ai.res[id],c=D.cards.find(x=>x.id===id);if(!r||!r.blob)return;await setOil(c,r.blob);delete ai.res[id];dirty();render();toast(c.name+' übernommen, noch speichern')};
 window.aiTakeAll=async()=>{let n=0;for(const id of Object.keys(ai.res))if(ai.res[id].blob&&!(D.cards.find(x=>x.id===id)||{}).oil){await setOil(D.cards.find(x=>x.id===id),ai.res[id].blob);delete ai.res[id];n++}dirty();render();toast(n+' Bilder übernommen. Jetzt 💾 Speichern.')};
 window.aiStop=()=>{ai.stop=true;toast('Stoppt nach den laufenden Bildern')};
 window.aiDrop=id=>{delete ai.res[id];aiDraw()};
-window.aiAgain=id=>{const ex=prompt('Zusatz für diesen Versuch (z. B. „Figur näher heran“), leer lassen für ohne:',(ai.res[id]&&ai.res[id].extra)||'');if(ex===null)return;aiRun([id],ex)};
+window.aiAgain=id=>aiConfirm([id],(ai.res[id]&&ai.res[id].extra)||'');
 window.aiKey=v=>{localStorage.setItem(KEYK,v.trim());render()};
 window.aiModel=v=>{localStorage.setItem(MODK,v);render()};
 function aiDraw(){const g=$('#aiGrid');if(!g)return;
