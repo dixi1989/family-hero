@@ -1241,7 +1241,8 @@
    "idea": "i130",
    "no": 25,
    "set": "FH1",
-   "art": "art/g_wespen.jpg"
+   "art": "art/g_wespen.jpg",
+   "oil": true
   },
   {
    "id": "g_moskitos",
@@ -1261,7 +1262,8 @@
    "idea": "i131",
    "no": 26,
    "set": "FH1",
-   "art": "art/g_moskitos.jpg"
+   "art": "art/g_moskitos.jpg",
+   "oil": true
   },
   {
    "id": "g_schulklo",
@@ -1280,7 +1282,8 @@
    "idea": "i132",
    "no": 27,
    "set": "FH1",
-   "art": "art/g_schulklo.jpg"
+   "art": "art/g_schulklo.jpg",
+   "oil": true
   },
   {
    "id": "g_brueder",
@@ -1300,7 +1303,8 @@
    "idea": "i133",
    "no": 28,
    "set": "FH1",
-   "art": "art/g_brueder.jpg"
+   "art": "art/g_brueder.jpg",
+   "oil": true
   },
   {
    "id": "g_bus",
@@ -1319,7 +1323,8 @@
    "idea": "i134",
    "no": 29,
    "set": "FH1",
-   "art": "art/g_bus.jpg"
+   "art": "art/g_bus.jpg",
+   "oil": true
   },
   {
    "id": "f_pups",
