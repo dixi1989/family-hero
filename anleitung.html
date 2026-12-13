@@ -85,7 +85,7 @@ footer{display:none}#beispiel,#zweispieler{break-inside:avoid}
 <tr><td>Fahrzeug</td><td>höchstens <b>1</b> Fahrzeug pro Held</td></tr></table>
 <p><b>Die dritte Hand</b> ist eine Heldenerweiterung: Mit ihr darfst du die Hände oder den Kopf doppelt belegen, also eine dritte Waffe oder eine zweite Kopfsache tragen. Füße und Fahrzeug gehen nicht doppelt. Nur eine pro Held.</p>
 <p><b>Würfel und Münze:</b> Manche Karten verlangen einen Würfelwurf oder einen Münzwurf (Kopf oder Zahl). Gewürfelt wird mit dem normalen Spielwürfel.</p>
-<p><b>Einmal-Karten</b> (Sonderkarten wie Kaubonbons oder Fisch) werden gespielt und danach abgelegt. <b>Dauerhafte Karten</b> wie Die dritte Hand legst du offen vor dir aus; sie bleiben liegen, bis ihr Text etwas anderes sagt. <b>Klassen</b> legst du ebenfalls aus, jeder hat höchstens eine.</p>
+<p><b>Einmal-Karten</b> (Sonderkarten wie Kaubonbons oder Fisch) werden gespielt und danach abgelegt. <b>Dauerhafte Karten</b> wie die Dritte Hand legst du offen vor dir aus; sie bleiben liegen, bis ihr Text etwas anderes sagt. <b>Klassen</b> legst du ebenfalls aus, jeder hat höchstens eine.</p>
 
 
 <h2>Beispiel: So stark ist dein Held</h2>
@@ -149,7 +149,7 @@ fetch('cards.json?'+Date.now()).then(r=>r.json()).then(d=>{
  const fig=(c,t)=>`<figure><img src="cards/${c.id}.png" alt="${c.name}">${t}</figure>`;
  document.getElementById('beispiel').innerHTML=`<div class="held">${fig(held,'<b>Held</b><br>Level '+level)}${teile.map(([p,c])=>fig(c,`<b>${p}</b><br>+${c.bonus}`)).join('')}</div>
  <div class="box summe">Level ${level} ${teile.map(([,c])=>'+ '+c.bonus).join(' ')} = <b>Stärke ${summe}</b></div>`+
- (gegner?`<p>Damit schlägst du zum Beispiel <b>${gegner.name}</b> (Stärke ${gegner.power})${summe>gegner.power?'':' noch nicht'}. Eine Hand ist sogar noch frei für eine zweite Waffe.</p>`:'');
+ (gegner?`<p>Damit schlägst du zum Beispiel den Gegner <b>${gegner.name}</b> (Stärke ${gegner.power})${summe>gegner.power?'':' noch nicht'}. Eine Hand ist sogar noch frei für eine zweite Waffe.</p>`:'');
 });
 </script>
 <script>

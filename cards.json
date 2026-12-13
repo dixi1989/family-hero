@@ -221,7 +221,7 @@
   {
    "id": "nachbar",
    "type": "gegner",
-   "name": "Der Nachbar",
+   "name": "Nachbar",
    "subtitle": "„Es ist Mittagsruhe!“",
    "power": 4,
    "bad": "Deine Waffen zählen eine Runde lang nicht.",
@@ -240,7 +240,7 @@
   {
    "id": "erzieherin",
    "type": "gegner",
-   "name": "Die Erzieherin",
+   "name": "Erzieherin",
    "subtitle": "„Erst wird aufgeräumt!“",
    "power": 5,
    "bad": "Du räumst auf: Wirf zwei Handkarten ab.",
@@ -259,7 +259,7 @@
   {
    "id": "verkaeufer",
    "type": "gegner",
-   "name": "Der Online-Verkäufer",
+   "name": "Online-Verkäufer",
    "subtitle": "„Versand auf eigenes Risiko!“",
    "power": 7,
    "bad": "Du verlierst einen Gegenstand.",
@@ -278,7 +278,7 @@
   {
    "id": "lehrer",
    "type": "gegner",
-   "name": "Der Lehrer",
+   "name": "Lehrer",
    "subtitle": "Gegen Kinder: Stärke +3",
    "power": 11,
    "vsKids": 3,
@@ -298,7 +298,7 @@
   {
    "id": "finanzamt",
    "type": "gegner",
-   "name": "Das Finanzamt",
+   "name": "Finanzamt",
    "subtitle": "„Da fehlt noch ein Beleg!“",
    "power": 15,
    "bad": "Lege zwei Gegenstände deiner Wahl ab.",
@@ -512,7 +512,7 @@
   {
    "id": "gator",
    "type": "fahrzeug",
-   "name": "Der Gator",
+   "name": "Gator",
    "subtitle": "Geländewagen mit Ladefläche",
    "bonus": 1,
    "run": 1,
@@ -546,7 +546,7 @@
   {
    "id": "quad",
    "type": "fahrzeug",
-   "name": "Das E-Quad",
+   "name": "E-Quad",
    "subtitle": "Viel zu schnell",
    "bonus": 0,
    "run": 3,
@@ -763,7 +763,7 @@
   {
    "id": "g_baum",
    "type": "gegner",
-   "name": "Der wandelnde Baum",
+   "name": "Wandelnder Baum",
    "subtitle": "Idee von Josha",
    "power": 5,
    "bad": "Er reißt dich um: Du verlierst 1 Level.",
@@ -1008,7 +1008,7 @@
   {
    "id": "s_dritte_hand",
    "type": "sonder",
-   "name": "Die dritte Hand",
+   "name": "Dritte Hand",
    "subtitle": "Erweiterung",
    "ability": "Du darfst einen Platz doppelt belegen: eine dritte Waffe oder eine zweite Kopfsache. Nur eine pro Held.",
    "status": "fertig",
@@ -1062,7 +1062,7 @@
   {
    "id": "g_megalodon",
    "type": "gegner",
-   "name": "Der Megalodon",
+   "name": "Megalodon",
    "subtitle": "„Jetzt wird's nass!“",
    "power": 8,
    "bad": "Der Wasserstrahl spült deine beste Waffe samt Zubehör weg.",
@@ -1118,7 +1118,7 @@
   {
    "id": "g_staubsauger",
    "type": "gegner",
-   "name": "Der Lego-Fresser",
+   "name": "Lego-Fresser",
    "subtitle": "Saugt alles, was klein und bunt ist",
    "status": "fertig",
    "qty": 1,
@@ -1138,7 +1138,7 @@
   {
    "id": "g_wecker",
    "type": "gegner",
-   "name": "Der Schlafhasser",
+   "name": "Schlafhasser",
    "subtitle": "Rrrrring! Aufstehen!",
    "status": "fertig",
    "qty": 1,
@@ -1158,7 +1158,7 @@
   {
    "id": "g_legostein",
    "type": "gegner",
-   "name": "Der Legostein",
+   "name": "Legostein",
    "subtitle": "Er wartet auf deine Füße",
    "status": "fertig",
    "qty": 1,
@@ -1179,7 +1179,7 @@
   {
    "id": "g_hund",
    "type": "gegner",
-   "name": "Der kläffende Hund",
+   "name": "Kläffender Hund",
    "subtitle": "Wuff! Wuff! Wuff!",
    "status": "fertig",
    "qty": 1,
@@ -1199,7 +1199,7 @@
   {
    "id": "g_schaum",
    "type": "gegner",
-   "name": "Das Schaummonster",
+   "name": "Schaummonster",
    "subtitle": "Aus der Badewanne!",
    "status": "fertig",
    "qty": 1,
@@ -1219,7 +1219,7 @@
   {
    "id": "g_konsole",
    "type": "gegner",
-   "name": "Die Zeitfresser-Konsole",
+   "name": "Zeitfresser-Konsole",
    "subtitle": "Gleich bin ich fertig!",
    "status": "fertig",
    "qty": 1,
@@ -1239,7 +1239,7 @@
   {
    "id": "g_wespen",
    "type": "gegner",
-   "name": "Die Wurst-Wespen",
+   "name": "Wurst-Wespen",
    "subtitle": "Mein Würstchen!",
    "status": "fertig",
    "qty": 1,
@@ -1260,7 +1260,7 @@
   {
    "id": "g_moskitos",
    "type": "gegner",
-   "name": "Die Schlafräuber-Moskitos",
+   "name": "Schlafräuber-Moskitos",
    "subtitle": "Bssssss im Ohr",
    "status": "fertig",
    "qty": 1,
@@ -1281,7 +1281,7 @@
   {
    "id": "g_schulklo",
    "type": "gegner",
-   "name": "Das miefende Schulklo",
+   "name": "Miefendes Schulklo",
    "subtitle": "Bitte nicht atmen",
    "status": "fertig",
    "qty": 1,
@@ -1301,7 +1301,7 @@
   {
    "id": "g_brueder",
    "type": "gegner",
-   "name": "Die streitenden Brüder",
+   "name": "Streitende Brüder",
    "subtitle": "Gegen Kinder: Stärke +2",
    "status": "fertig",
    "qty": 1,
@@ -1322,7 +1322,7 @@
   {
    "id": "g_bus",
    "type": "gegner",
-   "name": "Der wütende Schulbus",
+   "name": "Wütender Schulbus",
    "subtitle": "Er hupt dich platt",
    "status": "fertig",
    "qty": 1,
@@ -1710,7 +1710,7 @@
   {
    "id": "g_bohrer",
    "type": "gegner",
-   "name": "Der Zahnarzt-Bohrer",
+   "name": "Zahnarzt-Bohrer",
    "subtitle": "Nur ein kleines bisschen piksen",
    "status": "fertig",
    "image": "cards/g_bohrer.png",
@@ -1729,7 +1729,7 @@
   {
    "id": "g_waschmaschine",
    "type": "gegner",
-   "name": "Die Socken-Waschmaschine",
+   "name": "Socken-Waschmaschine",
    "subtitle": "Wo sind die Socken hin?",
    "status": "fertig",
    "image": "cards/g_waschmaschine.png",
@@ -1749,7 +1749,7 @@
   {
    "id": "g_wlan",
    "type": "gegner",
-   "name": "Das WLAN-Aus",
+   "name": "WLAN-Aus",
    "subtitle": "Kein Netz, kein Spaß",
    "status": "fertig",
    "image": "cards/g_wlan.png",
@@ -1767,7 +1767,7 @@
   {
    "id": "g_mathe",
    "type": "gegner",
-   "name": "Die Mathearbeit",
+   "name": "Mathearbeit",
    "subtitle": "Aufgabe 1 von 47",
    "status": "fertig",
    "image": "cards/g_mathe.png",
@@ -1786,7 +1786,7 @@
   {
    "id": "g_brennnessel",
    "type": "gegner",
-   "name": "Der Brennnessel-Busch",
+   "name": "Brennnessel-Busch",
    "subtitle": "Ohne Hose ein Fehler",
    "status": "fertig",
    "image": "cards/g_brennnessel.png",
@@ -1805,7 +1805,7 @@
   {
    "id": "g_gewitter",
    "type": "gegner",
-   "name": "Der Gewitter-Donner",
+   "name": "Gewitter-Donner",
    "subtitle": "Blitz und Bumm",
    "status": "fertig",
    "image": "cards/g_gewitter.png",
@@ -1824,7 +1824,7 @@
   {
    "id": "g_friseur",
    "type": "gegner",
-   "name": "Der Friseur mit Schere",
+   "name": "Friseur mit Schere",
    "subtitle": "Nur die Spitzen, versprochen",
    "status": "fertig",
    "image": "cards/g_friseur.png",
@@ -1843,7 +1843,7 @@
   {
    "id": "g_ameisen",
    "type": "gegner",
-   "name": "Die Ameisenstraße",
+   "name": "Ameisenstraße",
    "subtitle": "Sie klauen dein Picknick",
    "status": "fertig",
    "image": "cards/g_ameisen.png",
@@ -1864,7 +1864,7 @@
   {
    "id": "g_knoten",
    "type": "gegner",
-   "name": "Der Schnürsenkel-Knoten",
+   "name": "Schnürsenkel-Knoten",
    "subtitle": "Dreifach verknotet",
    "status": "fertig",
    "image": "cards/g_knoten.png",
@@ -1883,7 +1883,7 @@
   {
    "id": "g_stau",
    "type": "gegner",
-   "name": "Der Stau im Urlaub",
+   "name": "Stau im Urlaub",
    "subtitle": "Sind wir bald da?",
    "status": "fertig",
    "image": "cards/g_stau.png",
@@ -2193,7 +2193,7 @@
   {
    "id": "g_spinne",
    "type": "gegner",
-   "name": "Die Spinne im Badezimmer",
+   "name": "Spinne im Badezimmer",
    "subtitle": "Kreisch! Hol Papa!",
    "status": "fertig",
    "image": "cards/g_spinne.png",
@@ -2213,7 +2213,7 @@
   {
    "id": "g_reifen",
    "type": "gegner",
-   "name": "Der platte Fahrradreifen",
+   "name": "Platter Fahrradreifen",
    "subtitle": "Pfffft …",
    "status": "fertig",
    "image": "cards/g_reifen.png",
@@ -2232,7 +2232,7 @@
   {
    "id": "g_einkaufswagen",
    "type": "gegner",
-   "name": "Der Einkaufswagen mit schiefem Rad",
+   "name": "Einkaufswagen mit schiefem Rad",
    "subtitle": "Der will immer nach links",
    "status": "fertig",
    "image": "cards/g_einkaufswagen.png",
@@ -2251,7 +2251,7 @@
   {
    "id": "g_waescheberg",
    "type": "gegner",
-   "name": "Der Wäscheberg",
+   "name": "Wäscheberg",
    "subtitle": "Wer räumt das weg?",
    "status": "fertig",
    "image": "cards/g_waescheberg.png",
@@ -2271,7 +2271,7 @@
   {
    "id": "g_schultasche",
    "type": "gegner",
-   "name": "Die 20-kg-Schultasche",
+   "name": "20-kg-Schultasche",
    "subtitle": "Hat jemand Steine reingetan?",
    "status": "fertig",
    "image": "cards/g_schultasche.png",
@@ -2290,7 +2290,7 @@
   {
    "id": "g_hausmeister",
    "type": "gegner",
-   "name": "Der Hausmeister mit Schlüsselbund",
+   "name": "Hausmeister mit Schlüsselbund",
    "subtitle": "Der Zutritt ist verboten!",
    "status": "fertig",
    "image": "cards/g_hausmeister.png",
@@ -2309,7 +2309,7 @@
   {
    "id": "g_huepfburg",
    "type": "gegner",
-   "name": "Die Hüpfburg-Bestie",
+   "name": "Hüpfburg-Bestie",
    "subtitle": "Boing boing boing",
    "status": "fertig",
    "image": "cards/g_huepfburg.png",
@@ -2328,7 +2328,7 @@
   {
    "id": "g_kassenschlange",
    "type": "gegner",
-   "name": "Die Kassenschlange",
+   "name": "Kassenschlange",
    "subtitle": "Nur noch zwei Kunden vor uns",
    "status": "fertig",
    "image": "cards/g_kassenschlange.png",
@@ -2348,7 +2348,7 @@
   {
    "id": "g_elternabend",
    "type": "gegner",
-   "name": "Der Elternabend",
+   "name": "Elternabend",
    "subtitle": "Ein paar Dinge, die wir besprechen müssen",
    "status": "fertig",
    "image": "cards/g_elternabend.png",
@@ -2368,7 +2368,7 @@
   {
    "id": "g_zeugnis",
    "type": "gegner",
-   "name": "Der Zeugnistag",
+   "name": "Zeugnistag",
    "subtitle": "Versetzung gefährdet?!",
    "status": "fertig",
    "image": "cards/g_zeugnis.png",
@@ -2387,7 +2387,7 @@
   {
    "id": "g_schluckauf",
    "type": "gegner",
-   "name": "Der Schluckauf",
+   "name": "Schluckauf",
    "subtitle": "Hicks! Hicks!",
    "status": "fertig",
    "image": "cards/g_schluckauf.png",
@@ -2406,7 +2406,7 @@
   {
    "id": "g_verwandtschaft",
    "type": "gegner",
-   "name": "Das Weihnachtsessen mit der ganzen Verwandtschaft",
+   "name": "Weihnachtsessen mit der ganzen Verwandtschaft",
    "subtitle": "Du bist aber groß geworden!",
    "status": "fertig",
    "image": "cards/g_verwandtschaft.png",
