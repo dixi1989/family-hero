@@ -103,9 +103,10 @@ window.aiRun=async(ids,extra)=>{
     catch(e){ai.res[c.id]={state:'Fehler',err:e.message};if(/API key|PERMISSION|billing|quota|429/i.test(e.message))ai.stop=true}
     aiDraw()}};
   await Promise.all([one(),one()]);ai.running=false;render()};
+window.aiOne=id=>{const c=D.cards.find(x=>x.id===id);if(c&&c.oil&&!confirm(c.name+' ist schon überarbeitet. Trotzdem neu erzeugen?'))return;aiRun([id])};
 window.aiNext=n=>aiRun(open_().filter(c=>!ai.res[c.id]).slice(0,n).map(c=>c.id));
 window.aiTake=async id=>{const r=ai.res[id],c=D.cards.find(x=>x.id===id);if(!r||!r.blob)return;await setOil(c,r.blob);delete ai.res[id];dirty();render();toast(c.name+' übernommen, noch speichern')};
-window.aiTakeAll=async()=>{let n=0;for(const id of Object.keys(ai.res))if(ai.res[id].blob){await setOil(D.cards.find(x=>x.id===id),ai.res[id].blob);delete ai.res[id];n++}dirty();render();toast(n+' Bilder übernommen. Jetzt 💾 Speichern.')};
+window.aiTakeAll=async()=>{let n=0;for(const id of Object.keys(ai.res))if(ai.res[id].blob&&!(D.cards.find(x=>x.id===id)||{}).oil){await setOil(D.cards.find(x=>x.id===id),ai.res[id].blob);delete ai.res[id];n++}dirty();render();toast(n+' Bilder übernommen. Jetzt 💾 Speichern.')};
 window.aiStop=()=>{ai.stop=true;toast('Stoppt nach den laufenden Bildern')};
 window.aiDrop=id=>{delete ai.res[id];aiDraw()};
 window.aiAgain=id=>{const ex=prompt('Zusatz für diesen Versuch (z. B. „Figur näher heran“), leer lassen für ohne:',(ai.res[id]&&ai.res[id].extra)||'');if(ex===null)return;aiRun([id],ex)};
@@ -124,9 +125,9 @@ VIEWS.ki=()=>{const all=withArt().length,left=open_().length,m=MODELS[model()];
   <p>Die Seite schickt jedes alte Kartenbild mit dem Ölgemälde-Prompt an Gemini und zeigt das Ergebnis gleich auf der Karte. Du entscheidest pro Bild, übernimmst und speicherst wie gewohnt. Der Schlüssel bleibt nur in diesem Browser.</p>
   <div class="box"><label>API-Schlüssel (Google AI Studio)</label><input type="password" placeholder="AIza…" value="${esc(key())}" onchange="aiKey(this.value)" autocomplete="off">
   <label>Modell</label><select style="max-width:100%" onchange="aiModel(this.value)">${Object.entries(MODELS).map(([k,v])=>`<option value="${k}" ${k===model()?'selected':''}>${v[0]} · ca. ${v[1]} $ pro Bild</option>`).join('')}</select>
-  <p style="margin:.4rem 0"><small>${all-left} von ${all} Bildern umgestellt, ${left} offen. Alle offenen kosten etwa ${(left*m[1]).toFixed(2)} $ (ohne Wiederholungen).</small></p>
+  <p style="margin:.4rem 0"><small>${all-left} von ${all} Bildern umgestellt, ${left} offen. Schon überarbeitete Karten (✓, auch per Hand hochgeladene) werden übersprungen. Alle offenen kosten etwa ${(left*m[1]).toFixed(2)} $ (ohne Wiederholungen).</small></p>
   <div class="row"><button class="pri" ${ai.running?'disabled':''} onclick="aiNext(1)">1 Karte</button><button ${ai.running?'disabled':''} onclick="aiNext(5)">Nächste 5</button><button ${ai.running?'disabled':''} onclick="aiNext(20)">Nächste 20</button>${ai.running?`<button onclick="aiStop()">Stopp</button>`:''}
-  <select style="width:auto;flex:1;min-width:150px;max-width:100%" onchange="if(this.value)aiRun([this.value]);this.value=''"><option value="">Bestimmte Karte …</option>${withArt().sort((a,b)=>a.no-b.no).map(c=>`<option value="${c.id}">${esc(c.name)}${c.oil?' ✓':''}</option>`).join('')}</select></div>
+  <select style="width:auto;flex:1;min-width:150px;max-width:100%" onchange="if(this.value)aiOne(this.value);this.value=''"><option value="">Bestimmte Karte …</option>${withArt().sort((a,b)=>a.no-b.no).map(c=>`<option value="${c.id}">${esc(c.name)}${c.oil?' ✓':''}</option>`).join('')}</select></div>
   <p id="aiInfo" style="margin:.4rem 0 0"><small></small></p></div>
   <div id="aiGrid"></div>
   <details style="margin-top:1rem"><summary><b>So bekommst du den API-Schlüssel</b></summary><ol>
