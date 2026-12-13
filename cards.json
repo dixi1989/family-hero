@@ -613,7 +613,9 @@
    "motif": "Müder Bürostuhl um Mitternacht, Kaffeetassenberg",
    "art": "art/f_ueberstunden.jpg",
    "no": 102,
-   "set": "FH1"
+   "set": "FH1",
+   "oilHint": "schlafender ritter am schreibtisch, kein gesicht zu sehen",
+   "oil": true
   },
   {
    "id": "f_paedtag",
@@ -628,7 +630,8 @@
    "motif": "Verschlossene Kita-Tür mit Schild, Kinder fliegen heraus",
    "art": "art/f_paedtag.jpg",
    "no": 103,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "k_uebernaechtigt",
@@ -734,7 +737,8 @@
    "art": "art/f_laugenstange.jpg",
    "no": 104,
    "icon": "warnung",
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "f_popel",
@@ -750,7 +754,8 @@
    "idea": "i102",
    "art": "art/f_popel.jpg",
    "no": 105,
-   "set": "FH1"
+   "set": "FH1",
+   "oil": true
   },
   {
    "id": "f_ball",
@@ -767,7 +772,9 @@
    "art": "art/f_ball.jpg",
    "no": 106,
    "icon": "ball",
-   "set": "FH1"
+   "set": "FH1",
+   "oilHint": "geschlossenes visier",
+   "oil": true
   },
   {
    "id": "g_baum",
