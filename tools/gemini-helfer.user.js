@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Family Heroes – Gemini-Helfer
 // @namespace    family-heroes
-// @version      1.1
+// @version      1.2
 // @description  Übernimmt offene Karten aus der Family-Heroes-Oberfläche, setzt in Gemini den Prompt ein und hängt die Stilvorlage an. Absenden machst du selbst.
 // @match        https://gemini.google.com/*
 // @run-at       document-start
@@ -98,7 +98,7 @@
     const c = s.items[s.i];
     // Gemini erlaubt kein innerHTML (Trusted Types), daher alles per DOM bauen
     const el = (tag, text, style) => { const e = document.createElement(tag); if (text) e.textContent = text; if (style) e.style = style; return e; };
-    const btn = (id, t, pri) => { const b = el('button', t, 'margin:2px;padding:4px 8px;border:2px solid #281909;border-radius:6px;cursor:pointer;background:' + (pri ? '#c0392b;color:#fff' : '#fff')); b.onclick = () => act(id); return b; };
+    const btn = (id, t, pri) => { const b = el('button', t, 'margin:2px;padding:4px 8px;border:2px solid #281909;border-radius:6px;cursor:pointer;font:600 13px system-ui,sans-serif;background:' + (pri ? '#c0392b !important;color:#fff !important' : '#fff !important;color:#281909 !important')); b.onclick = () => act(id); return b; };
     const head = el('div'); head.append(el('b', 'Family Heroes'), ' · Karte ' + (s.i + 1) + '/' + s.items.length);
     const name = el('div'); name.append(el('b', c.name, 'font-size:16px'), ' ', el('small', '(' + (c.ref === 'person' ? 'mit Person' : c.ref === 'objekt' ? 'nur Objekt' : c.ref === 'karte' ? 'altes Bild als Vorlage' : 'ohne Vorlage') + ')'));
     const row = el('div', '', 'margin-top:6px');
