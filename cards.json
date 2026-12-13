@@ -2756,12 +2756,14 @@
    "name": "Stromausfall",
    "subtitle": "Wer war das?",
    "ability": "Heldenfähigkeiten gelten nicht.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Brennende Kerze neben einem gezogenen Stromstecker und einer dunklen Stehlampe",
    "sim": "none",
    "no": 159,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/e_strom.jpg",
+   "image": "cards/e_strom.png"
   },
   {
    "id": "e_kuchen",
@@ -2769,12 +2771,14 @@
    "name": "Omis Kuchen",
    "subtitle": "Frisch aus dem Ofen",
    "ability": "Wer kämpft, bekommt +2.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Dampfender Kuchen auf einem gedeckten Tisch",
    "sim": "none",
    "no": 160,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/e_kuchen.jpg",
+   "image": "cards/e_kuchen.png"
   },
   {
    "id": "e_floh",
@@ -2782,12 +2786,14 @@
    "name": "Flohmarkt",
    "subtitle": "Alles muss raus",
    "ability": "Jeder darf 1 Handkarte abwerfen und dafür 1 Schatzkarte ziehen.",
-   "status": "idee",
+   "status": "fertig",
    "qty": 1,
    "motif": "Überladener Flohmarkttisch mit Trödel",
    "sim": "none",
    "no": 161,
-   "set": "FH1"
+   "set": "FH1",
+   "art": "art/e_floh.jpg",
+   "image": "cards/e_floh.png"
   },
   {
    "id": "e_putz",
