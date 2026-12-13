@@ -29,7 +29,7 @@ function updDirty(){
 }
 function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 const TABS={uebersicht:'Übersicht',ideen:'💡 Ideenwerkstatt',karten:'Karten',neu:'+ Neue Idee',balance:'Balance-Test',extras:'Logo & Rückseiten','3d':'🧊 3D-Ansicht',druck:'Druck & Export'};
-function norm(D_=D){const D=D_;let mx=Math.max(0,...(D.cards||[]).map(c=>c.no||0));(D.cards||[]).forEach(c=>{if(c.icon&&window.ICONS&&!ICONS[c.icon]&&EMOJI2ICON[c.icon])c.icon=EMOJI2ICON[c.icon];if(!c.no)c.no=++mx;if(!c.set)c.set='FH1'});const m={};(D.cards||[]).forEach(c=>{m[c.id]=c;if((c.art||c.image)&&c.status!=='fertig')c.status='fertig'});(D.ideas||[]).forEach(i=>{if(i.cardId&&m[i.cardId]&&m[i.cardId].status==='fertig'&&i.status!=='karte')i.status='karte'})}
+function norm(D_=D){const D=D_;const E=D.meta&&D.meta.extras;if(E)D.meta.extras=E.filter((e,i)=>i===E.indexOf(E.find(o=>o.id===e.id&&o.image)||E.find(o=>o.id===e.id)));let mx=Math.max(0,...(D.cards||[]).map(c=>c.no||0));(D.cards||[]).forEach(c=>{if(c.icon&&window.ICONS&&!ICONS[c.icon]&&EMOJI2ICON[c.icon])c.icon=EMOJI2ICON[c.icon];if(!c.no)c.no=++mx;if(!c.set)c.set='FH1'});const m={};(D.cards||[]).forEach(c=>{m[c.id]=c;if((c.art||c.image)&&c.status!=='fertig')c.status='fertig'});(D.ideas||[]).forEach(i=>{if(i.cardId&&m[i.cardId]&&m[i.cardId].status==='fertig'&&i.status!=='karte')i.status='karte'})}
 function render(){norm();
   const same=lastTab===tab,y=scrollY,draft=same&&$('#itext')?[$('#itext').value,$('#ikind').value]:null;
   if(location.hash.slice(1)!==tab)history[lastTab===null?'replaceState':'pushState'](null,'','#'+tab);
