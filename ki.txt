@@ -206,7 +206,7 @@ Optional, wenn ihr das Grundspiel gut kennt: Zu Beginn jeder Runde deckt der Sta
 - [48] Elternabend | Untertitel: Ein paar Dinge, die wir besprechen müssen | Stärke 10 | Beute 2 Karte(n), 1 Level | Schlimme Sache: Deine Mitspieler nehmen dir zusammen 2 Handkarten, reihum ab links. | Bild: https://dixi1989.github.io/family-hero/cards/g_elternabend.png
 - [49] Zeugnistag | Untertitel: Versetzung gefährdet?! | Stärke 12 | Beute 3 Karte(n), 2 Level | Schlimme Sache: Das Zeugnis ist da: Du verlierst 1 Level. | Bild: https://dixi1989.github.io/family-hero/cards/g_zeugnis.png
 - [50] Schluckauf | Untertitel: Hicks! Hicks! | Stärke 3 | Beute 1 Karte(n), 1 Level | Schlimme Sache: Du hickst dich um: Im nächsten Kampf -2. | Bild: https://dixi1989.github.io/family-hero/cards/g_schluckauf.png
-- [51] Weihnachtsessen mit der ganzen Verwandtschaft | Untertitel: Du bist aber groß geworden! | Stärke 13 | Beute 3 Karte(n), 2 Level | Schlimme Sache: Alle kneifen dir in die Wange: Du verlierst 1 Level. | Bild: https://dixi1989.github.io/family-hero/cards/g_verwandtschaft.png
+- [51] Weihnachtsessen | Untertitel: Du bist aber groß geworden! | Stärke 13 | Beute 3 Karte(n), 2 Level | Schlimme Sache: Alle kneifen dir in die Wange: Du verlierst 1 Level. | Bild: https://dixi1989.github.io/family-hero/cards/g_verwandtschaft.png
 
 ## Fallen (Türkarten): 19 verschiedene, 19 im Deck
 - [100] Hand-Mund-Fuß | Untertitel: Die ganze Kita hat es | Eine Runde lang darfst du weder helfen noch Hilfe annehmen. | Bild: https://dixi1989.github.io/family-hero/cards/f_hmf.png
