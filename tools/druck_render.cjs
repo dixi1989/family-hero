@@ -1,6 +1,6 @@
 // Rendert alle Karten in voller Qualität (822 x 1122 px, 300 dpi) für die Druck-PDF.
 // Aufruf: im Repo-Ordner "python3 -m http.server 8765" starten, dann
-//   node tools/druck_render.js <pfad-zu-playwright> <ausgabeordner>
+//   node tools/druck_render.cjs <pfad-zu-playwright> <ausgabeordner>
 const {chromium}=require(process.argv[2]);const fs=require('fs');const out=process.argv[3]||'druck_karten';fs.mkdirSync(out,{recursive:true});
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://127.0.0.1:8765/index.html#karten');await p.waitForSelector('.tile');
